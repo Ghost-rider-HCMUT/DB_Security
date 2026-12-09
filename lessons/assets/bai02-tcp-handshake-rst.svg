@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440">
+  <defs>
+    <style>
+      .title { font: 700 19px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .box { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 12.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="936" height="436" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="30" y="36" class="title">TCP 3-WAY HANDSHAKE &amp; CƠ CHẾ CẮT PHIÊN VI PHẠM (TCP RST) CỦA IMPERVA</text>
+  <text x="30" y="56" class="sub">Client luôn dùng Source Port ngẫu nhiên (Ephemeral Port) → Khi viết Firewall Rule luôn để Source Port = ANY</text>
+
+  <!-- Lifelines headers -->
+  <rect x="40" y="78" width="210" height="54" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="145" y="101" text-anchor="middle" class="box">CLIENT / APP SERVER</text>
+  <text x="145" y="120" text-anchor="middle" class="bsub">10.10.20.15 : Port 54321 (ANY)</text>
+
+  <rect x="370" y="78" width="200" height="54" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="470" y="101" text-anchor="middle" class="box">IMPERVA DAM / GW</text>
+  <text x="470" y="120" text-anchor="middle" class="bsub">Giám sát &amp; Áp Policy SQL</text>
+
+  <rect x="690" y="78" width="210" height="54" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/>
+  <text x="795" y="101" text-anchor="middle" class="box">ORACLE DB SERVER</text>
+  <text x="795" y="120" text-anchor="middle" class="bsub">10.10.50.10 : Port 1521 (Cố định)</text>
+
+  <!-- Vertical dashed lifelines -->
+  <line x1="145" y1="132" x2="145" y2="412" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="470" y1="132" x2="470" y2="412" stroke="#10b981" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="795" y1="132" x2="795" y2="412" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="6,5"/>
+
+  <!-- Step 1: SYN -->
+  <line x1="150" y1="168" x2="785" y2="168" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <rect x="275" y="148" width="380" height="22" rx="4" fill="#0f172a"/>
+  <text x="465" y="163" text-anchor="middle" class="lbl" fill="#7dd3fc">1. SYN  (SrcPort: 54321 → DstPort: 1521) — "Mở phiên nhé?"</text>
+
+  <!-- Step 2: SYN-ACK -->
+  <line x1="790" y1="214" x2="155" y2="214" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <rect x="275" y="194" width="380" height="22" rx="4" fill="#0f172a"/>
+  <text x="465" y="209" text-anchor="middle" class="lbl" fill="#6ee7b7">2. SYN-ACK (SrcPort: 1521 → DstPort: 54321) — "OK, sẵn sàng!"</text>
+
+  <!-- Step 3: ACK -->
+  <line x1="150" y1="258" x2="785" y2="258" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <rect x="295" y="238" width="340" height="22" rx="4" fill="#0f172a"/>
+  <text x="465" y="253" text-anchor="middle" class="lbl" fill="#7dd3fc">3. ACK — Chốt kết nối (Stateful Firewall ghi nhớ phiên)</text>
+
+  <!-- Step 4: Malicious SQL -->
+  <line x1="150" y1="308" x2="785" y2="308" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#aa)"/>
+  <rect x="215" y="286" width="510" height="24" rx="5" fill="#451a03" stroke="#fbbf24" stroke-width="1"/>
+  <text x="470" y="302" text-anchor="middle" class="lbl" fill="#fde68a">4. SQL VI PHẠM: DROP TABLE customers; (hoặc SQL Injection)</text>
+
+  <!-- Step 5: Imperva TCP RST both ways -->
+  <rect x="335" y="330" width="270" height="32" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="470" y="351" text-anchor="middle" class="lbl" fill="#fda4af">IMPERVA PHÁT HIỆN → BẮN TCP RST!</text>
+
+  <line x1="465" y1="382" x2="155" y2="382" stroke="#fb7185" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="475" y1="382" x2="785" y2="382" stroke="#fb7185" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="310" y="400" text-anchor="middle" class="desc" fill="#fda4af">TCP RST (Đá văng Client ngay lập tức)</text>
+  <text x="630" y="400" text-anchor="middle" class="desc" fill="#fda4af">TCP RST (Đóng phiên phía DB)</text>
+</svg>

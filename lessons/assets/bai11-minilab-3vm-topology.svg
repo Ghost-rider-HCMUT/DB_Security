@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 620" width="1020" height="620">
+  <defs>
+    <style>
+      .title { font: 700 19px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .zone { font: 700 11.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; letter-spacing: 0.6px; }
+      .card-title { font: 700 13.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .ip { font: 700 12.5px 'Consolas', 'Courier New', monospace; }
+      .item { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .item-b { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .code { font: 700 11.5px 'Consolas', 'Courier New', monospace; }
+      .lbl { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+      .small { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="1016" height="616" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="28" y="36" class="title">SƠ ĐỒ MINI-LAB 3 MÁY ẢO THỰC CHIẾN: POSTGRESQL + PGAUDIT + TLS 1.3 + SIEM + NFS</text>
+  <text x="28" y="57" class="subtitle">Mô phỏng trọn vẹn 100% luồng hạ tầng DB Security trên máy cá nhân (VMware Workstation / VirtualBox) — Mạng nội bộ Host-Only</text>
+
+  <!-- Host-Only Network Container -->
+  <rect x="26" y="76" width="968" height="340" rx="12" fill="#0b1220" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="42" y="88" width="490" height="22" rx="4" fill="#1e293b"/>
+  <text x="52" y="103" class="zone" fill="#7dd3fc">HOST-ONLY SUBNET: 192.168.56.0/24  •  STATIC IP  •  FIREWALLD ENABLED</text>
+
+  <!-- ==================== VM1: CLIENT / APP / ATTACKER ==================== -->
+  <rect x="42" y="122" width="246" height="278" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="42" y="122" width="246" height="36" rx="10" fill="#0284c7"/>
+  <rect x="42" y="146" width="246" height="12" fill="#0284c7"/>
+  <text x="165" y="145" text-anchor="middle" class="card-title">VM1: CLIENT / APP / ATTACKER</text>
+
+  <rect x="66" y="168" width="198" height="24" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="165" y="184" text-anchor="middle" class="ip" fill="#7dd3fc">192.168.56.10 / 24</text>
+
+  <text x="56" y="212" class="item-b" fill="#bae6fd">Công cụ kiểm thử (Lab 1–3):</text>
+  <text x="64" y="231" class="item">• psql Client (App &amp; DBA giả lập)</text>
+  <text x="64" y="249" class="item">• nc -zv (Test mở Port Firewall)</text>
+  <text x="64" y="267" class="item">• openssl s_client (Soi TLS 1.3)</text>
+
+  <line x1="56" y1="280" x2="274" y2="280" stroke="#1e3a8a" stroke-width="1"/>
+
+  <text x="56" y="298" class="item-b" fill="#fda4af">4 Kịch bản Tấn công (Lab 5):</text>
+  <text x="64" y="317" class="item">1. SELECT dump customers_cards</text>
+  <text x="64" y="335" class="item">2. DROP TABLE trái phép (DDL)</text>
+  <text x="64" y="353" class="item">3. ALTER ROLE ... SUPERUSER</text>
+  <text x="64" y="371" class="item">4. Brute-force login sai liên tục</text>
+
+  <rect x="56" y="379" width="218" height="15" rx="3" fill="#0f172a"/>
+  <text x="165" y="390" text-anchor="middle" class="small">RAM: 1GB • 1 vCPU • Rocky/Ubuntu</text>
+
+  <!-- ==================== VM2: POSTGRESQL + PGAUDIT + TLS ==================== -->
+  <rect x="372" y="122" width="276" height="278" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <rect x="372" y="122" width="276" height="36" rx="10" fill="#059669"/>
+  <rect x="372" y="146" width="276" height="12" fill="#059669"/>
+  <text x="510" y="145" text-anchor="middle" class="card-title">VM2: POSTGRESQL + PGAUDIT + TLS</text>
+
+  <rect x="404" y="168" width="212" height="24" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <text x="510" y="184" text-anchor="middle" class="ip" fill="#6ee7b7">192.168.56.20 / 24</text>
+
+  <text x="386" y="212" class="item-b" fill="#a7f3d0">CSDL &amp; Ghi vết Nội bộ (Lab 2):</text>
+  <text x="394" y="231" class="item">• PostgreSQL 16 (Port TCP 5432)</text>
+  <text x="394" y="249" class="item">• Bảng nhạy cảm: customers_cards</text>
+  <text x="394" y="267" class="item">• pgaudit: READ, WRITE, DDL, ROLE</text>
+  <text x="394" y="285" class="item">• TLS 1.3 (ssl=on, hostssl)</text>
+
+  <line x1="386" y1="297" x2="634" y2="297" stroke="#065f46" stroke-width="1"/>
+
+  <text x="386" y="315" class="item-b" fill="#fde68a">Đẩy Log &amp; Lưu trữ (Lab 4):</text>
+  <text x="394" y="334" class="item">• rsyslog → đẩy realtime sang VM3</text>
+  <text x="394" y="352" class="item">• NFS mount: /mnt/audit_archive</text>
+  <text x="394" y="370" class="item">• firewalld: Chỉ mở TCP 5432</text>
+
+  <rect x="386" y="379" width="248" height="15" rx="3" fill="#0f172a"/>
+  <text x="510" y="390" text-anchor="middle" class="small">RAM: 2GB • 2 vCPU • Role: DB + Agent giả lập</text>
+
+  <!-- ==================== VM3: SIEM + NFS SERVER ==================== -->
+  <rect x="732" y="122" width="246" height="278" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1.8"/>
+  <rect x="732" y="122" width="246" height="36" rx="10" fill="#7c3aed"/>
+  <rect x="732" y="146" width="246" height="12" fill="#7c3aed"/>
+  <text x="855" y="145" text-anchor="middle" class="card-title">VM3: SIEM + NFS ARCHIVE</text>
+
+  <rect x="756" y="168" width="198" height="24" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+  <text x="855" y="184" text-anchor="middle" class="ip" fill="#ddd6fe">192.168.56.30 / 24</text>
+
+  <text x="746" y="212" class="item-b" fill="#ddd6fe">Thu thập Log SIEM (Lab 4–5):</text>
+  <text x="754" y="231" class="item">• rsyslog Collector (TCP 514)</text>
+  <text x="754" y="249" class="item">• Tùy chọn nâng cấp: TLS 6514</text>
+  <text x="754" y="267" class="item">• /var/log/remotedb/pg-audit.log</text>
+  <text x="754" y="285" class="item">• Monitor realtime (tail / grep)</text>
+
+  <line x1="746" y1="297" x2="964" y2="297" stroke="#4c1d95" stroke-width="1"/>
+
+  <text x="746" y="315" class="item-b" fill="#6ee7b7">Kho Lưu trữ Dài hạn (NFS):</text>
+  <text x="754" y="334" class="item">• NFSv4 Server (TCP 2049)</text>
+  <text x="754" y="352" class="item">• Share: /srv/nfs/db_archive</text>
+  <text x="754" y="370" class="item">• firewalld: 514, 6514, 2049/tcp</text>
+
+  <rect x="746" y="379" width="218" height="15" rx="3" fill="#0f172a"/>
+  <text x="855" y="390" text-anchor="middle" class="small">RAM: 2GB • 1 vCPU • SIEM + NAS</text>
+
+  <!-- ==================== ARROWS BETWEEN VMS ==================== -->
+  <!-- VM1 -> VM2: SQL TCP 5432 -->
+  <line x1="290" y1="205" x2="368" y2="205" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <rect x="294" y="178" width="70" height="20" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="329" y="192" text-anchor="middle" class="code" fill="#7dd3fc">TCP 5432</text>
+
+  <!-- VM1 -> VM2: Attacks -->
+  <line x1="290" y1="316" x2="368" y2="316" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-rose)"/>
+  <rect x="294" y="324" width="70" height="20" rx="4" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="329" y="338" text-anchor="middle" class="lbl" fill="#fda4af">4 Attacks</text>
+
+  <!-- VM2 -> VM3: Syslog 514/6514 -->
+  <line x1="650" y1="215" x2="728" y2="215" stroke="#34d399" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <rect x="653" y="187" width="72" height="20" rx="4" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <text x="689" y="201" text-anchor="middle" class="code" fill="#6ee7b7">514/6514</text>
+  <text x="689" y="232" text-anchor="middle" class="small" fill="#6ee7b7">Syslog Audit</text>
+
+  <!-- VM2 -> VM3: NFS 2049 -->
+  <line x1="650" y1="322" x2="728" y2="322" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arr-violet)"/>
+  <rect x="653" y="294" width="72" height="20" rx="4" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+  <text x="689" y="308" text-anchor="middle" class="code" fill="#ddd6fe">TCP 2049</text>
+  <text x="689" y="339" text-anchor="middle" class="small" fill="#ddd6fe">NFS Archive</text>
+
+  <!-- ==================== CAPTURE PROBE LINE TO LAB 3 ==================== -->
+  <circle cx="330" cy="205" r="6" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+  <line x1="330" y1="211" x2="330" y2="434" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+  <rect x="291" y="242" width="78" height="34" rx="5" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="330" y="256" text-anchor="middle" class="lbl" fill="#fde68a">Điểm bắt gói</text>
+  <text x="330" y="270" text-anchor="middle" class="lbl" fill="#fde68a">tcpdump</text>
+
+  <!-- ==================== LAB 3 COMPARISON PANEL ==================== -->
+  <rect x="26" y="438" width="968" height="162" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/>
+  <rect x="42" y="448" width="660" height="22" rx="4" fill="#451a03"/>
+  <text x="52" y="463" class="lbl" fill="#fde68a">LAB 3 — SO SÁNH BẮT GÓI TIN BẰNG TCPDUMP / WIRESHARK (CHỨNG MINH TẠI SAO SPAN BÓ TAY VỚI TLS 1.3)</text>
+
+  <!-- Mode A Box -->
+  <rect x="42" y="480" width="454" height="106" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.4"/>
+  <rect x="54" y="490" width="160" height="20" rx="4" fill="#be123c"/>
+  <text x="134" y="504" text-anchor="middle" class="lbl" fill="#fff1f2">CHẾ ĐỘ A: TẮT TLS (ssl = off)</text>
+  <text x="54" y="527" class="code" fill="#fecdd3">Wire Payload: Q...SELECT * FROM customers_cards;</text>
+  <text x="54" y="547" class="item">• Wireshark / SPAN đọc trần trụi 100% câu SQL và số thẻ!</text>
+  <text x="54" y="567" class="item">• Rủi ro: Kẻ nghe lén trên mạng LAN cũng đọc sạch dữ liệu.</text>
+
+  <!-- Mode B Box -->
+  <rect x="524" y="480" width="454" height="106" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <rect x="536" y="490" width="196" height="20" rx="4" fill="#059669"/>
+  <text x="634" y="504" text-anchor="middle" class="lbl" fill="#ecfdf5">CHẾ ĐỘ B: BẬT TLS 1.3 (ssl = on)</text>
+  <text x="536" y="527" class="code" fill="#a7f3d0">Wire Payload: 17 03 03 00 5a [Encrypted App Data]</text>
+  <text x="536" y="547" class="item">• SPAN / Wireshark MÙ 100% (PFS — không giải mã được!).</text>
+  <text x="536" y="567" class="item">• Nhưng pgaudit / Imperva Agent trên VM2 vẫn bắt đủ 100%!</text>
+</svg>

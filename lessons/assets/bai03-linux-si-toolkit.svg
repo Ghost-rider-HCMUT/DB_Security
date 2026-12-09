@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 600" width="1020" height="600">
+  <defs>
+    <style>
+      .title { font: 700 19px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .ctitle { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .cmd { font: 700 11.5px 'Consolas', 'Courier New', monospace; fill: #6ee7b7; }
+      .cmd-blue { font: 700 11.5px 'Consolas', 'Courier New', monospace; fill: #7dd3fc; }
+      .cmd-amber { font: 700 11.5px 'Consolas', 'Courier New', monospace; fill: #fde68a; }
+      .cmd-rose { font: 700 11.5px 'Consolas', 'Courier New', monospace; fill: #fda4af; }
+      .cmd-violet { font: 700 11.5px 'Consolas', 'Courier New', monospace; fill: #c4b5fd; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .note { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #fde68a; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="1016" height="596" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="28" y="34" class="title">BẢN ĐỒ HỆ THỐNG LINUX (RHEL / ROCKY) &amp; BỘ LỆNH THỰC CHIẾN CỦA KỸ SƯ IMPERVA SI</text>
+  <text x="28" y="54" class="sub">Ánh xạ 6 phân hệ Linux cốt lõi sang các câu lệnh CLI dùng hằng ngày trên Imperva MX, Gateway và máy chủ DB Production</text>
+
+  <!-- Top Kernel & OS Identity Banner -->
+  <rect x="28" y="72" width="964" height="60" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="46" y="96" class="ctitle">0. KERNEL &amp; OS COMPATIBILITY CHECK (BẮT BUỘC CHẠY TRƯỚC KHI CÀI IMPERVA AGENT!)</text>
+  <text x="46" y="119" class="cmd">uname -r</text>
+  <text x="112" y="119" class="desc">(Kernel Exact Version)  |</text>
+  <text x="256" y="119" class="cmd">cat /etc/os-release</text>
+  <text x="396" y="119" class="desc">(OS &amp; Minor Release)  |</text>
+  <text x="532" y="119" class="cmd">rpm -qa | grep -i imp</text>
+  <text x="686" y="119" class="note">→ So với Agent Compatibility Matrix!</text>
+
+  <!-- ROW 1: 3 CARDS (y=152..354, h=202) -->
+  <!-- Card 1: CPU / RAM / Disk I/O -->
+  <rect x="28" y="152" width="308" height="202" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/>
+  <rect x="28" y="152" width="308" height="34" rx="10" fill="#451a03"/>
+  <rect x="28" y="174" width="308" height="12" fill="#451a03"/>
+  <text x="44" y="174" class="ctitle" fill="#fef3c7">1. CPU / RAM / DISK I/O (BẢO VỆ DB)</text>
+
+  <text x="42" y="208" class="cmd-amber">top / htop</text>
+  <text x="134" y="208" class="desc">CPU %, Load Average</text>
+
+  <text x="42" y="230" class="cmd-amber">free -h</text>
+  <text x="134" y="230" class="desc">Xem cột available RAM</text>
+
+  <text x="42" y="252" class="cmd-amber">df -h / df -i</text>
+  <text x="148" y="252" class="desc">Dung lượng &amp; Inode</text>
+
+  <text x="42" y="274" class="cmd-amber">du -sh /var/*</text>
+  <text x="148" y="274" class="desc">Tìm thư mục phình log</text>
+
+  <text x="42" y="296" class="cmd-amber">iostat -xz 1</text>
+  <text x="148" y="296" class="desc">Đo %iowait / độ trễ ổ</text>
+
+  <text x="42" y="318" class="cmd-amber">ps aux / lsof</text>
+  <text x="148" y="318" class="desc">Process &amp; file đang giữ</text>
+
+  <text x="42" y="342" class="note">★ Kiểm tra trước &amp; sau cài Agent (CPU &lt; 7%)</text>
+
+  <!-- Card 2: Network Stack & Firewalld -->
+  <rect x="356" y="152" width="308" height="202" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <rect x="356" y="152" width="308" height="34" rx="10" fill="#172554"/>
+  <rect x="356" y="174" width="308" height="12" fill="#172554"/>
+  <text x="372" y="174" class="ctitle">2. NETWORK STACK &amp; OS FIREWALL</text>
+
+  <text x="370" y="208" class="cmd-blue">ip a / ip r</text>
+  <text x="466" y="208" class="desc">IP, CIDR, Default GW</text>
+
+  <text x="370" y="230" class="cmd-blue">ss -tulpn</text>
+  <text x="466" y="230" class="desc">Port LISTEN &amp; PID</text>
+
+  <text x="370" y="252" class="cmd-blue">nc -zv -w 3</text>
+  <text x="466" y="252" class="desc">Test mở Port Firewall</text>
+
+  <text x="370" y="274" class="cmd-blue">tcpdump -nn</text>
+  <text x="466" y="274" class="desc">Bắt gói tin trên card</text>
+
+  <text x="370" y="296" class="cmd-blue">firewall-cmd</text>
+  <text x="466" y="296" class="desc">--list-all (FW cục bộ)</text>
+
+  <text x="370" y="318" class="cmd-blue">openssl</text>
+  <text x="466" y="318" class="desc">s_client (Check TLS)</text>
+
+  <text x="370" y="342" class="note">★ Phân biệt Timeout (DROP) vs Refused</text>
+
+  <!-- Card 3: Systemd & Permissions -->
+  <rect x="684" y="152" width="308" height="202" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.6"/>
+  <rect x="684" y="152" width="308" height="34" rx="10" fill="#064e3b"/>
+  <rect x="684" y="174" width="308" height="12" fill="#064e3b"/>
+  <text x="700" y="174" class="ctitle">3. SYSTEMD SERVICES &amp; QUYỀN HẠN</text>
+
+  <text x="698" y="208" class="cmd">systemctl status</text>
+  <text x="824" y="208" class="desc">Check sống/chết</text>
+
+  <text x="698" y="230" class="cmd">systemctl enable</text>
+  <text x="824" y="230" class="desc">Tự bật sau reboot</text>
+
+  <text x="698" y="252" class="cmd">journalctl -u -f</text>
+  <text x="824" y="252" class="desc">Xem log service</text>
+
+  <text x="698" y="274" class="cmd">chmod 600 / 755</text>
+  <text x="824" y="274" class="desc">Siết quyền rwx</text>
+
+  <text x="698" y="296" class="cmd">chown user:grp</text>
+  <text x="824" y="296" class="desc">Đổi chủ sở hữu</text>
+
+  <text x="698" y="318" class="cmd">sudo -l</text>
+  <text x="824" y="318" class="desc">Xem quyền sudo</text>
+
+  <text x="698" y="342" class="note">★ Không chạy chmod 777 trên file nhạy cảm!</text>
+
+  <!-- ROW 2: 3 CARDS (y=374..576, h=202) -->
+  <!-- Card 4: Logs & Support Bundle -->
+  <rect x="28" y="374" width="308" height="202" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="1.6"/>
+  <rect x="28" y="374" width="308" height="34" rx="10" fill="#4c0519"/>
+  <rect x="28" y="396" width="308" height="12" fill="#4c0519"/>
+  <text x="44" y="396" class="ctitle">4. /var/log, LỌC LOG &amp; SUPPORT BUNDLE</text>
+
+  <text x="42" y="430" class="cmd-rose">tail -f /var/log/...</text>
+  <text x="196" y="430" class="desc">Theo dõi live</text>
+
+  <text x="42" y="452" class="cmd-rose">grep -Ei "err|fail"</text>
+  <text x="196" y="452" class="desc">Lọc dòng lỗi</text>
+
+  <text x="42" y="474" class="cmd-rose">awk '{print $1}'</text>
+  <text x="196" y="474" class="desc">Trích cột IP/User</text>
+
+  <text x="42" y="496" class="cmd-rose">dmesg -T | tail</text>
+  <text x="196" y="496" class="desc">Lỗi Kernel/OOM</text>
+
+  <text x="42" y="518" class="cmd-rose">tar -czvf log.tgz</text>
+  <text x="196" y="518" class="desc">Nén gói gửi hãng</text>
+
+  <text x="42" y="540" class="cmd-rose">GetTechInfo</text>
+  <text x="196" y="540" class="desc">Gom log Imperva</text>
+
+  <text x="42" y="564" class="note">★ Đính kèm gói log khi mở Case Imperva P1/P2</text>
+
+  <!-- Card 5: Time Sync (NTP / Chrony) -->
+  <rect x="356" y="374" width="308" height="202" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.6"/>
+  <rect x="356" y="374" width="308" height="34" rx="10" fill="#2e1065"/>
+  <rect x="356" y="396" width="308" height="12" fill="#2e1065"/>
+  <text x="372" y="396" class="ctitle">5. ĐỒNG BỘ THỜI GIAN (NTP / CHRONY)</text>
+
+  <text x="370" y="430" class="cmd-violet">timedatectl</text>
+  <text x="488" y="430" class="desc">Timezone &amp; NTP ON</text>
+
+  <text x="370" y="452" class="cmd-violet">chronyc tracking</text>
+  <text x="488" y="452" class="desc">Xem độ lệch (ms)</text>
+
+  <text x="370" y="474" class="cmd-violet">chronyc sources</text>
+  <text x="488" y="474" class="desc">Kiểm tra nguồn ^*</text>
+
+  <text x="370" y="496" class="cmd-violet">/etc/chrony.conf</text>
+  <text x="488" y="496" class="desc">File cấu hình NTP</text>
+
+  <text x="370" y="518" class="desc">• Mở UDP 123 về NTP nội bộ Bank</text>
+  <text x="370" y="538" class="desc">• Lệch &gt;5 phút → Lỗi Kerberos AD &amp; TLS</text>
+
+  <text x="370" y="564" class="note">★ Đồng bộ MX = GW = DB = SIEM (GMT+7/UTC)</text>
+
+  <!-- Card 6: Storage Mounts (NFS / SMB) -->
+  <rect x="684" y="374" width="308" height="202" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
+  <rect x="684" y="374" width="308" height="34" rx="10" fill="#334155"/>
+  <rect x="684" y="396" width="308" height="12" fill="#334155"/>
+  <text x="700" y="396" class="ctitle">6. STORAGE MOUNTS (NFS / SMB NAS)</text>
+
+  <text x="698" y="430" class="cmd">showmount -e</text>
+  <text x="812" y="430" class="desc">Liệt kê share NAS</text>
+
+  <text x="698" y="452" class="cmd">mount -t nfs4</text>
+  <text x="812" y="452" class="desc">Gắn NAS Archive</text>
+
+  <text x="698" y="474" class="cmd">df -Th / lsblk</text>
+  <text x="812" y="474" class="desc">Xem mount &amp; ổ đĩa</text>
+
+  <text x="698" y="496" class="cmd">/etc/fstab</text>
+  <text x="812" y="496" class="desc">Auto-mount (_netdev)</text>
+
+  <text x="698" y="518" class="cmd">mount -a</text>
+  <text x="812" y="518" class="desc">Test fstab trước boot!</text>
+
+  <text x="698" y="540" class="desc">• NFS (:2049) / SMB (:445) → Lưu log 1–5 năm</text>
+
+  <text x="698" y="564" class="note">★ Sai fstab thiếu nofail → Treo boot Server!</text>
+</svg>

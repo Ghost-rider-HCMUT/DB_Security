@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 660" width="1040" height="660">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .panel-title { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .badge { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+      .node { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .ntxt { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 600 10.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .pro { font: 600 11.5px 'Segoe UI', Arial, sans-serif; fill: #6ee7b7; }
+      .warn { font: 600 11.5px 'Segoe UI', Arial, sans-serif; fill: #fde68a; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-green-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="1036" height="656" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">KIẾN TRÚC IMPERVA DAM TRUYỀN THỐNG (v14.19) vs HỆ SINH THÁI DSF HUB (SONAR)</text>
+  <text x="26" y="54" class="sub">So sánh trực tiếp mô hình On-Premises cổ điển với nền tảng Data Security Fabric hợp nhất Hybrid / Multi-Cloud</text>
+
+  <!-- ==================== PANEL A: TRADITIONAL DAM ==================== -->
+  <rect x="22" y="70" width="996" height="244" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="94" class="panel-title">A. KIẾN TRÚC IMPERVA DAM TRUYỀN THỐNG (On-Premises — Không dùng DSF Hub)</text>
+  <rect x="774" y="78" width="228" height="22" rx="11" fill="#172554" stroke="#38bdf8"/>
+  <text x="888" y="93" text-anchor="middle" class="badge" fill="#7dd3fc">X6530: 25,000 TPS • ON-PREM</text>
+
+  <!-- Layer 1: DBs -->
+  <rect x="38" y="112" width="184" height="58" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.4"/>
+  <text x="130" y="132" text-anchor="middle" class="node">Oracle / MSSQL / DB2</text>
+  <rect x="56" y="140" width="148" height="22" rx="4" fill="#065f46" stroke="#34d399"/>
+  <text x="130" y="155" text-anchor="middle" class="badge" fill="#6ee7b7">DB Agent (Global Mode)</text>
+
+  <rect x="38" y="182" width="184" height="58" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.4"/>
+  <text x="130" y="202" text-anchor="middle" class="node">PostgreSQL / MySQL</text>
+  <rect x="56" y="210" width="148" height="22" rx="4" fill="#172554" stroke="#38bdf8"/>
+  <text x="130" y="225" text-anchor="middle" class="badge" fill="#7dd3fc">DB Agent / SPAN+Local</text>
+
+  <!-- Arrows DB -> GW -->
+  <line x1="222" y1="141" x2="274" y2="152" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="222" y1="211" x2="274" y2="200" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="248" y="135" text-anchor="middle" class="lbl">TLS/SQL</text>
+  <text x="248" y="224" text-anchor="middle" class="lbl">Events</text>
+
+  <!-- Layer 2: GW Cluster -->
+  <rect x="282" y="108" width="204" height="142" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="384" y="125" text-anchor="middle" class="badge" fill="#6ee7b7">GATEWAY CLUSTER (N+1)</text>
+  <rect x="296" y="134" width="176" height="46" rx="6" fill="#064e3b" stroke="#34d399"/>
+  <text x="384" y="153" text-anchor="middle" class="node">GW-1 (X2530/X4530/X6530)</text>
+  <text x="384" y="170" text-anchor="middle" class="ntxt">SQL Parser + Policy + Buffer</text>
+
+  <rect x="296" y="190" width="176" height="46" rx="6" fill="#064e3b" stroke="#34d399"/>
+  <text x="384" y="209" text-anchor="middle" class="node">GW-2 (X2530/X4530/X6530)</text>
+  <text x="384" y="226" text-anchor="middle" class="ntxt">Active / Failover N+1</text>
+
+  <!-- Arrows GW -> MX & DRA -->
+  <line x1="486" y1="150" x2="546" y2="150" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <text x="516" y="142" text-anchor="middle" class="lbl">8083</text>
+  <line x1="486" y1="214" x2="546" y2="214" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="516" y="206" text-anchor="middle" class="lbl">Audit</text>
+
+  <!-- Layer 3: MX & DRA -->
+  <rect x="554" y="112" width="206" height="64" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="657" y="133" text-anchor="middle" class="node">MX Manager (M180 HA)</text>
+  <text x="657" y="150" text-anchor="middle" class="ntxt">Policy, Report, VA, URM, SOM</text>
+  <text x="657" y="166" text-anchor="middle" class="ntxt">Web UI (HTTPS:8083) + ADC</text>
+
+  <rect x="554" y="186" width="206" height="60" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="657" y="207" text-anchor="middle" class="node">Data Risk Analytics (DRA)</text>
+  <text x="657" y="224" text-anchor="middle" class="ntxt">Machine Learning (USER × DATA)</text>
+  <text x="657" y="239" text-anchor="middle" class="ntxt">8 Bất thường UEBA cho SOC</text>
+
+  <!-- Arrows MX -> External -->
+  <line x1="760" y1="128" x2="810" y2="128" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="760" y1="154" x2="810" y2="176" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="760" y1="216" x2="810" y2="188" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-amber)"/>
+  <line x1="760" y1="168" x2="810" y2="226" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arr-violet)"/>
+
+  <!-- External targets Panel A -->
+  <rect x="818" y="108" width="184" height="40" rx="6" fill="#172554" stroke="#38bdf8"/>
+  <text x="910" y="125" text-anchor="middle" class="node">NAS / SAN / NFS</text>
+  <text x="910" y="140" text-anchor="middle" class="ntxt">Archive Log 1–5 năm + Backup</text>
+
+  <rect x="818" y="158" width="184" height="40" rx="6" fill="#172554" stroke="#fbbf24"/>
+  <text x="910" y="175" text-anchor="middle" class="node">SIEM (Splunk / QRadar)</text>
+  <text x="910" y="190" text-anchor="middle" class="ntxt">Syslog CEF/LEEF (514/6514)</text>
+
+  <rect x="818" y="208" width="184" height="40" rx="6" fill="#172554" stroke="#a78bfa"/>
+  <text x="910" y="225" text-anchor="middle" class="node">AD/LDAP • ITSM • SMTP</text>
+  <text x="910" y="240" text-anchor="middle" class="ntxt">RBAC Admin &amp; Ticket Alert</text>
+
+  <!-- Panel A bottom note -->
+  <rect x="38" y="266" width="964" height="34" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="52" y="287" class="warn">⚠ Hạn chế mô hình DAM thuần: Gateway phải gánh thêm xử lý nén/lưu Audit &amp; báo cáo cục bộ (TPS thấp hơn 2.4–2.6×); không phủ được DBaaS đa đám mây.</text>
+
+  <!-- ==================== PANEL B: MODERN DSF HUB ==================== -->
+  <rect x="22" y="330" width="996" height="312" rx="10" fill="#052e2b" stroke="#34d399" stroke-width="2"/>
+  <text x="38" y="354" class="panel-title">B. KIẾN TRÚC IMPERVA DSF HUB HIỆN ĐẠI (Sonar Engine — Hybrid &amp; Multi-Cloud)</text>
+  <rect x="752" y="338" width="250" height="22" rx="11" fill="#065f46" stroke="#34d399"/>
+  <text x="877" y="353" text-anchor="middle" class="badge" fill="#6ee7b7">★ X6530: 60,000 TPS (+2.4×–2.6×)</text>
+
+  <!-- Cloud & SaaS Sources -->
+  <rect x="38" y="372" width="224" height="106" rx="7" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="150" y="391" text-anchor="middle" class="node">PUBLIC CLOUD &amp; 3RD-PARTY DB</text>
+  <text x="50" y="411" class="ntxt">• AWS RDS / Redshift → CloudWatch</text>
+  <text x="50" y="428" class="ntxt">• Azure SQL / Synapse → EventHub</text>
+  <text x="50" y="445" class="ntxt">• GCP BigQuery / DB → PubSub</text>
+  <text x="50" y="462" class="ntxt">• Snowflake / MongoDB Atlas</text>
+
+  <!-- On-Prem Sources -->
+  <rect x="38" y="490" width="224" height="84" rx="7" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="150" y="510" text-anchor="middle" class="node">ON-PREMISES DATACENTER</text>
+  <text x="50" y="530" class="ntxt">• Core Oracle / MSSQL / DB2 / PG</text>
+  <text x="50" y="547" class="ntxt">• Imperva DB Agent (Global Mode)</text>
+  <text x="50" y="564" class="ntxt">• File Shares (SMB / NFS / S3)</text>
+
+  <!-- Arrows Sources -> Gateways -->
+  <line x1="262" y1="425" x2="306" y2="425" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <line x1="262" y1="532" x2="306" y2="532" stroke="#34d399" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Agentless GW & Agent GW Cluster -->
+  <rect x="314" y="384" width="194" height="82" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="411" y="405" text-anchor="middle" class="node">Agentless Gateways</text>
+  <text x="411" y="423" text-anchor="middle" class="ntxt">Thu log Native API / Cloud</text>
+  <text x="411" y="439" text-anchor="middle" class="ntxt">Không cần cài Agent lên DBaaS</text>
+  <text x="411" y="455" text-anchor="middle" class="badge" fill="#fde68a">Cloud &amp; Private Cloud</text>
+
+  <rect x="314" y="492" width="194" height="82" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="411" y="513" text-anchor="middle" class="node">Agent GW Cluster (N+1)</text>
+  <text x="411" y="531" text-anchor="middle" class="ntxt">X2530: 18K • X4530: 30K TPS</text>
+  <text x="411" y="547" text-anchor="middle" class="ntxt">X6530: 60K TPS (Offload Audit)</text>
+  <text x="411" y="563" text-anchor="middle" class="badge" fill="#6ee7b7">Quản trị qua MX + DSF Hub</text>
+
+  <!-- Arrows GW -> DSF Hub -->
+  <line x1="508" y1="425" x2="554" y2="450" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <line x1="508" y1="533" x2="554" y2="508" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+  <!-- DSF Hub Core -->
+  <rect x="562" y="378" width="214" height="196" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="2.4"/>
+  <rect x="576" y="388" width="186" height="24" rx="5" fill="#10b981"/>
+  <text x="669" y="404" text-anchor="middle" class="badge" fill="#052e16">IMPERVA DSF HUB (SONAR)</text>
+  <text x="576" y="432" class="ntxt">✓ Data Lake lưu Multi-year Audit</text>
+  <text x="576" y="452" class="ntxt">✓ UEBA / Threat Analytics tích hợp</text>
+  <text x="576" y="472" class="ntxt">✓ Discovery, Classification, URM</text>
+  <text x="576" y="492" class="ntxt">✓ SQL-to-SOC Translation</text>
+  <text x="576" y="512" class="ntxt">✓ Offload lưu/truy vấn cho GW</text>
+  <text x="576" y="532" class="ntxt">✓ Hàng nghìn tích hợp dựng sẵn</text>
+  <text x="576" y="556" class="badge" fill="#a7f3d0">Đặt tại On-Prem DC hoặc Cloud</text>
+
+  <!-- 2-way arrows DSF Hub <-> Ecosystem -->
+  <line x1="780" y1="416" x2="816" y2="416" stroke="#34d399" stroke-width="2" marker-start="url(#arr-green-start)" marker-end="url(#arr-green)"/>
+  <line x1="780" y1="478" x2="816" y2="478" stroke="#34d399" stroke-width="2" marker-start="url(#arr-green-start)" marker-end="url(#arr-green)"/>
+  <line x1="780" y1="540" x2="816" y2="540" stroke="#34d399" stroke-width="2" marker-start="url(#arr-green-start)" marker-end="url(#arr-green)"/>
+
+  <!-- Ecosystem Panel B -->
+  <rect x="822" y="388" width="180" height="52" rx="6" fill="#172554" stroke="#38bdf8"/>
+  <text x="912" y="410" text-anchor="middle" class="node">SIEM / SOAR</text>
+  <text x="912" y="427" text-anchor="middle" class="ntxt">Splunk • Exabeam • QRadar</text>
+
+  <rect x="822" y="452" width="180" height="52" rx="6" fill="#2e1065" stroke="#a78bfa"/>
+  <text x="912" y="474" text-anchor="middle" class="node">CMDB &amp; ITSM Enrich</text>
+  <text x="912" y="491" text-anchor="middle" class="ntxt">ServiceNow • BMC Helix</text>
+
+  <rect x="822" y="516" width="180" height="52" rx="6" fill="#1e293b" stroke="#fbbf24"/>
+  <text x="912" y="538" text-anchor="middle" class="node">Masking &amp; Encryption</text>
+  <text x="912" y="555" text-anchor="middle" class="ntxt">Static Masking • Privacy/DSAR</text>
+
+  <!-- Panel B bottom note -->
+  <rect x="38" y="592" width="964" height="36" rx="6" fill="#0f172a" stroke="#34d399"/>
+  <text x="52" y="614" class="pro">✓ Giá trị cốt lõi của DSF Hub: Một màn hình quản trị duy nhất cho On-Prem + Multi-Cloud + File; tiết kiệm ~50–60% số phần cứng Gateway nhờ tăng TPS 2.4–2.6×.</text>
+</svg>

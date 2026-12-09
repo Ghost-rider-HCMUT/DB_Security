@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .hubt { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #6ee7b7; }
+      .box { font: 700 13.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .port { font: 700 11px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .foot { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="ar-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="ab-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="1036" height="536" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">TRUNG TÂM TÍCH HỢP HỆ THỐNG DOANH NGHIỆP (IMPERVA INTEGRATION HUB)</text>
+  <text x="26" y="54" class="sub">Kết nối cụm Imperva MX &amp; Gateways với 6 hệ thống vệ tinh chuẩn Ngân hàng kèm Giao thức &amp; Port mở Firewall</text>
+
+  <!-- CENTER HUB -->
+  <rect x="362" y="162" width="316" height="218" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2.2"/>
+  <text x="520" y="188" text-anchor="middle" class="hubt">IMPERVA DAM CORE CLUSTER</text>
+
+  <rect x="382" y="204" width="276" height="72" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="520" y="228" text-anchor="middle" class="box">Management Server (MX - M180)</text>
+  <text x="520" y="247" text-anchor="middle" class="bsub">HA Active–Standby (VIP) • Policy &amp; Audit</text>
+  <text x="520" y="264" text-anchor="middle" class="bsub" fill="#6ee7b7">Web UI / REST API: HTTPS TCP 8083</text>
+
+  <rect x="382" y="290" width="276" height="72" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="520" y="314" text-anchor="middle" class="box">Gateway Cluster (X2530 / X4530 / X6530)</text>
+  <text x="520" y="333" text-anchor="middle" class="bsub">Cluster N+1 • Thu thập DB Agent &amp; SPAN</text>
+  <text x="520" y="350" text-anchor="middle" class="bsub" fill="#7dd3fc">Action Sets • Syslog Relay • SNMP Agent</text>
+
+  <!-- LEFT 1: SIEM -->
+  <rect x="24" y="84" width="270" height="114" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="38" y="108" class="box" fill="#fde68a">1. SIEM / SOC PLATFORM</text>
+  <text x="38" y="128" class="bsub">Splunk • QRadar • ArcSight • Elastic</text>
+  <text x="38" y="146" class="bsub">Định dạng CEF / LEEF • Kiểm soát EPS</text>
+  <rect x="38" y="160" width="212" height="24" rx="5" fill="#92400e"/>
+  <text x="144" y="176" text-anchor="middle" class="port">Syslog UDP/TCP 514 • TLS 6514</text>
+
+  <!-- LEFT 2: AD / LDAP -->
+  <rect x="24" y="216" width="270" height="114" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.7"/>
+  <text x="38" y="240" class="box" fill="#7dd3fc">2. ACTIVE DIRECTORY / LDAP</text>
+  <text x="38" y="260" class="bsub">Xác thực RBAC &amp; Separation of Duties</text>
+  <text x="38" y="278" class="bsub">Base DN • Bind DN • Map AD Group→Role</text>
+  <rect x="38" y="292" width="212" height="24" rx="5" fill="#0369a1"/>
+  <text x="144" y="308" text-anchor="middle" class="port">LDAP TCP 389 • LDAPS TCP 636</text>
+
+  <!-- LEFT 3: STORAGE -->
+  <rect x="24" y="348" width="270" height="114" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1.7"/>
+  <text x="38" y="372" class="box" fill="#ddd6fe">3. STORAGE (NAS / SAN / NFS)</text>
+  <text x="38" y="392" class="bsub">Lưu Audit dài hạn 1–5 năm (NHNN/PCI)</text>
+  <text x="38" y="410" class="bsub">Online vs Offline • Archiving &amp; Purging</text>
+  <rect x="38" y="424" width="212" height="24" rx="5" fill="#6d28d9"/>
+  <text x="144" y="440" text-anchor="middle" class="port">NFS TCP 2049 • SMB/CIFS TCP 445</text>
+
+  <!-- RIGHT 4: MONITORING -->
+  <rect x="746" y="84" width="270" height="114" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.7"/>
+  <text x="760" y="108" class="box" fill="#7dd3fc">4. MONITORING (ZABBIX / PRTG)</text>
+  <text x="760" y="128" class="bsub">Giám sát CPU, RAM, Disk, HA, Agent</text>
+  <text x="760" y="146" class="bsub">SNMP v2c / v3 (AuthPriv SHA+AES)</text>
+  <rect x="760" y="160" width="212" height="24" rx="5" fill="#0369a1"/>
+  <text x="866" y="176" text-anchor="middle" class="port">SNMP Poll UDP 161 • Trap UDP 162</text>
+
+  <!-- RIGHT 5: MAIL SERVER -->
+  <rect x="746" y="216" width="270" height="114" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="760" y="240" class="box" fill="#fde68a">5. MAIL SERVER (SMTP RELAY)</text>
+  <text x="760" y="260" class="bsub">Gửi Báo cáo Tuân thủ định kỳ (PDF/CSV)</text>
+  <text x="760" y="278" class="bsub">Cảnh báo Sự cố Khẩn cấp &amp; Health Alert</text>
+  <rect x="760" y="292" width="212" height="24" rx="5" fill="#92400e"/>
+  <text x="866" y="308" text-anchor="middle" class="port">SMTP TCP 25 • STARTTLS TCP 587</text>
+
+  <!-- RIGHT 6: ITSM / SOAR / API -->
+  <rect x="746" y="348" width="270" height="114" rx="10" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/>
+  <text x="760" y="372" class="box" fill="#fda4af">6. ITSM / SOAR / AUTOMATION</text>
+  <text x="760" y="392" class="bsub">ServiceNow • Jira • Python / CI-CD</text>
+  <text x="760" y="410" class="bsub">REST API: /SecureSphere/api/v1/...</text>
+  <rect x="760" y="424" width="212" height="24" rx="5" fill="#be123c"/>
+  <text x="866" y="440" text-anchor="middle" class="port">MX REST API • HTTPS TCP 8083 JSON</text>
+
+  <!-- ARROWS: CENTER TO LEFT -->
+  <!-- Hub -> SIEM -->
+  <path d="M 362 215 L 330 215 L 330 141 L 298 141" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <!-- Hub -> AD/LDAP -->
+  <line x1="362" y1="273" x2="298" y2="273" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <!-- Hub -> Storage -->
+  <path d="M 362 330 L 330 330 L 330 405 L 298 405" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#av)"/>
+
+  <!-- ARROWS: CENTER TO RIGHT -->
+  <!-- Hub <-> Monitoring -->
+  <path d="M 678 215 L 710 215 L 710 141 L 742 141" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-start="url(#ab-s)" marker-end="url(#ab)"/>
+  <!-- Hub -> SMTP -->
+  <line x1="678" y1="273" x2="742" y2="273" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <!-- Hub <-> ITSM/SOAR -->
+  <path d="M 678 330 L 710 330 L 710 405 L 742 405" fill="none" stroke="#fb7185" stroke-width="2.2" marker-start="url(#ar-s)" marker-end="url(#ar)"/>
+
+  <!-- BOTTOM INFRA FOOTER -->
+  <rect x="24" y="484" width="992" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+  <text x="520" y="507" text-anchor="middle" class="foot">Nền tảng bắt buộc đi kèm: Đồng bộ giờ NTP (UDP 123) • Phân giải tên DNS (UDP/TCP 53) • Kiểm soát EPS &amp; Retention tránh tràn SIEM/NAS</text>
+</svg>

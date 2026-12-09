@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" width="1040" height="620">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .btitle { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+      .item { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .code { font: 700 11px 'Consolas', 'Courier New', monospace; fill: #fde68a; }
+      .small { font: 700 10.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="1036" height="616" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="28" y="34" class="title">KIẾN TRÚC DBMS CLIENT–SERVER, 2 ĐƯỜNG KẾT NỐI, SQL INJECTION &amp; NATIVE AUDIT VS IMPERVA DAM</text>
+  <text x="28" y="54" class="sub">Phân tách đường mạng TCP (App) vs đường cục bộ IPC/Bequeath (DBA), 4 nhóm SQL và cách Imperva DAM bao phủ toàn diện</text>
+
+  <!-- LEFT COL: PATH 1 (NETWORK + SQLi) -->
+  <rect x="28" y="78" width="296" height="200" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="44" y="100" class="btitle">PATH 1: NETWORK PATH (TCP / TLS)</text>
+  <text x="44" y="118" class="item">• App Server dùng Connection Pool (app_svc)</text>
+  <text x="44" y="136" class="item">• Port: Oracle 1521 • MSSQL 1433</text>
+  <text x="44" y="152" class="item">        PostgreSQL 5432 • MySQL 3306</text>
+
+  <!-- SQLi inset box -->
+  <rect x="42" y="164" width="268" height="102" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="54" y="184" class="bsub" fill="#fda4af">⚠ SQL INJECTION VƯỢT LOGIC ỨNG DỤNG</text>
+  <text x="54" y="203" class="item">Hacker nhập: <tspan class="code">' OR '1'='1' --</tspan></text>
+  <text x="54" y="222" class="code">SELECT * FROM users WHERE</text>
+  <text x="54" y="238" class="code">user='' OR '1'='1' --' AND pw=...</text>
+  <text x="54" y="256" class="item">→ Vượt xác thực / Dump toàn bộ dữ liệu!</text>
+
+  <!-- LEFT COL: PATH 2 (LOCAL IPC / BEQUEATH) -->
+  <rect x="28" y="298" width="296" height="130" rx="10" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="44" y="320" class="btitle">PATH 2: LOCAL PATH (IPC / BEQUEATH)</text>
+  <text x="44" y="340" class="item">• DBA SSH trực tiếp vào máy chủ DB OS</text>
+  <text x="44" y="358" class="code">sqlplus / as sysdba  |  psql (Unix Socket)</text>
+  <text x="44" y="378" class="item">• Đi qua Shared Memory / IPC (0 gói TCP!)</text>
+  <text x="44" y="398" class="item">• Bỏ qua Listener, Firewall mạng &amp; SPAN!</text>
+  <text x="44" y="417" class="bsub" fill="#fde68a">→ CHỈ IMPERVA AGENT BẮT ĐƯỢC ĐƯỜNG NÀY!</text>
+
+  <!-- Arrows into DB Server -->
+  <line x1="324" y1="158" x2="376" y2="158" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="350" y="148" text-anchor="middle" class="small" fill="#7dd3fc">TCP</text>
+
+  <!-- Path 2 bypasses Listener and connects into SQL Engine via bottom-left channel -->
+  <path d="M 324 344 L 352 344 L 352 260 L 584 260" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arr-rose)"/>
+  <text x="466" y="253" text-anchor="middle" class="small" fill="#fda4af">Bypass Listener (Local IPC / Bequeath)</text>
+
+  <!-- MAIN RIGHT CONTAINER: DBMS SERVER -->
+  <rect x="366" y="78" width="646" height="350" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+  <text x="384" y="102" class="btitle">DATABASE SERVER (ORACLE RAC / MSSQL ALWAYSON / POSTGRESQL / DB2)</text>
+
+  <!-- Listener Box -->
+  <rect x="384" y="116" width="176" height="122" rx="9" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="472" y="138" text-anchor="middle" class="btitle" fill="#fef3c7">DB LISTENER</text>
+  <line x1="396" y1="146" x2="548" y2="146" stroke="#78350f" stroke-width="1"/>
+  <text x="396" y="165" class="item">• Nghe cổng :1521 / :1433</text>
+  <text x="396" y="184" class="item">• Nhận TCP / TLS 1.3</text>
+  <text x="396" y="203" class="item">• Xác thực User / Role</text>
+  <text x="396" y="222" class="item">• Tạo Server Process</text>
+
+  <!-- Arrow Listener -> SQL Engine -->
+  <line x1="560" y1="176" x2="584" y2="176" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- SQL Engine & 4 SQL Groups -->
+  <rect x="590" y="116" width="406" height="164" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="606" y="138" class="btitle">SQL ENGINE (PARSER &amp; EXECUTOR — 4 NHÓM LỆNH SQL)</text>
+
+  <!-- DDL Pill -->
+  <rect x="604" y="150" width="184" height="54" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="614" y="168" class="bsub" fill="#fda4af">DDL (Cấu trúc — Audit 100%)</text>
+  <text x="614" y="185" class="code">CREATE / ALTER / DROP</text>
+  <text x="614" y="199" class="item">Phá hủy / đổi schema bảng</text>
+
+  <!-- DML Pill -->
+  <rect x="800" y="150" width="184" height="54" rx="7" fill="#172554" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="810" y="168" class="bsub" fill="#7dd3fc">DML (Dữ liệu — Lọc bảng nhạy)</text>
+  <text x="810" y="185" class="code">SELECT / INSERT / UPDATE</text>
+  <text x="810" y="199" class="item">Đọc / sửa / xóa (DELETE)</text>
+
+  <!-- DCL Pill -->
+  <rect x="604" y="214" width="184" height="54" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="614" y="232" class="bsub" fill="#fde68a">DCL (Phân quyền — Alert ngay)</text>
+  <text x="614" y="249" class="code">GRANT / REVOKE</text>
+  <text x="614" y="263" class="item">Leo thang đặc quyền trái phép</text>
+
+  <!-- TCL Pill -->
+  <rect x="800" y="214" width="184" height="54" rx="7" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="810" y="232" class="bsub" fill="#c4b5fd">TCL (Giao dịch — Transaction)</text>
+  <text x="810" y="249" class="code">COMMIT / ROLLBACK</text>
+  <text x="810" y="263" class="item">Chốt hoặc hoàn tác thay đổi</text>
+
+  <!-- Arrows down from SQL Engine to Native Audit & Data Files -->
+  <line x1="652" y1="280" x2="652" y2="296" stroke="#fb7185" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+  <line x1="846" y1="280" x2="846" y2="296" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Native Audit Box -->
+  <rect x="384" y="302" width="296" height="112" rx="9" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="398" y="323" class="btitle">NATIVE DB AUDIT (4 HẠN CHẾ CHÍ MẠNG)</text>
+  <text x="398" y="343" class="item">✗ Nặng hiệu năng DB Prod (10–30% CPU/I/O)</text>
+  <text x="398" y="361" class="item">✗ DBA (SYSDBA/sa) tắt/xóa log → Sai SoD</text>
+  <text x="398" y="379" class="item">✗ Oracle/MSSQL/PG mỗi hãng 1 kiểu log rời</text>
+  <text x="398" y="397" class="item">✗ Chỉ ghi hậu kiểm — KHÔNG chặn Real-time</text>
+
+  <!-- Data Files Box -->
+  <rect x="696" y="302" width="300" height="112" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.6"/>
+  <text x="710" y="323" class="btitle">DATA FILES &amp; SENSITIVE TABLES</text>
+  <text x="710" y="343" class="item">• CUSTOMERS, ACCOUNTS, CARDS (PII/PCI)</text>
+  <text x="710" y="361" class="item">• Rủi ro: Excessive Privileges &amp; Dormant</text>
+  <text x="710" y="379" class="item">• Nguy cơ: Exfiltration (SELECT/EXPDP)</text>
+  <text x="710" y="397" class="item">• Cần Discovery + Classification + URM</text>
+
+  <!-- BOTTOM FULL-WIDTH BAR: IMPERVA DAM -->
+  <rect x="28" y="460" width="984" height="136" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2.2"/>
+  <text x="48" y="486" class="btitle" fill="#6ee7b7">LỚP BẢO VỆ ĐỘC LẬP — IMPERVA DAM (AGENT GLOBAL MODE + GATEWAY + MX / DSF)</text>
+
+  <!-- Column 1 -->
+  <rect x="46" y="498" width="304" height="82" rx="8" fill="#042f2e" stroke="#10b981" stroke-width="1.2"/>
+  <text x="60" y="518" class="bsub" fill="#6ee7b7">1. BAO PHỦ 100% CẢ 2 ĐƯỜNG (3–7% CPU)</text>
+  <text x="60" y="537" class="item">• Bắt cả Path 1 (TCP/TLS 1.3) lẫn Path 2</text>
+  <text x="60" y="554" class="item">  (Local IPC / Bequeath của DBA)</text>
+  <text x="60" y="571" class="item">• Chuẩn hóa log cho mọi DBMS về 1 mối</text>
+
+  <!-- Column 2 -->
+  <rect x="368" y="498" width="304" height="82" rx="8" fill="#042f2e" stroke="#10b981" stroke-width="1.2"/>
+  <text x="382" y="518" class="bsub" fill="#6ee7b7">2. CHẶN CHỦ ĐỘNG &amp; VIRTUAL PATCHING</text>
+  <text x="382" y="537" class="item">• Phân tích cú pháp SQL L7 chặn SQLi</text>
+  <text x="382" y="554" class="item">• Cắt phiên TCP RST khi DCL/DDL trái phép</text>
+  <text x="382" y="571" class="item">• Vá ảo lỗ hổng DBMS CVE không cần downtime</text>
+
+  <!-- Column 3 -->
+  <rect x="690" y="498" width="304" height="82" rx="8" fill="#042f2e" stroke="#10b981" stroke-width="1.2"/>
+  <text x="704" y="518" class="bsub" fill="#6ee7b7">3. AUDIT ĐỘC LẬP (SoD) &amp; UUT</text>
+  <text x="704" y="537" class="item">• Log đẩy ra Gateway/MX/SIEM/NAS (ký số)</text>
+  <text x="704" y="554" class="item">• DBA không có quyền tắt hay xóa log DAM</text>
+  <text x="704" y="571" class="item">• UUT ánh xạ đúng User thật sau Pool App</text>
+
+  <!-- Upward monitoring arrows from Imperva DAM bar -->
+  <line x1="176" y1="460" x2="176" y2="434" stroke="#34d399" stroke-width="2.4" marker-end="url(#arr-em)"/>
+  <line x1="532" y1="460" x2="532" y2="434" stroke="#34d399" stroke-width="2.4" marker-end="url(#arr-em)"/>
+  <line x1="846" y1="460" x2="846" y2="434" stroke="#34d399" stroke-width="2.4" marker-end="url(#arr-em)"/>
+</svg>
