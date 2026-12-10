@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 618" width="980" height="618">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .mono { font: 700 10.8px 'Consolas', 'Courier New', monospace; }
+      .pill { font: 700 10.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="976" height="614" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">ĐƯỜNG ỐNG LOG BỀN VỮNG (RSYSLOG DISK QUEUE + NFSv4) &amp; NGUYÊN TẮC SoD</text>
+  <text x="26" y="54" class="sub">Bài 11 — Câu 4 &amp; Phần B: Chống mất log khi SIEM reboot &amp; lọc báo cáo SOC  |  Câu 5: DBA xóa log cục bộ vs Imperva DAM</text>
+
+  <!-- ==================== PANEL 1: RSYSLOG QUEUE + SOC SCRIPT + NFSV4 ==================== -->
+  <rect x="20" y="70" width="940" height="316" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="20" y="70" width="940" height="28" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="34" y="89" class="sec" fill="#6ee7b7">PHẦN 1 (CÂU 4 &amp; BÀI TẬP B) — POSTGRESQL pgaudit → RSYSLOG DISK QUEUE → VM3 SIEM → SOC SCRIPT &amp; NFSv4</text>
+
+  <!-- Step 1: PostgreSQL + pgaudit -->
+  <rect x="34" y="114" width="174" height="96" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="121" y="135" text-anchor="middle" class="box" fill="#ddd6fe">VM2: POSTGRESQL 16</text>
+  <text x="121" y="152" text-anchor="middle" class="bsub">192.168.56.20</text>
+  <text x="121" y="170" text-anchor="middle" class="pill" fill="#c4b5fd">pgaudit (READ/DDL/ROLE)</text>
+  <text x="121" y="187" text-anchor="middle" class="bsub">stderr,syslog (LOCAL0)</text>
+  <text x="121" y="202" text-anchor="middle" class="bsub">prefix: %m ... client=%h</text>
+
+  <line x1="208" y1="162" x2="240" y2="162" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#av)"/>
+  <text x="224" y="153" text-anchor="middle" class="pill" fill="#ddd6fe">LOCAL0</text>
+
+  <!-- Step 2: VM2 rsyslog Disk-Assisted Queue -->
+  <rect x="246" y="114" width="218" height="96" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="355" y="135" text-anchor="middle" class="box" fill="#fde68a">VM2: RSYSLOG (DISK QUEUE)</text>
+  <text x="355" y="153" text-anchor="middle" class="mono" fill="#fde68a">queue.type="LinkedList"</text>
+  <text x="355" y="169" text-anchor="middle" class="mono" fill="#cbd5e1">maxdiskspace="100m"</text>
+  <text x="355" y="185" text-anchor="middle" class="mono" fill="#cbd5e1">saveonshutdown="on"</text>
+  <text x="355" y="201" text-anchor="middle" class="mono" fill="#6ee7b7">resumeRetryCount="-1"</text>
+
+  <!-- Arrow TCP 514 -->
+  <line x1="464" y1="162" x2="514" y2="162" stroke="#34d399" stroke-width="2.3" marker-end="url(#ag)"/>
+  <text x="489" y="152" text-anchor="middle" class="pill" fill="#6ee7b7">TCP 514</text>
+  <text x="489" y="177" text-anchor="middle" class="bsub">(Prod: 6514)</text>
+
+  <!-- Step 3: VM3 SIEM Collector -->
+  <rect x="520" y="114" width="188" height="96" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.7"/>
+  <text x="614" y="135" text-anchor="middle" class="box" fill="#6ee7b7">VM3: SIEM COLLECTOR</text>
+  <text x="614" y="152" text-anchor="middle" class="lbl" fill="#a7f3d0">192.168.56.30</text>
+  <text x="614" y="171" text-anchor="middle" class="mono" fill="#d1fae5">/var/log/remotedb/</text>
+  <text x="614" y="187" text-anchor="middle" class="mono" fill="#d1fae5">pg-audit.log</text>
+  <text x="614" y="203" text-anchor="middle" class="pill" fill="#fde68a">DBA không có quyền vào!</text>
+
+  <line x1="708" y1="162" x2="740" y2="162" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+  <!-- Step 4: Daily SOC Alert Script -->
+  <rect x="746" y="114" width="200" height="96" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="846" y="134" text-anchor="middle" class="box" fill="#7dd3fc">DAILY SOC SCRIPT (17:30)</text>
+  <text x="846" y="151" text-anchor="middle" class="mono" fill="#cbd5e1">soc_daily_pg_report.sh</text>
+  <text x="846" y="169" text-anchor="middle" class="bsub">• Đếm fail theo client=IP (&gt;=5)</text>
+  <text x="846" y="185" text-anchor="middle" class="bsub">• Lọc AUDIT:.*,(DDL|ROLE),</text>
+  <text x="846" y="202" text-anchor="middle" class="pill" fill="#6ee7b7">→ Báo cáo Trưởng phòng ATTT</text>
+
+  <!-- Sub-box Left: VM3 Reboot Comparison -->
+  <line x1="355" y1="210" x2="355" y2="230" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#aa)"/>
+  <rect x="190" y="234" width="412" height="82" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="204" y="254" class="lbl" fill="#fde68a">⚡ KHI VM3 REBOOT BẢO TRÌ 5 PHÚT (CÂU 4):</text>
+  <text x="204" y="274" class="bsub" fill="#6ee7b7">✓ TCP 514 + Disk Queue: Đệm đĩa VM2 → tự xả bù khi VM3 lên (0 mất log!)</text>
+  <text x="204" y="293" class="bsub" fill="#fda4af">✗ UDP 514 (@): Fire-and-Forget (không ACK) → Mất trắng 100% log 5 phút!</text>
+  <text x="204" y="309" class="bsub" fill="#94a3b8">Bẫy: Quên resumeRetryCount="-1" sẽ khiến rsyslog bỏ cuộc &amp; vứt log!</text>
+
+  <!-- Sub-box Right: NFSv4 Archive -->
+  <rect x="616" y="234" width="330" height="82" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="781" y="254" text-anchor="middle" class="box" fill="#7dd3fc">KHO LƯU TRỮ DÀI HẠN — NFSv4 (TCP 2049)</text>
+  <text x="781" y="273" text-anchor="middle" class="mono" fill="#cbd5e1">/mnt/audit_archive → /srv/nfs/db_archive</text>
+  <text x="781" y="291" text-anchor="middle" class="bsub">Nén tar.gz định kỳ • Quyền nobody:nobody (root_squash)</text>
+  <text x="781" y="308" text-anchor="middle" class="pill" fill="#6ee7b7">fstab: _netdev,soft,timeo=30 (chống treo boot 90s!)</text>
+
+  <!-- Routed NFSv4 Arrow from VM2 bottom -> under reboot box -> NFSv4 box -->
+  <path d="M 121 210 L 121 352 L 781 352 L 781 322" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#ab)"/>
+  <rect x="260" y="340" width="370" height="22" rx="4" fill="#111827"/>
+  <text x="445" y="355" text-anchor="middle" class="pill" fill="#7dd3fc">Luồng Archive song song: tar -czf đẩy file nén sang VM3 qua NFSv4 (TCP 2049)</text>
+
+  <!-- ==================== PANEL 2: SOD & IMPERVA DAM (CAU 5) ==================== -->
+  <rect x="20" y="400" width="940" height="202" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="20" y="400" width="940" height="28" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1"/>
+  <text x="34" y="419" class="sec" fill="#ddd6fe">PHẦN 2 (CÂU 5) — TÁCH BIỆT TRÁCH NHIỆM (SoD): DBA XÓA LOG CỤC BỘ VS SỨC MẠNH IMPERVA DAM</text>
+
+  <!-- Left Half: Mini-Lab SoD -->
+  <rect x="34" y="440" width="446" height="148" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+  <text x="48" y="460" class="lbl" fill="#6ee7b7">1. MINI-LAB: DBA XÓA LOG SAU KHI NÂNG QUYỀN (KỊCH BẢN 3)</text>
+
+  <rect x="46" y="472" width="166" height="54" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.3"/>
+  <text x="129" y="490" text-anchor="middle" class="pill" fill="#fda4af">DBA Local trên VM2</text>
+  <text x="129" y="505" text-anchor="middle" class="bsub">ALTER ROLE SUPERUSER</text>
+  <text x="129" y="519" text-anchor="middle" class="mono" fill="#fecdd3">rm -rf .../data/log/*</text>
+
+  <line x1="212" y1="499" x2="238" y2="499" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="244" y="472" width="224" height="54" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.3"/>
+  <text x="356" y="490" text-anchor="middle" class="pill" fill="#6ee7b7">✓ VM3 ĐÃ GIỮ BẰNG CHỨNG!</text>
+  <text x="356" y="506" text-anchor="middle" class="bsub">Log [local] đã bay realtime sang VM3</text>
+  <text x="356" y="520" text-anchor="middle" class="bsub">Xóa log VM2 không rút lại được!</text>
+
+  <text x="48" y="548" class="desc" fill="#fde68a">⚠ Giới hạn Native Audit: Nếu DBA có quyền root tắt pgaudit hoặc</text>
+  <text x="48" y="566" class="desc" fill="#fde68a">dừng rsyslog TRƯỚC khi làm bậy → Native Audit vẫn có thể bị bịt miệng!</text>
+
+  <!-- Right Half: Imperva DAM SoD -->
+  <rect x="496" y="440" width="450" height="148" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="510" y="460" class="lbl" fill="#ddd6fe">2. CHUẨN NGÂN HÀNG: TẠI SAO BẮT BUỘC DÙNG IMPERVA DAM?</text>
+
+  <rect x="510" y="472" width="422" height="30" rx="5" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+  <text x="520" y="491" class="bsub" fill="#e2e8f0"><tspan font-weight="700" fill="#7dd3fc">[1] Độc lập DB Engine:</tspan> Imperva Agent không phụ thuộc pgaudit của DBA.</text>
+
+  <rect x="510" y="509" width="422" height="32" rx="5" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="520" y="529" class="bsub" fill="#e2e8f0"><tspan font-weight="700" fill="#fda4af">[2] Heartbeat chống phá:</tspan> Kill Agent → nổ Critical Alert sang QRadar!</text>
+
+  <rect x="510" y="548" width="422" height="30" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="520" y="567" class="bsub" fill="#e2e8f0"><tspan font-weight="700" fill="#6ee7b7">[3] SoD tuyệt đối:</tspan> MX + NAS WORM + SIEM (TT 09/50, PCI-DSS 10.5).</text>
+</svg>

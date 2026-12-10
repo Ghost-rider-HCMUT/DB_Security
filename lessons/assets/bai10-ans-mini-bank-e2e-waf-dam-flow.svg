@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 584" width="1000" height="584">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .pill { font: 700 10.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="996" height="580" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">KIẾN TRÚC END-TO-END NGÂN HÀNG: WAF + DAM + DRA + PAM/ITSM + DUAL-PATH LOGGING</text>
+  <text x="26" y="54" class="sub">Bài 10 — Phần B (Capstone): Bắt trọn TLS 1.3 &amp; Local DBA • Chặn SQLi tại WAF • ML nội gián • Lưu 3 năm &amp; SIEM &lt; 300 EPS</text>
+
+  <!-- ==================== LAYER 1: PRODUCTION TRAFFIC PATH ==================== -->
+  <rect x="18" y="70" width="964" height="132" rx="10" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+  <text x="32" y="88" class="pill" fill="#7dd3fc">TẦNG 1 — LUỒNG GIAO DỊCH PRODUCTION (INTERNET BANKING &amp; CORE BANKING ORACLE 19c RAC)</text>
+
+  <!-- 1. End User / Attacker -->
+  <rect x="30" y="98" width="136" height="90" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="98" y="120" text-anchor="middle" class="box">END-USER / WEB</text>
+  <text x="98" y="138" text-anchor="middle" class="bsub">Internet Banking</text>
+  <text x="98" y="154" text-anchor="middle" class="bsub">HTTPS / Cookie / JWT</text>
+  <text x="98" y="174" text-anchor="middle" class="pill" fill="#fda4af">(hoặc tấn công SQLi)</text>
+
+  <line x1="166" y1="143" x2="196" y2="143" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+  <!-- 2. Imperva WAF -->
+  <rect x="202" y="98" width="166" height="90" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.7"/>
+  <text x="285" y="118" text-anchor="middle" class="box" fill="#6ee7b7">IMPERVA WAF (YC 2)</text>
+  <text x="285" y="135" text-anchor="middle" class="bsub">WAF Gateway / Cloud WAF</text>
+  <text x="285" y="151" text-anchor="middle" class="bsub">Gắn User + IP + Cookie</text>
+  <rect x="210" y="160" width="150" height="20" rx="4" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="285" y="174" text-anchor="middle" class="pill" fill="#fda4af">Chặn SQLi (Không rớt Pool)</text>
+
+  <line x1="368" y1="143" x2="396" y2="143" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <!-- 3. App Server + Pool -->
+  <rect x="402" y="98" width="168" height="90" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="486" y="118" text-anchor="middle" class="box">APP SERVER + POOL</text>
+  <text x="486" y="136" text-anchor="middle" class="bsub">Connection Pool (svc_mb)</text>
+  <text x="486" y="153" text-anchor="middle" class="pill" fill="#6ee7b7">SET_IDENTIFIER(user)</text>
+  <text x="486" y="170" text-anchor="middle" class="bsub">CLEAR trong finally / UUT</text>
+
+  <line x1="570" y1="143" x2="600" y2="143" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text x="585" y="134" text-anchor="middle" class="pill" fill="#fde68a">TLS 1.3</text>
+
+  <!-- 4. Oracle 19c RAC + DB Agent -->
+  <rect x="606" y="96" width="204" height="94" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="708" y="116" text-anchor="middle" class="box" fill="#ddd6fe">ORACLE 19c RAC (2 NODE)</text>
+  <text x="708" y="133" text-anchor="middle" class="bsub">Bật TLS 1.3 (PFS) + Local IPC</text>
+  <rect x="614" y="140" width="188" height="22" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1.1"/>
+  <text x="708" y="155" text-anchor="middle" class="pill" fill="#6ee7b7">DB Agent (Global Mode)</text>
+  <text x="708" y="179" text-anchor="middle" class="bsub">Auto-Bypass ~3–7% (YC 1)</text>
+
+  <!-- 5. DBA via PAM / ITSM -->
+  <line x1="844" y1="143" x2="816" y2="143" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <rect x="844" y="98" width="126" height="90" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="907" y="118" text-anchor="middle" class="box" fill="#fde68a">DBA (PAM + ITSM)</text>
+  <text x="907" y="136" text-anchor="middle" class="bsub">CyberArk PAM Vault</text>
+  <text x="907" y="153" text-anchor="middle" class="bsub">Local SSH / sysdba</text>
+  <text x="907" y="170" text-anchor="middle" class="pill" fill="#fde68a">Đối soát 4 tiêu chí</text>
+
+  <!-- ==================== LAYER 2: IMPERVA CONTROL & ANALYTICS ==================== -->
+  <rect x="18" y="218" width="964" height="128" rx="10" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+  <text x="32" y="236" class="pill" fill="#6ee7b7">TẦNG 2 — BỘ NÃO GIÁM SÁT, TƯƠNG QUAN WAF–DAM &amp; PHÁT HIỆN NỘI GIÁN ML (SECURITY ZONE)</text>
+
+  <!-- WAF <-> MX Correlation arrows -->
+  <line x1="258" y1="188" x2="258" y2="246" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="298" y1="252" x2="298" y2="194" stroke="#fb7185" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+  <text x="200" y="212" text-anchor="middle" class="pill" fill="#6ee7b7">HTTP Context</text>
+  <text x="358" y="212" text-anchor="middle" class="pill" fill="#fda4af">Lệnh chặn SQLi</text>
+
+  <!-- Agent -> GW Cluster arrow -->
+  <path d="M 708 190 L 708 212 L 548 212 L 548 246" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#av)"/>
+  <text x="634" y="208" text-anchor="middle" class="pill" fill="#ddd6fe">100% SQL giải mã + Local DBA</text>
+
+  <!-- MX HA -->
+  <rect x="64" y="252" width="276" height="80" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.7"/>
+  <text x="202" y="274" text-anchor="middle" class="box" fill="#6ee7b7">IMPERVA MX MANAGER HA (2 × M180)</text>
+  <text x="202" y="293" text-anchor="middle" class="bsub">WAF–DAM Correlation (xác thực SQLi ~100%)</text>
+  <text x="202" y="310" text-anchor="middle" class="bsub">Quản trị Policy • Đối soát ITSM • Báo cáo NHNN</text>
+
+  <!-- GW <-> MX -->
+  <line x1="422" y1="292" x2="346" y2="292" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="384" y="284" text-anchor="middle" class="pill" fill="#6ee7b7">Alerts/Log</text>
+
+  <!-- GW Cluster N+1 -->
+  <rect x="422" y="252" width="246" height="80" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.7"/>
+  <text x="545" y="274" text-anchor="middle" class="box" fill="#6ee7b7">GW CLUSTER N+1 (X-SERIES)</text>
+  <text x="545" y="293" text-anchor="middle" class="bsub">Phân tích SQL thời gian thực</text>
+  <text x="545" y="310" text-anchor="middle" class="bsub">Áp Security Policy &amp; Audit Policy</text>
+
+  <!-- GW -> DRA -->
+  <line x1="668" y1="292" x2="716" y2="292" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#av)"/>
+  <text x="692" y="284" text-anchor="middle" class="pill" fill="#ddd6fe">Stream</text>
+
+  <!-- Imperva DRA -->
+  <rect x="722" y="252" width="244" height="80" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.7"/>
+  <text x="844" y="273" text-anchor="middle" class="box" fill="#ddd6fe">IMPERVA DRA + CLASSIFICATION</text>
+  <text x="844" y="291" text-anchor="middle" class="bsub">AI/ML: USER × DATA + Peer Group (2–4w)</text>
+  <text x="844" y="308" text-anchor="middle" class="pill" fill="#fde68a">YC 3: Bắt nội gián ngoài giờ (Insights)</text>
+
+  <!-- ==================== LAYER 3: DUAL-PATH LOGGING (YEU CAU 4) ==================== -->
+  <rect x="18" y="362" width="964" height="134" rx="10" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+  <text x="32" y="380" class="pill" fill="#fde68a">TẦNG 3 — CHIẾN LƯỢC TÁCH 2 LUỒNG LOG (DUAL-PATH LOGGING — YÊU CẦU 4: LƯU 3 NĂM NHNN &amp; NGÂN SÁCH 300 EPS)</text>
+
+  <!-- Down arrows to NAS & SIEM -->
+  <line x1="202" y1="332" x2="202" y2="396" stroke="#38bdf8" stroke-width="2.3" marker-end="url(#ab)"/>
+  <text x="122" y="356" text-anchor="middle" class="pill" fill="#7dd3fc">100% Raw Audit (NFSv4)</text>
+
+  <path d="M 272 332 L 272 354 L 642 354 L 642 396" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <text x="480" y="350" text-anchor="middle" class="pill" fill="#fde68a">Chỉ đẩy Alerts + DBA/DDL/ITSM (TLS 6514)</text>
+
+  <line x1="844" y1="332" x2="844" y2="396" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#av)"/>
+  <text x="908" y="356" text-anchor="middle" class="pill" fill="#ddd6fe">DRA Incidents</text>
+
+  <!-- Path 1: NAS Archive -->
+  <rect x="34" y="402" width="428" height="82" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.7"/>
+  <text x="248" y="424" text-anchor="middle" class="box" fill="#7dd3fc">LUỒNG 1: NAS ENTERPRISE — NFSv4 (TCP 2049)</text>
+  <text x="248" y="443" text-anchor="middle" class="desc">Nén &amp; lưu 100% Raw Audit SQL trong 3–5 năm (WORM chỉ đọc)</text>
+  <text x="248" y="464" text-anchor="middle" class="pill" fill="#6ee7b7">✓ Đạt chuẩn TT 09/2020 &amp; TT 50/2024 NHNN • Tiêu tốn 0 EPS trên SIEM!</text>
+
+  <!-- Path 2: SOC SIEM -->
+  <rect x="518" y="402" width="448" height="82" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="742" y="424" text-anchor="middle" class="box" fill="#fde68a">LUỒNG 2: SOC SIEM — SYSLOG OVER TLS (TCP 6514, CEF/LEEF)</text>
+  <text x="742" y="443" text-anchor="middle" class="desc">Chỉ đẩy: High/Critical Alerts + Thao tác DBA/DDL (ITSM) + DRA Incidents</text>
+  <text x="742" y="464" text-anchor="middle" class="pill" fill="#6ee7b7">✓ Cắt giảm &gt;95% nhiễu • Vận hành mượt dưới ngưỡng 300 EPS!</text>
+
+  <!-- ==================== FOOTER: PREMIUM SUPPORT (YEU CAU 5) ==================== -->
+  <rect x="18" y="510" width="964" height="58" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="500" y="532" text-anchor="middle" class="lbl" fill="#6ee7b7">YÊU CẦU 5 — GÓI PREMIUM SUPPORT (24×7×365): Advanced RMA gửi trước trong 1 ngày làm việc (cho toàn bộ PROD X-series &amp; M180)</text>
+  <text x="500" y="553" text-anchor="middle" class="desc" fill="#d1fae5">Cam kết Support Guide 2024: Trả máy lỗi trong 10 ngày lịch • Cấm cài 3rd-party Agent (EDR/AV) lên Appliance • Gia hạn sớm tránh phạt 20%</text>
+</svg>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm nang Enterprise: Triển khai &amp; Tích hợp Database Security (Imperva DAM v14.19 / DSF Hub)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 16mm 13mm 17mm 13mm;
+      @top-left {
+        content: "ENTERPRISE HANDBOOK • DATABASE SECURITY & IMPERVA DAM/DSF";
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #64748b;
+        letter-spacing: 0.4px;
+      }
+      @bottom-left {
+        content: "Lộ trình Kỹ sư Triển khai & Tích hợp Bảo mật CSDL (A–Z)";
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-right {
+        content: "Trang " counter(page) " / " counter(pages);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 8.5pt;
+        font-weight: 700;
+        color: #1e3a5f;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @top-left { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.58;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover-page {
+      width: 210mm;
+      height: 297mm;
+      background: linear-gradient(150deg, #0b1220 0%, #0f172a 55%, #162e4d 100%);
+      color: #f8fafc;
+      padding: 24mm 20mm 20mm 20mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-accent-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6mm;
+      background: linear-gradient(90deg, #10b981 0%, #38bdf8 55%, #818cf8 100%);
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid #34d399;
+      color: #6ee7b7;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 16mm;
+    }
+    .cover-title {
+      font-size: 29pt;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #ffffff;
+      margin: 0 0 8mm 0;
+    }
+    .cover-title span {
+      color: #38bdf8;
+    }
+    .cover-subtitle {
+      font-size: 13pt;
+      line-height: 1.55;
+      color: #cbd5e1;
+      max-width: 158mm;
+      margin: 0 0 12mm 0;
+      border-left: 4px solid #10b981;
+      padding-left: 14px;
+    }
+    .cover-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8mm 0 14mm 0;
+    }
+    .metric-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-top: 3px solid #38bdf8;
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .metric-card.em { border-top-color: #34d399; }
+    .metric-card.am { border-top-color: #fbbf24; }
+    .metric-card.vi { border-top-color: #a78bfa; }
+    .metric-num {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.1;
+    }
+    .metric-lbl {
+      font-size: 8.5pt;
+      color: #94a3b8;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .cover-pillars {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 9.5pt;
+      color: #e2e8f0;
+    }
+    .cover-pillars h3 {
+      margin: 0 0 8px 0;
+      font-size: 10pt;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .cover-pillars ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.65;
+    }
+    .cover-footer {
+      border-top: 1px solid #334155;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9pt;
+      color: #94a3b8;
+    }
+
+    /* ================= TOC PAGE ================= */
+    .toc-page {
+      page-break-after: always;
+    }
+    .toc-header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-left: 6px solid #10b981;
+      margin-bottom: 18px;
+    }
+    .toc-header h1 {
+      margin: 0;
+      font-size: 18pt;
+      color: #ffffff;
+      border: none;
+      padding: 0;
+    }
+    .toc-header p {
+      margin: 4px 0 0 0;
+      font-size: 9.5pt;
+      color: #94a3b8;
+    }
+    .toc-group {
+      margin-bottom: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    .toc-group-title {
+      background: #1e3a5f;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 10pt;
+      padding: 7px 14px;
+      letter-spacing: 0.3px;
+    }
+    .toc-group-title.g2 { background: #064e3b; }
+    .toc-group-title.g3 { background: #2e1065; }
+    .toc-group-title.g4 { background: #451a03; }
+    .toc-group-title.g5 { background: #334155; }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 6px 14px;
+      background: #ffffff;
+    }
+    .toc-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 9.5pt;
+    }
+    .toc-list li:last-child { border-bottom: none; }
+    .toc-list a {
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .toc-list span.toc-sub {
+      display: block;
+      font-size: 8.5pt;
+      color: #475569;
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    /* ================= PART DIVIDER ================= */
+    .part-divider {
+      page-break-before: always;
+      page-break-after: always;
+      height: 255mm;
+      background: linear-gradient(160deg, #0f172a 0%, #1e3a5f 100%);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 40mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 8px solid #34d399;
+    }
+    .part-tag {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #34d399;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .part-title {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 14px 0;
+      line-height: 1.25;
+    }
+    .part-desc {
+      font-size: 12pt;
+      color: #cbd5e1;
+      line-height: 1.65;
+      max-width: 150mm;
+    }
+
+    /* ================= LESSON CONTENT ================= */
+    .lesson-section {
+      page-break-before: always;
+    }
+    .lesson-content h1 {
+      font-size: 16.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border-left: 6px solid #1e3a5f;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 0 0 12px 0;
+      line-height: 1.3;
+      break-after: avoid;
+    }
+    .lesson-content h2 {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #1e3a5f;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin: 18px 0 10px 0;
+      break-after: avoid;
+    }
+    .lesson-content h3 {
+      font-size: 11.2pt;
+      font-weight: 700;
+      color: #065f46;
+      margin: 14px 0 6px 0;
+      break-after: avoid;
+    }
+    .lesson-content h4 {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #334155;
+      margin: 10px 0 5px 0;
+      break-after: avoid;
+    }
+    .lesson-content p {
+      margin: 6px 0 8px 0;
+      text-align: left;
+    }
+    .lesson-content ul, .lesson-content ol {
+      margin: 5px 0 9px 0;
+      padding-left: 20px;
+    }
+    .lesson-content li {
+      margin-bottom: 3.5px;
+    }
+    .lesson-content hr {
+      border: none;
+      border-top: 1px solid #cbd5e1;
+      margin: 14px 0;
+      clear: both;
+    }
+    .lesson-content a {
+      color: #0284c7;
+      text-decoration: none;
+    }
+
+    /* Inline code */
+    .lesson-content code {
+      font-family: Consolas, 'Cascadia Code', 'Courier New', monospace;
+      font-size: 8.8pt;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    /* Inline code inside dark right-side Acronym Boxes & dark table headers */
+    .lesson-content div[style*="background-color:#0f172a"] code,
+    .lesson-content thead code {
+      background: #1e293b;
+      color: #7dd3fc;
+    }
+
+    /* Right-side Acronym Box print polish */
+    .lesson-content div[style*="float:right"] {
+      width: 240px !important;
+      max-width: 39% !important;
+      font-size: 8.3pt !important;
+      line-height: 1.45 !important;
+      padding: 9px 11px !important;
+      margin: 2px 0 10px 14px !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Fenced code blocks */
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin: 10px 0 12px 0;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.3pt;
+      line-height: 1.45;
+      break-inside: avoid;
+      clear: both;
+    }
+    pre.code-block .code-lang {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 3px;
+    }
+    pre.code-block code {
+      background: transparent;
+      color: #e2e8f0;
+      padding: 0;
+      font-size: 8.3pt;
+    }
+
+    /* Blockquotes */
+    blockquote.callout {
+      margin: 10px 0 12px 0;
+      padding: 9px 14px;
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      border-radius: 0 6px 6px 0;
+      color: #0f172a;
+      font-size: 9.4pt;
+      break-inside: avoid;
+    }
+
+    /* Math blocks */
+    .math-block {
+      margin: 10px 0 12px 0;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #6366f1;
+      border-radius: 6px;
+      text-align: center;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 11pt;
+      font-weight: 600;
+      color: #0f172a;
+      break-inside: avoid;
+      clear: both;
+    }
+
+    /* SVG figures */
+    figure.svg-figure {
+      margin: 12px 0 14px 0;
+      padding: 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      clear: both;
+    }
+    figure.svg-figure img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+    figure.svg-figure figcaption {
+      font-size: 8.5pt;
+      color: #475569;
+      font-style: italic;
+      margin-top: 5px;
+    }
+
+    /* HTML Tables */
+    .lesson-content table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      margin: 10px 0 14px 0 !important;
+      font-size: 8.7pt !important;
+      clear: both;
+    }
+    .lesson-content thead {
+      display: table-header-group;
+    }
+    .lesson-content tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .lesson-content th, .lesson-content td {
+      padding: 6.5px 8px !important;
+      vertical-align: top;
+      word-break: break-word;
+    }
+
+    /* Expanded Details (Section 9 Answer Keys) */
+    .lesson-content details {
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      background: #f8fafc;
+      margin: 10px 0 14px 0;
+      padding: 0 12px 10px 12px;
+      clear: both;
+    }
+    .lesson-content details summary {
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 9.5pt;
+      padding: 7px 12px;
+      margin: 0 -12px 10px -12px;
+      border-radius: 7px 7px 0 0;
+      list-style: none;
+      break-after: avoid;
+    }
+    .lesson-content details summary code {
+      background: #0f172a;
+      color: #7dd3fc;
+    }
+
+    /* Screen preview helper */
+    @media screen {
+      body {
+        background: #e2e8f0;
+        padding: 20px 0;
+      }
+      .book-wrapper {
+        width: 210mm;
+        margin: 0 auto;
+        background: #ffffff;
+        box-shadow: 0 12px 40px rgba(15, 23, 42, 0.2);
+      }
+      .toc-page, .lesson-section {
+        padding: 16mm 14mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="book-wrapper">
+    <!-- ==================== COVER PAGE ==================== -->
+    <section class="cover-page">
+      <div class="cover-accent-top"></div>
+      <div>
+        <div class="cover-badge">ENTERPRISE TECHNICAL HANDBOOK • THALES / IMPERVA DAM v14.19 &amp; DSF HUB</div>
+        <h1 class="cover-title">Cẩm nang Triển khai &amp; Tích hợp<br /><span>Database Security</span> từ A–Z</h1>
+        <p class="cover-subtitle">
+          Giáo trình đào tạo thực chiến từ số 0 đến Kỹ sư Triển khai &amp; Tích hợp Bảo mật CSDL chuẩn Ngân hàng —
+          bao trọn nền tảng Hạ tầng (Mạng, Linux, Database), kiến trúc Imperva DAM/DSF Hub,
+          tích hợp SIEM/AD/PAM/NAS, Mini-Lab và Dự án Tốt nghiệp Ngân hàng ABC.
+        </p>
+
+        <div class="cover-metrics">
+          <div class="metric-card">
+            <div class="metric-num">12</div>
+            <div class="metric-lbl">Học phần A–Z</div>
+          </div>
+          <div class="metric-card em">
+            <div class="metric-num">43</div>
+            <div class="metric-lbl">Sơ đồ Vector SVG</div>
+          </div>
+          <div class="metric-card am">
+            <div class="metric-num">123</div>
+            <div class="metric-lbl">Khái niệm Từ điển</div>
+          </div>
+          <div class="metric-card vi">
+            <div class="metric-num">72</div>
+            <div class="metric-lbl">Đáp án Thực chiến</div>
+          </div>
+        </div>
+
+        <div class="cover-pillars">
+          <h3>Phạm vi Toàn bộ Tài liệu</h3>
+          <ul>
+            <li><strong>Phần 1 — Nền tảng Hạ tầng (Bài 1–4):</strong> Thiết bị mạng từ số 0, OSI/CIDR/ARP/TLS 1.3 PFS, Linux RHEL Internals, DBMS Internals &amp; SQL Injection.</li>
+            <li><strong>Phần 2 — Làm chủ Imperva DAM v14.19 &amp; DSF Hub (Bài 5–8):</strong> Kiến trúc MX/SOM/GW/Agent/DRA/DSF Hub, Sizing X2530/X4530/X6530 &amp; M180, Cài đặt HA/Fail-safe, Sites Tree/Profiling/Policy.</li>
+            <li><strong>Phần 3 — Tích hợp Hệ thống Doanh nghiệp (Bài 9–10):</strong> SIEM (CEF/LEEF/TLS 6514), AD/LDAPS, NAS/NFS WORM, SNMPv3, MX REST API, Connection Pooling/UUT, PAM/ITSM, WAF+DAM &amp; Support Guide 2024.</li>
+            <li><strong>Phần 4 — Thực hành &amp; Tốt nghiệp (Bài 11–12):</strong> Mini-Lab 3 VM (PostgreSQL + pgaudit + TLS 1.3 + rsyslog/NFS) và Hồ sơ Dự án Ngân hàng ABC (LLD + BOM + 15 UAT + Runbook + 15 Câu Phỏng vấn).</li>
+            <li><strong>Phụ lục — Từ điển Toàn tập:</strong> 123 thuật ngữ &amp; thiết bị thường gặp tra cứu tức thì.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <div><strong>Phiên bản:</strong> Enterprise Edition 1.0 (Full Illustrated &amp; Answered)</div>
+        <div><strong>Chuẩn tham chiếu:</strong> Imperva DAM v14.19 • DSF 2024 • TT 09/50 NHNN • PCI-DSS</div>
+      </div>
+    </section>
+
+    <!-- ==================== TABLE OF CONTENTS ==================== -->
+    <section class="toc-page">
+      <div class="toc-header">
+        <h1>MỤC LỤC TỔNG THỂ (TABLE OF CONTENTS)</h1>
+        <p>Toàn bộ 12 học phần chuyên sâu A–Z (đã mở sẵn 72 đáp án chi tiết kèm sơ đồ đường đi Request) + Từ điển 123 Khái niệm</p>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title">PHẦN 1: NỀN TẢNG HẠ TẦNG (MẠNG • LINUX • DATABASE)</div>
+        <ul class="toc-list">
+          <li><a href="#bai-01">Bài 1: Bức tranh Toàn cảnh Hệ thống Ngân hàng &amp; Vai trò Kỹ sư Triển khai DB Security</a><span class="toc-sub">Bề mặt tấn công, TT 09 &amp; TT 50 NHNN, PCI-DSS, SoD 3 chân, Imperva vs Guardium vs AVDF, vòng đời SI</span></li>
+          <li><a href="#bai-02">Bài 2: Networking Thực chiến A–Z — Từ Thiết bị Số 0 đến TLS 1.3 PFS &amp; HA</a><span class="toc-sub">Switch/Router/Gateway/Proxy/NAS từ số 0, OSI, Nhị phân AND/Subnetting, VLAN 802.1Q, TCP RST, SPAN/Inline/Agent, TLS 1.3 PFS, GARP/IPMI</span></li>
+          <li><a href="#bai-03">Bài 3: Linux Thực chiến A–Z cho Kỹ sư Triển khai</a><span class="toc-sub">Ring 0/3 &amp; Kernel ABI, RAM Page Cache/OOM Killer, Inode/FD, systemd/cgroups, ss/nc/tcpdump/firewalld, Chrony NTP, NFS &amp; gom log hãng</span></li>
+          <li><a href="#bai-04">Bài 4: Database Căn bản, DBMS Internals &amp; Các hình thức Tấn công CSDL</a><span class="toc-sub">Oracle RAC/MSSQL/Postgres, Lexer/AST/WAL/ACID, Local IPC/Bequeath vs TCP, DDL/DML/DCL/TCL, Native Audit &amp; SQLi/Virtual Patching</span></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title g2">PHẦN 2: LÀM CHỦ IMPERVA DAM v14.19 &amp; HỆ SINH THÁI DSF HUB</div>
+        <ul class="toc-list">
+          <li><a href="#bai-05">Bài 5: Kiến trúc Imperva DAM &amp; Hệ sinh thái DSF Hub (Sonar)</a><span class="toc-sub">Cơ chế Hook của Agent, 6 tầng xử lý Gateway, MX/SOM/DRA/ADC, bản chất tăng tốc 2.4×–2.6× TPS của DSF Hub &amp; Multi-Cloud Agentless</span></li>
+          <li><a href="#bai-06">Bài 6: Khảo sát Hạ tầng (Site Survey), Sizing Phần cứng &amp; Port Matrix</a><span class="toc-sub">15 câu khảo sát, X2530/X4530/X6530 &amp; M180, Lý thuyết hàng đợi M/M/1 (ngưỡng 80%), RAID 1/BTU/10GbE SR, Support Plan &amp; BOM</span></li>
+          <li><a href="#bai-07">Bài 7: Cài đặt &amp; Cấu hình Lõi (Imperva DAM v14.19 Administration Guide)</a><span class="toc-sub">Kernel ABI Compatibility Matrix, khởi tạo MX HA Active–Standby, Gateway Cluster N+1, Watchdog Auto-Bypass + Hysteresis, ADC &amp; luật cấm 3rd-party agent</span></li>
+          <li><a href="#bai-08">Bài 8: Cấu hình Nghiệp vụ trên MX (Sites Tree, Classification, VA/URM, Profiling &amp; Policy)</a><span class="toc-sub">Sites Tree 4 cấp, Query Normalization, thuật toán Luhn PAN, VA >1,500 tests, Lọc nhiễu/Aggregation, toán học CAV &amp; lộ trình 3 pha Blocking</span></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title g3">PHẦN 3: KỸ NĂNG TÍCH HỢP HỆ THỐNG DOANH NGHIỆP (SYSTEM INTEGRATION)</div>
+        <ul class="toc-list">
+          <li><a href="#bai-09">Bài 9: Tích hợp Hệ thống — SIEM, AD/LDAP, NAS/NFS, SNMP/SMTP &amp; REST API</a><span class="toc-sub">Syslog RFC 5424 PRI, CEF/LEEF &amp; EPS, LDAP DIT 2-Step Bind (LDAPS 636 vs StartTLS), NFSv4 WORM, SNMPv3 MIB/OID &amp; MX REST API</span></li>
+          <li><a href="#bai-10">Bài 10: Các Bài toán Thực chiến Khó nhất ở Bank &amp; Quy trình Hãng Imperva</a><span class="toc-sub">Connection Pooling &amp; Identity Pollution (UUT), PAM + ITSM Reconciliation, DRA ML/UEBA 8 bất thường, WAF+DAM &amp; Support Guide 2024/RMA</span></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title g4">PHẦN 4: MINI-LAB THỰC CHIẾN &amp; DỰ ÁN TỐT NGHIỆP</div>
+        <ul class="toc-list">
+          <li><a href="#bai-11">Bài 11: Mini-Lab Thực chiến 3 VM — PostgreSQL + pgaudit + TLS 1.3 + Wireshark + SIEM/NFS</a><span class="toc-sub">Virtual Switch NAT/Host-Only/Bridged, pg_hba.conf &amp; PKI X.509, bắt gói Plaintext vs TLS 1.3, rsyslog Disk-Assisted Queue &amp; 4 kịch bản tấn công</span></li>
+          <li><a href="#bai-12">Bài 12: Dự án Tốt nghiệp "Ngân hàng ABC" &amp; 15 Câu Phỏng vấn Thực chiến</a><span class="toc-sub">4 trục đánh đổi kiến trúc, trọn bộ LLD + BOM + Port Matrix, 15 Test Cases UAT/ATP, Runbook 6 sự cố &amp; 15 câu phỏng vấn Junior → Senior</span></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title g5">PHỤ LỤC: TỪ ĐIỂN TOÀN TẬP</div>
+        <ul class="toc-list">
+          <li><a href="#phu-luc-tu-dien">Phụ lục A: Từ điển Toàn tập 123 Khái niệm &amp; Thiết bị Thường gặp (Nhóm 0 → Nhóm 7)</a><span class="toc-sub">Sổ tay tra cứu nhanh mọi thiết bị cơ bản, thuật ngữ DB Security, Imperva/DSF, Mạng, Linux, DBMS, Tích hợp và Dự án SI</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== BOOK BODY INJECTED HERE ==================== -->
+    {{BOOK_BODY}}
+  </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .box { font: 700 13.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 12px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="976" height="436" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">SƠ ĐỒ 3 LUỒNG FIREWALL PORT MATRIX QUANH IMPERVA MX (BÀI TẬP MINI)</text>
+  <text x="26" y="54" class="sub">Mọi luồng TCP đều dùng Source Port = ANY và mở đúng 1 chiều khởi tạo kết nối trên Stateful Firewall (IP dạng /32)</text>
+
+  <!-- Left: Admin PC -->
+  <rect x="28" y="156" width="186" height="104" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="121" y="182" text-anchor="middle" class="box">ADMIN PC</text>
+  <rect x="48" y="192" width="146" height="24" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="121" y="208" text-anchor="middle" class="lbl" fill="#7dd3fc">10.99.1.50/32</text>
+  <text x="121" y="234" text-anchor="middle" class="bsub">Trình duyệt cấu hình MX</text>
+  <text x="121" y="250" text-anchor="middle" class="bsub">(Management Zone)</text>
+
+  <!-- Flow (a): Admin PC -> MX -->
+  <line x1="214" y1="208" x2="374" y2="208" stroke="#38bdf8" stroke-width="2.6" marker-end="url(#ab)"/>
+  <rect x="228" y="160" width="136" height="40" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="296" y="177" text-anchor="middle" class="lbl" fill="#7dd3fc">(a) ANY → TCP 8083</text>
+  <text x="296" y="193" text-anchor="middle" class="bsub">HTTPS Web GUI</text>
+  <text x="296" y="226" text-anchor="middle" class="bsub">(Không phải 443!)</text>
+
+  <!-- Center: Imperva MX -->
+  <rect x="378" y="128" width="208" height="160" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="482" y="155" text-anchor="middle" class="box">IMPERVA MX</text>
+  <rect x="406" y="165" width="152" height="26" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+  <text x="482" y="182" text-anchor="middle" class="lbl" fill="#c4b5fd">10.20.99.10/32</text>
+  <text x="482" y="208" text-anchor="middle" class="bsub">(Security Zone)</text>
+  <line x1="396" y1="218" x2="568" y2="218" stroke="#475569" stroke-width="1"/>
+  <text x="482" y="238" text-anchor="middle" class="desc">• Nhận Web Admin (:8083)</text>
+  <text x="482" y="256" text-anchor="middle" class="desc">• Đẩy Alert TLS → SIEM</text>
+  <text x="482" y="274" text-anchor="middle" class="desc">• Quét VA trực tiếp → DB</text>
+
+  <!-- Flow (b): MX -> SIEM -->
+  <path d="M 586 172 L 622 172 L 622 138 L 748 138" fill="none" stroke="#34d399" stroke-width="2.6" marker-end="url(#ag)"/>
+  <rect x="606" y="88" width="136" height="42" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+  <text x="674" y="106" text-anchor="middle" class="lbl" fill="#6ee7b7">(b) ANY → TCP 6514</text>
+  <text x="674" y="122" text-anchor="middle" class="bsub">Syslog over TLS</text>
+
+  <!-- Right Top: SIEM Server -->
+  <rect x="752" y="82" width="200" height="114" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="852" y="106" text-anchor="middle" class="box">SIEM SERVER</text>
+  <rect x="778" y="115" width="148" height="24" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <text x="852" y="131" text-anchor="middle" class="lbl" fill="#6ee7b7">10.20.99.50/32</text>
+  <text x="852" y="156" text-anchor="middle" class="desc">Nhận Alert mã hóa bảo mật</text>
+  <text x="852" y="173" text-anchor="middle" class="bsub">(Cùng /24: check OS FW!)</text>
+  <text x="852" y="188" text-anchor="middle" class="bsub">Tránh UDP 514 cleartext</text>
+
+  <!-- Flow (c): MX -> MS SQL -->
+  <path d="M 586 244 L 622 244 L 622 280 L 748 280" fill="none" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#aa)"/>
+  <rect x="606" y="290" width="136" height="42" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="674" y="308" text-anchor="middle" class="lbl" fill="#fde68a">(c) ANY → TCP 1433</text>
+  <text x="674" y="324" text-anchor="middle" class="bsub">VA Scan &amp; Discovery</text>
+
+  <!-- Right Bottom: MS SQL Server -->
+  <rect x="752" y="224" width="200" height="114" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="852" y="248" text-anchor="middle" class="box">MS SQL SERVER</text>
+  <rect x="778" y="257" width="148" height="24" rx="5" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
+  <text x="852" y="273" text-anchor="middle" class="lbl" fill="#fde68a">10.10.50.30/32</text>
+  <text x="852" y="298" text-anchor="middle" class="desc">DB Zone (Qua Internal FW)</text>
+  <text x="852" y="315" text-anchor="middle" class="bsub">MX kết nối thẳng vào DBMS</text>
+  <text x="852" y="330" text-anchor="middle" class="bsub">(Không đi qua Imperva Agent)</text>
+
+  <!-- Bottom Trap-Avoidance Summary Bar -->
+  <rect x="28" y="362" width="924" height="58" rx="8" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <text x="490" y="384" text-anchor="middle" class="lbl" fill="#fda4af">3 BẪY HAY NHẦM NHẤT KHI VIẾT PORT MATRIX IMPERVA MX:</text>
+  <text x="490" y="405" text-anchor="middle" class="desc">1) Ghi nhầm Web MX = 443 thay vì TCP 8083   |   2) Ghi nhầm SIEM mã hóa = UDP 514 thay vì TCP 6514   |   3) Quên mở MX → DB (:1433) cho VA Scan</text>
+</svg>

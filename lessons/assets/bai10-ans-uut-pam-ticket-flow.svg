@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 610" width="980" height="610">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .pill { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="976" height="606" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">LUỒNG ĐỊNH DANH END-USER (CONNECTION POOLING) &amp; ĐỐI SOÁT DBA (PAM + DAM + ITSM)</text>
+  <text x="26" y="54" class="sub">Bài 10 — Câu 1: Chống nhiễm chéo danh tính (CLIENT_IDENTIFIER / UUT / WAF)  |  Câu 2: Bộ ba phòng vệ chiều sâu cho DBA</text>
+
+  <!-- ==================== PANEL 1: CONNECTION POOLING ==================== -->
+  <rect x="20" y="70" width="940" height="270" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="20" y="70" width="940" height="28" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+  <text x="34" y="89" class="sec" fill="#7dd3fc">PHẦN 1 (CÂU 1) — CONNECTION POOLING: SET_IDENTIFIER → SQL → CLEAR_IDENTIFIER (TRONG FINALLY)</text>
+
+  <!-- Left Users -->
+  <rect x="34" y="112" width="154" height="46" rx="7" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="111" y="132" text-anchor="middle" class="box">GDV A (lan.tt)</text>
+  <text x="111" y="148" text-anchor="middle" class="bsub">Mobile Banking / App</text>
+
+  <rect x="34" y="172" width="154" height="46" rx="7" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="111" y="192" text-anchor="middle" class="box">GDV B (minh.nt)</text>
+  <text x="111" y="208" text-anchor="middle" class="bsub">Mượn lại kết nối Pool</text>
+
+  <rect x="34" y="232" width="154" height="50" rx="7" fill="#2e1065" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="111" y="252" text-anchor="middle" class="box" fill="#ddd6fe">UUT / WAF Correlation</text>
+  <text x="111" y="269" text-anchor="middle" class="bsub">ERP đóng gói / Web SQLi</text>
+
+  <!-- Arrows to App Pool -->
+  <line x1="188" y1="135" x2="224" y2="152" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="188" y1="195" x2="224" y2="176" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- App Connection Pool -->
+  <rect x="230" y="112" width="174" height="106" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="317" y="135" text-anchor="middle" class="box" fill="#fde68a">APP CONNECTION POOL</text>
+  <text x="317" y="154" text-anchor="middle" class="bsub">Dùng chung 1 tài khoản DB:</text>
+  <rect x="256" y="162" width="122" height="22" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
+  <text x="317" y="177" text-anchor="middle" class="lbl" fill="#fde68a">svc_mb (Oracle)</text>
+  <text x="317" y="205" text-anchor="middle" class="bsub">HikariCP / Spring AOP</text>
+
+  <!-- WAF/UUT note arrow -->
+  <line x1="188" y1="257" x2="424" y2="257" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#av)"/>
+  <text x="306" y="250" text-anchor="middle" class="bsub" fill="#ddd6fe">Ánh xạ HTTP / ERP User</text>
+
+  <!-- Split arrows from Pool to Safe & Danger Lanes -->
+  <path d="M 404 148 L 432 148" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <path d="M 404 188 L 418 188 L 418 238 L 432 238" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <!-- SAFE LANE -->
+  <rect x="438" y="110" width="508" height="80" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="450" y="128" class="lbl" fill="#6ee7b7">✓ CHUẨN AN TOÀN: CÓ CLEAR_IDENTIFIER TRONG KHỐI FINALLY</text>
+
+  <rect x="448" y="136" width="156" height="26" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
+  <text x="526" y="153" text-anchor="middle" class="pill" fill="#6ee7b7">1. SET_IDENTIFIER(lan)</text>
+  <line x1="604" y1="149" x2="622" y2="149" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="628" y="136" width="132" height="26" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="694" y="153" text-anchor="middle" class="pill" fill="#7dd3fc">2. UPDATE phone ...</text>
+  <line x1="760" y1="149" x2="778" y2="149" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="784" y="136" width="152" height="26" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
+  <text x="860" y="153" text-anchor="middle" class="pill" fill="#6ee7b7">3. finally: CLEAR_ID</text>
+
+  <text x="450" y="180" class="desc" fill="#d1fae5">→ Kết nối về Pool sạch (NULL) • Imperva DAM ghi đúng 100% App User: lan.tt (Không nhiễm chéo GDV B!)</text>
+
+  <!-- DANGER LANE -->
+  <rect x="438" y="200" width="508" height="82" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="450" y="218" class="lbl" fill="#fda4af">✗ LỖI NGUY HIỂM: QUÊN CLEAR_IDENTIFIER (HOẶC ĐẶT TRONG TRY BỊ EXCEPTION)</text>
+
+  <rect x="448" y="226" width="168" height="26" rx="5" fill="#0f172a" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="532" y="243" text-anchor="middle" class="pill" fill="#fda4af">1. Lỗi / Quên CLEAR_ID</text>
+  <line x1="616" y1="239" x2="634" y2="239" stroke="#fb7185" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="640" y="226" width="146" height="26" rx="5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="713" y="243" text-anchor="middle" class="pill" fill="#fde68a">2. Pool dính lan.tt</text>
+  <line x1="786" y1="239" x2="804" y2="239" stroke="#fb7185" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="810" y="226" width="126" height="26" rx="5" fill="#0f172a" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="873" y="243" text-anchor="middle" class="pill" fill="#fda4af">3. minh.nt mượn</text>
+
+  <text x="450" y="272" class="desc" fill="#fecdd3">→ Identity Pollution: Audit ghi nhầm lệnh của minh.nt (hoặc Batch Job) thành lan.tt → Vu oan nhân viên!</text>
+
+  <!-- Panel 1 Summary Bar -->
+  <rect x="34" y="294" width="912" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="490" y="315" text-anchor="middle" class="desc" fill="#cbd5e1">Chọn nhanh: App tự viết (Java/Oracle) → <tspan font-weight="700" fill="#6ee7b7">CLIENT_IDENTIFIER (0 overhead)</tspan>  |  ERP đóng gói (SAP/EBS) → <tspan font-weight="700" fill="#ddd6fe">Imperva UUT</tspan>  |  Web → <tspan font-weight="700" fill="#7dd3fc">WAF + DAM</tspan></text>
+
+  <!-- ==================== PANEL 2: PAM + AGENT + ITSM ==================== -->
+  <rect x="20" y="354" width="940" height="238" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="20" y="354" width="940" height="28" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1"/>
+  <text x="34" y="373" class="sec" fill="#ddd6fe">PHẦN 2 (CÂU 2) — BỘ BA PHÒNG VỆ DBA: CYBERARK PAM + IMPERVA DB AGENT + ĐỐI SOÁT ITSM TICKET</text>
+
+  <!-- Node 1: DBA -->
+  <rect x="34" y="400" width="126" height="84" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="97" y="424" text-anchor="middle" class="box">DBA / ADMIN</text>
+  <text x="97" y="443" text-anchor="middle" class="bsub">Truy cập PROD</text>
+  <text x="97" y="459" text-anchor="middle" class="bsub">sqlplus / @patch.sql</text>
+  <text x="97" y="474" text-anchor="middle" class="bsub">hoặc Local SSH</text>
+
+  <!-- Arrow 1 -->
+  <line x1="160" y1="442" x2="196" y2="442" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text x="178" y="434" text-anchor="middle" class="bsub" fill="#7dd3fc">MFA</text>
+
+  <!-- Node 2: PAM -->
+  <rect x="202" y="400" width="174" height="84" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="289" y="422" text-anchor="middle" class="box" fill="#fde68a">CYBERARK PAM VAULT</text>
+  <text x="289" y="440" text-anchor="middle" class="bsub">Giấu pass SYS/sa + Quay video</text>
+  <text x="289" y="456" text-anchor="middle" class="bsub">Ép nhập mã Ticket trước login</text>
+  <text x="289" y="473" text-anchor="middle" class="pill" fill="#fda4af">Mù SQL bên trong script!</text>
+
+  <!-- Arrow 2 -->
+  <line x1="376" y1="442" x2="410" y2="442" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <text x="393" y="434" text-anchor="middle" class="bsub" fill="#fde68a">Auth</text>
+
+  <!-- Node 3: DB + Imperva Agent -->
+  <rect x="416" y="400" width="194" height="84" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.7"/>
+  <text x="513" y="422" text-anchor="middle" class="box" fill="#6ee7b7">DB SERVER + IMPERVA AGENT</text>
+  <text x="513" y="440" text-anchor="middle" class="bsub">Bắt 100% SQL (kể cả @patch.sql)</text>
+  <text x="513" y="456" text-anchor="middle" class="bsub">Bắt Local SSH/IPC • Đếm số dòng</text>
+  <text x="513" y="473" text-anchor="middle" class="pill" fill="#a7f3d0">Chuẩn SoD (DBA không xóa được)</text>
+
+  <!-- Arrow 3 -->
+  <line x1="610" y1="442" x2="644" y2="442" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="627" y="434" text-anchor="middle" class="bsub" fill="#6ee7b7">SQL</text>
+
+  <!-- Node 4: DAM + ITSM -->
+  <rect x="650" y="400" width="144" height="84" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.7"/>
+  <text x="722" y="422" text-anchor="middle" class="box" fill="#ddd6fe">DAM / DSF + ITSM</text>
+  <text x="722" y="441" text-anchor="middle" class="bsub">ServiceNow / Jira</text>
+  <text x="722" y="458" text-anchor="middle" class="bsub">Đối soát tự động</text>
+  <text x="722" y="474" text-anchor="middle" class="pill" fill="#fde68a">4 tiêu chí khớp</text>
+
+  <!-- Branch arrows to outcomes -->
+  <path d="M 794 426 L 818 416" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <path d="M 794 458 L 818 468" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <!-- Outcome 1: Approved -->
+  <rect x="824" y="396" width="122" height="40" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="885" y="413" text-anchor="middle" class="pill" fill="#6ee7b7">✓ KHỚP 4/4</text>
+  <text x="885" y="429" text-anchor="middle" class="bsub">Authorized Change</text>
+
+  <!-- Outcome 2: Unapproved -->
+  <rect x="824" y="446" width="122" height="44" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="885" y="464" text-anchor="middle" class="pill" fill="#fda4af">✗ DROP / ALTER LẬU</text>
+  <text x="885" y="481" text-anchor="middle" class="bsub">Critical Alert → SOC</text>
+
+  <!-- Bottom 4 Criteria Strip -->
+  <rect x="34" y="502" width="912" height="76" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="48" y="522" class="lbl" fill="#fde68a">ĐỐI SOÁT TỰ ĐỘNG 4 TIÊU CHÍ ITSM (Cắt giảm ~90% công kiểm toán thủ công so với ngồi tua video PAM):</text>
+  <text x="48" y="544" class="desc" fill="#7dd3fc">[1] Ticket trạng thái Approved / In-Progress   •   [2] Đúng Change Window (khung giờ)   •   [3] Đúng Assignee (DBA)   •   [4] Đúng DB / Schema (CI)</text>
+  <text x="48" y="566" class="desc" fill="#fda4af">→ Lệch dù chỉ 1 tiêu chí (vd: xin sửa bảng A lúc 22:00 nhưng lén UPDATE/DROP bảng B lúc 23:30) → Bắn Critical Alert tới SOC &amp; CISO ngay lập tức!</text>
+</svg>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .colhdr { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #38bdf8; letter-spacing: 0.4px; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.2px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .code { font: 700 10.8px Consolas, 'Courier New', monospace; }
+      .pill { font: 700 10.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="976" height="536" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">KIẾN TRÚC BẢO VỆ MS SQL 2019 ALWAYSON &amp; 4 CHÍNH SÁCH IMPERVA DAM (HỆ THỐNG THẺ)</text>
+  <text x="26" y="54" class="sub">Bài tập Mini Phần B: Phủ 100% Imperva Agent (Primary + Secondary + DR) — 4 luồng sự kiện khớp 4 Policy chuẩn PCI-DSS / NHNN</text>
+
+  <!-- Column Headers -->
+  <text x="162" y="80" text-anchor="middle" class="colhdr">1. 4 LUỒNG YÊU CẦU / SỰ KIỆN</text>
+  <text x="480" y="80" text-anchor="middle" class="colhdr" fill="#34d399">2. CỤM MS SQL 2019 ALWAYSON</text>
+  <text x="808" y="80" text-anchor="middle" class="colhdr" fill="#fbbf24">3. IMPERVA GW / MX — 4 POLICIES</text>
+
+  <!-- ==================== LEFT COLUMN: 4 EVENTS ==================== -->
+  <!-- Event 1: DDL / DCL -->
+  <rect x="26" y="92" width="272" height="86" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="40" y="112" class="box" fill="#fda4af">① DDL / DCL TRÁI PHÉP</text>
+  <text x="40" y="131" class="code" fill="#fecdd3">DROP / TRUNCATE / GRANT</text>
+  <text x="40" y="149" class="code" fill="#fecdd3">ALTER SERVER ROLE sysadmin</text>
+  <text x="40" y="167" class="bsub">Chạy ngoài giờ CR / không ủy quyền</text>
+
+  <!-- Event 2: Insider Exfiltration -->
+  <rect x="26" y="192" width="272" height="86" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="40" y="212" class="box" fill="#fde68a">② NỘI GIÁN RÚT DỮ LIỆU THẺ</text>
+  <text x="40" y="231" class="code" fill="#fef3c7">SELECT * FROM dbo.CARD_HOLDERS</text>
+  <text x="40" y="249" class="bsub">Tool: SSMS, DBeaver, bcp, sqlcmd</text>
+  <text x="40" y="267" class="bsub">Row Count &gt; 1,000–5,000 hoặc IP lạ</text>
+
+  <!-- Event 3: SQLi -->
+  <rect x="26" y="292" width="272" height="86" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="40" y="312" class="box" fill="#7dd3fc">③ SQL INJECTION TỪ WEB THẺ</text>
+  <text x="40" y="331" class="code" fill="#bae6fd">UNION SELECT / WAITFOR DELAY</text>
+  <text x="40" y="349" class="code" fill="#bae6fd">xp_cmdshell / Stacked Queries</text>
+  <text x="40" y="367" class="bsub">Từ IP Web/App (pool card_web_svc)</text>
+
+  <!-- Event 4: sa Brute-Force -->
+  <rect x="26" y="392" width="272" height="86" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="40" y="412" class="box" fill="#ddd6fe">④ BRUTE-FORCE TÀI KHOẢN sa</text>
+  <text x="40" y="431" class="code" fill="#ede9fe">Failed Login ≥ 5–10 lần / 60s</text>
+  <text x="40" y="449" class="bsub">Nhắm tài khoản sa / sysadmin</text>
+  <text x="40" y="467" class="bsub">Hoặc đăng nhập sa ngoài Jump Host</text>
+
+  <!-- ==================== CENTER COLUMN: MS SQL ALWAYSON CLUSTER ==================== -->
+  <rect x="346" y="92" width="268" height="386" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+
+  <!-- AlwaysOn Listener -->
+  <rect x="362" y="106" width="236" height="34" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="480" y="121" text-anchor="middle" class="box">ALWAYSON LISTENER</text>
+  <text x="480" y="135" text-anchor="middle" class="code" fill="#7dd3fc">TCP 1433 / Named Dynamic Port</text>
+
+  <!-- Primary Node -->
+  <rect x="362" y="156" width="236" height="88" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="480" y="175" text-anchor="middle" class="box">PRIMARY NODE (DC)</text>
+  <text x="480" y="193" text-anchor="middle" class="bsub">dbo.CARD_HOLDERS (PAN, CCCD)</text>
+  <text x="480" y="209" text-anchor="middle" class="bsub">dbo.TRANSACTIONS</text>
+  <rect x="382" y="218" width="196" height="19" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="480" y="231" text-anchor="middle" class="pill" fill="#6ee7b7">Imperva Agent (Global Mode)</text>
+
+  <!-- Sync arrow Primary -> Secondary -->
+  <line x1="480" y1="244" x2="480" y2="266" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#ab)"/>
+  <text x="546" y="259" text-anchor="middle" class="pill" fill="#7dd3fc">Sync / Failover</text>
+
+  <!-- Secondary Node -->
+  <rect x="362" y="270" width="236" height="82" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="480" y="290" text-anchor="middle" class="box">SECONDARY REPLICA (DC)</text>
+  <text x="480" y="308" text-anchor="middle" class="bsub">Chạy Read-only / nhận Failover</text>
+  <rect x="382" y="321" width="196" height="20" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="480" y="335" text-anchor="middle" class="pill" fill="#6ee7b7">Imperva Agent (Global Mode)</text>
+
+  <!-- Async arrow Secondary -> DR -->
+  <line x1="480" y1="352" x2="480" y2="374" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#ab)"/>
+  <text x="546" y="367" text-anchor="middle" class="pill" fill="#7dd3fc">Async DR</text>
+
+  <!-- DR Node -->
+  <rect x="362" y="378" width="236" height="82" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="480" y="398" text-anchor="middle" class="box">DR STANDBY NODE (DR)</text>
+  <text x="480" y="416" text-anchor="middle" class="bsub">Phủ 100% khi diễn tập DR Drill</text>
+  <rect x="382" y="429" width="196" height="20" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="480" y="443" text-anchor="middle" class="pill" fill="#6ee7b7">Imperva Agent (Global Mode)</text>
+
+  <!-- Arrows from Left 4 Events -> Center Cluster -->
+  <line x1="298" y1="135" x2="342" y2="135" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <line x1="298" y1="235" x2="342" y2="235" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <line x1="298" y1="335" x2="342" y2="335" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <line x1="298" y1="435" x2="342" y2="435" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#av)"/>
+
+  <!-- Arrows from Center Cluster Agents -> Right 4 Policies -->
+  <line x1="614" y1="135" x2="658" y2="135" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <line x1="614" y1="235" x2="658" y2="235" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <line x1="614" y1="335" x2="658" y2="335" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <line x1="614" y1="435" x2="658" y2="435" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="636" y="123" text-anchor="middle" class="pill" fill="#6ee7b7">443</text>
+  <text x="636" y="223" text-anchor="middle" class="pill" fill="#6ee7b7">443</text>
+  <text x="636" y="323" text-anchor="middle" class="pill" fill="#6ee7b7">443</text>
+  <text x="636" y="423" text-anchor="middle" class="pill" fill="#6ee7b7">443</text>
+
+  <!-- ==================== RIGHT COLUMN: 4 DAM POLICIES ==================== -->
+  <!-- Policy 1 -->
+  <rect x="662" y="92" width="292" height="86" rx="8" fill="#1e293b" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="676" y="112" class="box" fill="#fda4af">POLICY 1 — DDL &amp; DCL Control</text>
+  <text x="676" y="131" class="bsub">• Audit 100% + High/Critical Alert SIEM</text>
+  <text x="676" y="149" class="bsub">• Đối chiếu phiếu Change Request (CR)</text>
+  <rect x="676" y="156" width="264" height="17" rx="4" fill="#4c0519"/>
+  <text x="808" y="168" text-anchor="middle" class="pill" fill="#fda4af">BLOCK / TERMINATE nâng sysadmin ngoài CR</text>
+
+  <!-- Policy 2 -->
+  <rect x="662" y="192" width="292" height="86" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="676" y="212" class="box" fill="#fde68a">POLICY 2 — Card Exfiltration</text>
+  <text x="676" y="231" class="bsub">• Audit đầy đủ 5W1H + Critical Alert</text>
+  <text x="676" y="249" class="bsub">• Đẩy SIEM &amp; DRA chấm điểm bất thường</text>
+  <rect x="676" y="256" width="264" height="17" rx="4" fill="#451a03"/>
+  <text x="808" y="268" text-anchor="middle" class="pill" fill="#fde68a">TERMINATE SESSION nếu bcp / tool rút thẻ</text>
+
+  <!-- Policy 3 -->
+  <rect x="662" y="292" width="292" height="86" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="676" y="312" class="box" fill="#7dd3fc">POLICY 3 — Web SQLi Protection</text>
+  <text x="676" y="331" class="bsub">• ADC SQLi Sig + Dynamic Profile + CAV</text>
+  <text x="676" y="349" class="bsub">• 2–4 tuần đầu (Learning): Audit + Alert</text>
+  <rect x="676" y="356" width="264" height="17" rx="4" fill="#064e3b"/>
+  <text x="808" y="368" text-anchor="middle" class="pill" fill="#6ee7b7">SAU LEARNING → BLOCK / TERMINATE + SIEM</text>
+
+  <!-- Policy 4 -->
+  <rect x="662" y="392" width="292" height="86" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="676" y="412" class="box" fill="#ddd6fe">POLICY 4 — sa Brute-Force Detection</text>
+  <text x="676" y="431" class="bsub">• Audit 100% + Critical Alert về SOC/SIEM</text>
+  <text x="676" y="449" class="bsub">• Khuyến nghị tắt/đổi tên sa (CIS Benchmark)</text>
+  <rect x="676" y="456" width="264" height="17" rx="4" fill="#4c0519"/>
+  <text x="808" y="468" text-anchor="middle" class="pill" fill="#fda4af">TERMINATE / QUARANTINE IP NGUỒN TẤN CÔNG</text>
+
+  <!-- Bottom Best Practice Strip -->
+  <rect x="26" y="492" width="928" height="32" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="490" y="512" text-anchor="middle" class="bsub" fill="#e0f2fe">★ Nguyên tắc sống còn: Gom cả 3 Node AlwaysOn vào chung 1 Server Group trên MX; KHÔNG bật Block Policy 3 trước khi hoàn tất 2–4 tuần Learning!</text>
+</svg>

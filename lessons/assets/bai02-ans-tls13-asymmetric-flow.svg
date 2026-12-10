@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 572" width="980" height="572">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 12.5px 'Segoe UI', Arial, sans-serif; letter-spacing: 0.3px; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="976" height="568" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">TLS 1.3 (PFS) VÔ HIỆU HÓA SPAN &amp; LỖI ASYMMETRIC ROUTING KHI CHẠY INLINE</text>
+  <text x="26" y="54" class="sub">Minh họa Câu 4 &amp; Câu 5: Lý do kỹ thuật cốt lõi khiến Core Banking hiện đại ưu tiên Imperva Agent Global Mode</text>
+
+  <!-- ==================== TOP PANEL: TLS 1.3 ECDHE (CÂU 4) ==================== -->
+  <rect x="20" y="70" width="940" height="238" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="80" width="570" height="24" rx="5" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1"/>
+  <text x="46" y="96" class="sec" fill="#c4b5fd">PANEL 1 (CÂU 4): TLS 1.3 ECDHE (PFS) — SPAN + PRIVATE KEY MÙ 100% VS IMPERVA AGENT</text>
+
+  <!-- App Server -->
+  <rect x="36" y="120" width="166" height="72" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="119" y="144" text-anchor="middle" class="box">CORE APP SERVER</text>
+  <text x="119" y="162" text-anchor="middle" class="bsub">Tạo ECDHE Session Key</text>
+  <text x="119" y="179" text-anchor="middle" class="lbl" fill="#7dd3fc">tạm thời trong RAM</text>
+
+  <!-- Encrypted wire App -> Switch -->
+  <line x1="202" y1="156" x2="342" y2="156" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#aa)"/>
+  <rect x="212" y="128" width="122" height="22" rx="4" fill="#451a03"/>
+  <text x="273" y="143" text-anchor="middle" class="lbl" fill="#fde68a">🔒 TLS 1.3 (PFS)</text>
+  <text x="273" y="174" text-anchor="middle" class="bsub">Dữ liệu mã hóa</text>
+
+  <!-- Core Switch (SPAN) -->
+  <rect x="346" y="120" width="150" height="72" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="421" y="146" text-anchor="middle" class="box">CORE SWITCH</text>
+  <text x="421" y="164" text-anchor="middle" class="bsub">Port Mirroring</text>
+  <text x="421" y="180" text-anchor="middle" class="lbl" fill="#fbbf24">(SPAN Port)</text>
+
+  <!-- Encrypted wire Switch -> Oracle DB -->
+  <line x1="496" y1="156" x2="626" y2="156" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#aa)"/>
+  <text x="561" y="145" text-anchor="middle" class="lbl" fill="#fde68a">🔒 Ciphertext</text>
+  <text x="561" y="174" text-anchor="middle" class="bsub">a9f3#8x@!...</text>
+
+  <!-- Oracle DB Server + Agent -->
+  <rect x="630" y="112" width="314" height="182" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="787" y="134" text-anchor="middle" class="box">ORACLE DB SERVER (TLS 1.3)</text>
+  <text x="787" y="152" text-anchor="middle" class="bsub">1. Giải mã TLS 1.3 bằng ECDHE Key trong RAM</text>
+  <text x="787" y="169" text-anchor="middle" class="lbl" fill="#fde68a">2. Câu SQL rõ: SELECT cccd FROM accounts;</text>
+
+  <!-- Agent inside Oracle DB -->
+  <rect x="646" y="182" width="282" height="100" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="787" y="203" text-anchor="middle" class="lbl" fill="#6ee7b7">IMPERVA AGENT (GLOBAL MODE) ✅</text>
+  <text x="658" y="223" class="desc">• Đọc SQL ngay trong RAM sau khi DB giải mã</text>
+  <text x="658" y="241" class="desc">• Bắt trọn cả TLS 1.3 (PFS) lẫn Local IPC</text>
+  <text x="658" y="259" class="desc">• Nhẹ tải ~3–7% CPU, có Auto-Bypass bảo vệ</text>
+  <text x="658" y="275" class="bsub">→ Đẩy log sạch sang Gateway phân tích</text>
+
+  <!-- Arrow Switch SPAN down to Imperva GW (SPAN) -->
+  <line x1="421" y1="192" x2="421" y2="216" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="506" y="209" text-anchor="middle" class="lbl" fill="#fda4af">Copy bản mã hóa</text>
+
+  <!-- Imperva GW (SPAN) Failure Box -->
+  <rect x="36" y="218" width="564" height="76" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="318" y="239" text-anchor="middle" class="lbl" fill="#fda4af">IMPERVA GATEWAY (SPAN + NẠP PRIVATE KEY ORACLE) — BẤT KHẢ THI ❌</text>
+  <text x="52" y="259" class="desc">• Trong TLS 1.3, Private Key CHỈ dùng ký xác thực (Signature) — KHÔNG mã hóa Session Key!</text>
+  <text x="52" y="278" class="desc">• Mỗi phiên tạo khóa ECDHE dùng 1 lần riêng → SPAN chỉ thấy chuỗi byte rác (MÙ 100%)</text>
+
+  <!-- ==================== BOTTOM PANEL: ASYMMETRIC ROUTING (CÂU 5) ==================== -->
+  <rect x="20" y="324" width="940" height="230" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="334" width="600" height="24" rx="5" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="46" y="350" class="sec" fill="#fda4af">PANEL 2 (CÂU 5): ASYMMETRIC ROUTING — ĐẶT INLINE 1 NHÁNH GÂY RỚT KẾT NỐI (OUTAGE)</text>
+
+  <!-- App Server -->
+  <rect x="36" y="394" width="144" height="84" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="108" y="424" text-anchor="middle" class="box">CORE APP</text>
+  <text x="108" y="444" text-anchor="middle" class="bsub">Gửi SYN (1)</text>
+  <text x="108" y="461" text-anchor="middle" class="bsub">Gửi ACK (3)</text>
+
+  <!-- Top path: Switch A + Inline GW -->
+  <rect x="236" y="370" width="118" height="48" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="295" y="392" text-anchor="middle" class="box">SWITCH A</text>
+  <text x="295" y="408" text-anchor="middle" class="bsub">(Nhánh đi)</text>
+
+  <rect x="420" y="366" width="270" height="58" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="555" y="386" text-anchor="middle" class="box">IMPERVA INLINE GW (STATEFUL)</text>
+  <text x="555" y="404" text-anchor="middle" class="lbl" fill="#fde68a">Thấy SYN (1), KHÔNG thấy SYN-ACK (2)!</text>
+  <text x="555" y="419" text-anchor="middle" class="lbl" fill="#fda4af">→ Gặp ACK (3): Out-of-State → DROP ❌</text>
+
+  <!-- Bottom path: Switch B -->
+  <rect x="420" y="448" width="270" height="46" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="555" y="469" text-anchor="middle" class="box">SWITCH B (NHÁNH VỀ — KHÔNG CÓ GW!)</text>
+  <text x="555" y="486" text-anchor="middle" class="lbl" fill="#fde68a">2. SYN-ACK vòng qua đây — Né hoàn toàn GW!</text>
+
+  <!-- Oracle DB -->
+  <rect x="794" y="394" width="150" height="84" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="869" y="424" text-anchor="middle" class="box">ORACLE DB</text>
+  <text x="869" y="444" text-anchor="middle" class="bsub">Nhận SYN (1)</text>
+  <text x="869" y="461" text-anchor="middle" class="bsub">Trả SYN-ACK (2)</text>
+
+  <!-- Arrows Top Path (Step 1 SYN + Step 3 ACK dropped) -->
+  <path d="M 180 416 L 208 416 L 208 394 L 232 394" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <line x1="354" y1="394" x2="416" y2="394" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text x="385" y="381" text-anchor="middle" class="lbl" fill="#7dd3fc">1. SYN</text>
+  <text x="385" y="411" text-anchor="middle" class="lbl" fill="#fda4af">3. ACK</text>
+  <path d="M 690 394 L 742 394 L 742 416 L 790 416" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+  <text x="748" y="382" text-anchor="middle" class="lbl" fill="#fda4af">3. ACK DROP!</text>
+
+  <!-- Arrows Bottom Path (Step 2 SYN-ACK) -->
+  <path d="M 794 454 L 742 454 L 742 471 L 694 471" fill="none" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#aa)"/>
+  <path d="M 420 471 L 208 471 L 208 454 L 184 454" fill="none" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#aa)"/>
+  <text x="304" y="462" text-anchor="middle" class="lbl" fill="#fde68a">2. SYN-ACK trả về App</text>
+
+  <!-- Fix bar -->
+  <rect x="36" y="510" width="908" height="32" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="490" y="530" text-anchor="middle" class="desc"><tspan font-weight="700" fill="#6ee7b7">Giải pháp Senior:</tspan> Dùng Imperva Agent (nằm ngay trên DB nên luôn thấy đủ 100% TX/RX, miễn nhiễm Asymmetric Routing) hoặc ép Symmetric Routing!</text>
+</svg>

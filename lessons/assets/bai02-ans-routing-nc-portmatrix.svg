@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 680" width="980" height="680">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 12.5px 'Segoe UI', Arial, sans-serif; letter-spacing: 0.3px; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+    </style>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="976" height="676" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">SUBNET ROUTING, CHẨN ĐOÁN nc -zv &amp; EPHEMERAL SOURCE PORT (CÂU 1 – 3)</text>
+  <text x="26" y="54" class="sub">3 luồng gói tin nền tảng mọi Kỹ sư Triển khai bắt buộc nắm vững khi mở Firewall &amp; đấu nối Agent/Gateway</text>
+
+  <!-- ==================== PANEL 1: SUBNET ROUTING (CÂU 1) ==================== -->
+  <rect x="20" y="70" width="940" height="190" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="80" width="490" height="24" rx="5" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+  <text x="46" y="96" class="sec" fill="#7dd3fc">PANEL 1 (CÂU 1): CÙNG SUBNET (L2 SWITCH) VS KHÁC SUBNET (INTERNAL FW)</text>
+
+  <!-- Row 1: Same Subnet -->
+  <rect x="36" y="114" width="176" height="58" rx="7" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="124" y="136" text-anchor="middle" class="box">ORACLE DB</text>
+  <text x="124" y="155" text-anchor="middle" class="lbl" fill="#c4b5fd">10.10.50.10/24</text>
+
+  <line x1="212" y1="143" x2="314" y2="143" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="263" y="134" text-anchor="middle" class="lbl" fill="#6ee7b7">ARP hỏi MAC</text>
+
+  <rect x="318" y="116" width="152" height="54" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="394" y="138" text-anchor="middle" class="box">SWITCH (L2)</text>
+  <text x="394" y="156" text-anchor="middle" class="bsub">Cùng VLAN 10.10.50.0/24</text>
+
+  <line x1="470" y1="143" x2="544" y2="143" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="507" y="134" text-anchor="middle" class="lbl" fill="#6ee7b7">Chạy thẳng</text>
+
+  <rect x="548" y="114" width="176" height="58" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="636" y="136" text-anchor="middle" class="box">IMPERVA GW</text>
+  <text x="636" y="155" text-anchor="middle" class="lbl" fill="#6ee7b7">10.10.50.25/24</text>
+
+  <rect x="740" y="114" width="206" height="58" rx="7" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+  <text x="843" y="136" text-anchor="middle" class="lbl" fill="#6ee7b7">KHÔNG QUA FW MẠNG ✓</text>
+  <text x="843" y="155" text-anchor="middle" class="bsub">(Chỉ kiểm tra firewalld cục bộ)</text>
+
+  <!-- Row 2: Cross Subnet -->
+  <rect x="36" y="188" width="176" height="58" rx="7" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="124" y="210" text-anchor="middle" class="box">ORACLE DB</text>
+  <text x="124" y="229" text-anchor="middle" class="lbl" fill="#c4b5fd">10.10.50.10/24</text>
+
+  <line x1="212" y1="217" x2="314" y2="217" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <text x="263" y="208" text-anchor="middle" class="lbl" fill="#fde68a">Qua Default GW</text>
+
+  <rect x="318" y="190" width="152" height="54" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="394" y="212" text-anchor="middle" class="box">INTERNAL FW (L3)</text>
+  <text x="394" y="230" text-anchor="middle" class="lbl" fill="#fda4af">Default Deny!</text>
+
+  <line x1="470" y1="217" x2="544" y2="217" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="507" y="208" text-anchor="middle" class="lbl" fill="#fda4af">Cần Rule</text>
+
+  <rect x="548" y="188" width="176" height="58" rx="7" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="636" y="210" text-anchor="middle" class="box">IMPERVA GW</text>
+  <text x="636" y="229" text-anchor="middle" class="lbl" fill="#7dd3fc">10.20.99.5/24</text>
+
+  <rect x="740" y="188" width="206" height="58" rx="7" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="843" y="210" text-anchor="middle" class="lbl" fill="#fda4af">BẮT BUỘC MỞ FW RULE!</text>
+  <text x="843" y="229" text-anchor="middle" class="bsub">10.10.50.0/24 ≠ 10.20.99.0/24</text>
+
+  <!-- ==================== PANEL 2: nc -zv TIMEOUT VS REFUSED (CÂU 2) ==================== -->
+  <rect x="20" y="274" width="940" height="202" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="284" width="530" height="24" rx="5" fill="#451a03" stroke="#fbbf24" stroke-width="1"/>
+  <text x="46" y="300" class="sec" fill="#fde68a">PANEL 2 (CÂU 2): LUỒNG GÓI TIN nc -zv 10.20.99.5 443 — TIMEOUT VS REFUSED</text>
+
+  <!-- Case A: Timeout -->
+  <rect x="36" y="318" width="144" height="62" rx="7" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="108" y="342" text-anchor="middle" class="box">DB SERVER</text>
+  <text x="108" y="361" text-anchor="middle" class="bsub">nc -zv ... 443</text>
+
+  <line x1="180" y1="349" x2="310" y2="349" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text x="245" y="339" text-anchor="middle" class="lbl" fill="#7dd3fc">1. TCP SYN → :443</text>
+
+  <rect x="314" y="318" width="166" height="62" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="397" y="340" text-anchor="middle" class="box">INTERNAL FW</text>
+  <text x="397" y="358" text-anchor="middle" class="lbl" fill="#fda4af">DROP ÂM THẦM ❌</text>
+  <text x="397" y="373" text-anchor="middle" class="bsub">(Không gửi gì về)</text>
+
+  <line x1="480" y1="349" x2="554" y2="349" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,5"/>
+  <text x="517" y="339" text-anchor="middle" class="bsub">Mất tích</text>
+
+  <rect x="558" y="320" width="146" height="58" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="631" y="344" text-anchor="middle" class="box">GW 10.20.99.5</text>
+  <text x="631" y="362" text-anchor="middle" class="bsub">Chưa nhận được gói</text>
+
+  <rect x="720" y="318" width="226" height="62" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="833" y="340" text-anchor="middle" class="lbl" fill="#fda4af">A: Connection timed out</text>
+  <text x="833" y="359" text-anchor="middle" class="desc">→ GỌI TEAM NETWORK / FW</text>
+  <text x="833" y="374" text-anchor="middle" class="bsub">(Mở Rule hoặc sửa Routing)</text>
+
+  <!-- Case B: Refused -->
+  <rect x="36" y="396" width="144" height="66" rx="7" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="108" y="420" text-anchor="middle" class="box">DB SERVER</text>
+  <text x="108" y="439" text-anchor="middle" class="bsub">nc -zv ... 443</text>
+
+  <line x1="180" y1="416" x2="310" y2="416" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="245" y="407" text-anchor="middle" class="lbl" fill="#6ee7b7">1. SYN → FW OK ✓</text>
+
+  <rect x="314" y="396" width="166" height="44" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="397" y="416" text-anchor="middle" class="lbl" fill="#6ee7b7">INTERNAL FW: ALLOW ✓</text>
+  <text x="397" y="432" text-anchor="middle" class="bsub">(Mạng đã thông 100%)</text>
+
+  <line x1="480" y1="416" x2="554" y2="416" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <rect x="558" y="396" width="146" height="66" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="631" y="418" text-anchor="middle" class="box">GW 10.20.99.5</text>
+  <text x="631" y="436" text-anchor="middle" class="lbl" fill="#fde68a">Port 443 ĐÓNG!</text>
+  <text x="631" y="453" text-anchor="middle" class="bsub">(Service chưa chạy)</text>
+
+  <!-- Return RST/ACK arrow -->
+  <line x1="558" y1="452" x2="184" y2="452" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <rect x="285" y="442" width="196" height="18" rx="4" fill="#111c33"/>
+  <text x="383" y="455" text-anchor="middle" class="lbl" fill="#fde68a">2. TCP RST/ACK (trả ngay lập tức)</text>
+
+  <rect x="720" y="396" width="226" height="66" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="833" y="418" text-anchor="middle" class="lbl" fill="#fde68a">B: Connection refused</text>
+  <text x="833" y="437" text-anchor="middle" class="desc">→ TỰ CHECK IMPERVA GW</text>
+  <text x="833" y="454" text-anchor="middle" class="bsub">(ss -tulpn &amp; restart service)</text>
+
+  <!-- ==================== PANEL 3: EPHEMERAL SOURCE PORT (CÂU 3) ==================== -->
+  <rect x="20" y="490" width="940" height="172" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="500" width="560" height="24" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="46" y="516" class="sec" fill="#6ee7b7">PANEL 3 (CÂU 3): EPHEMERAL SOURCE PORT — TẠI SAO SOURCE PORT BẮT BUỘC LÀ ANY?</text>
+
+  <!-- App Server -->
+  <rect x="36" y="534" width="210" height="114" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="141" y="555" text-anchor="middle" class="box">APP SERVER (CLIENT)</text>
+  <text x="141" y="573" text-anchor="middle" class="lbl" fill="#7dd3fc">10.10.20.15/32</text>
+  <text x="141" y="593" text-anchor="middle" class="bsub">OS cấp Source Port ngẫu nhiên:</text>
+  <rect x="52" y="602" width="178" height="36" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="141" y="618" text-anchor="middle" class="lbl" fill="#fde68a">54321, 48120, 59002...</text>
+  <text x="141" y="633" text-anchor="middle" class="bsub">(Ephemeral 32768–65535)</text>
+
+  <!-- Arrow App -> FW -->
+  <line x1="246" y1="564" x2="326" y2="564" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="286" y="554" text-anchor="middle" class="lbl" fill="#fda4af">54321→1521</text>
+
+  <line x1="246" y1="620" x2="326" y2="620" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="286" y="610" text-anchor="middle" class="lbl" fill="#6ee7b7">54321→1521</text>
+
+  <!-- Firewall Rules comparison -->
+  <rect x="330" y="534" width="332" height="52" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="496" y="555" text-anchor="middle" class="lbl" fill="#fda4af">RULE SAI: SrcPort = 1521 → DstPort = 1521 ❌</text>
+  <text x="496" y="574" text-anchor="middle" class="desc">54321 ≠ 1521 → Không khớp Rule → CHẶN 100%!</text>
+
+  <rect x="330" y="596" width="332" height="52" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="496" y="617" text-anchor="middle" class="lbl" fill="#6ee7b7">RULE CHUẨN: SrcPort = ANY → DstPort = 1521 ✅</text>
+  <text x="496" y="636" text-anchor="middle" class="desc">Khớp mọi Ephemeral Port (Stateful tự mở chiều về)</text>
+
+  <!-- Arrow FW -> DB -->
+  <line x1="662" y1="620" x2="736" y2="620" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="699" y="610" text-anchor="middle" class="lbl" fill="#6ee7b7">ALLOW ✓</text>
+
+  <!-- Oracle DB -->
+  <rect x="740" y="534" width="206" height="114" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="843" y="556" text-anchor="middle" class="box">ORACLE DB (SERVER)</text>
+  <text x="843" y="575" text-anchor="middle" class="lbl" fill="#c4b5fd">10.10.50.10/32</text>
+  <rect x="760" y="586" width="166" height="28" rx="5" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+  <text x="843" y="604" text-anchor="middle" class="lbl" fill="#6ee7b7">Dest Port cố định: 1521</text>
+  <text x="843" y="634" text-anchor="middle" class="bsub">Listener luôn lắng nghe TCP 1521</text>
+</svg>

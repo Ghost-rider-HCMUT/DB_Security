@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .step { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="976" height="536" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">LUỒNG XỬ LÝ YÊU CẦU SQL &amp; ĐÁNH GIÁ POLICY TRONG IMPERVA GATEWAY</text>
+  <text x="26" y="54" class="sub">Pipeline 6 bước tuần tự: Lọc nhiễu sớm (Noise Reduction) giảm &gt;85% log → Đánh giá Profile &amp; Policy → Action Set lộ trình 3 pha an toàn</text>
+
+  <!-- ROW 1: STEPS 1 -> 2 -> 3 -->
+  <!-- Step 1 -->
+  <rect x="28" y="78" width="272" height="114" rx="9" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <rect x="40" y="88" width="66" height="20" rx="4" fill="#0c4a6e"/>
+  <text x="73" y="102" text-anchor="middle" class="step" fill="#7dd3fc">BƯỚC 1</text>
+  <text x="164" y="128" text-anchor="middle" class="box">SQL Request đi vào Gateway</text>
+  <text x="164" y="148" text-anchor="middle" class="bsub">Từ DB Agent (TLS/IPC) hoặc Sniffer</text>
+  <text x="164" y="166" text-anchor="middle" class="bsub">Vd: 18,000 SQL/s (Mobile Banking)</text>
+  <text x="164" y="182" text-anchor="middle" class="bsub">Giải mã &amp; Chuẩn hóa (Parsed Query)</text>
+
+  <line x1="300" y1="135" x2="342" y2="135" stroke="#38bdf8" stroke-width="2.3" marker-end="url(#ab)"/>
+
+  <!-- Step 2 -->
+  <rect x="346" y="78" width="276" height="114" rx="9" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <rect x="358" y="88" width="66" height="20" rx="4" fill="#0c4a6e"/>
+  <text x="391" y="102" text-anchor="middle" class="step" fill="#7dd3fc">BƯỚC 2</text>
+  <text x="484" y="128" text-anchor="middle" class="box">Khớp Cây Sites Tree (4 Cấp)</text>
+  <text x="484" y="148" text-anchor="middle" class="bsub">Site → Server Group → Service → App</text>
+  <text x="484" y="166" text-anchor="middle" class="bsub">Tách PROD vs UAT ngay cấp Site</text>
+  <text x="484" y="182" text-anchor="middle" class="bsub">Gom Oracle RAC / AlwaysOn vào 1 Service</text>
+
+  <line x1="622" y1="135" x2="664" y2="135" stroke="#fbbf24" stroke-width="2.3" marker-end="url(#aa)"/>
+
+  <!-- Step 3 -->
+  <rect x="668" y="78" width="284" height="114" rx="9" fill="#451a03" stroke="#fbbf24" stroke-width="1.7"/>
+  <rect x="680" y="88" width="66" height="20" rx="4" fill="#78350f"/>
+  <text x="713" y="102" text-anchor="middle" class="step" fill="#fde68a">BƯỚC 3</text>
+  <text x="810" y="128" text-anchor="middle" class="box" fill="#fde68a">Noise Reduction / Exclusion</text>
+  <text x="810" y="148" text-anchor="middle" class="bsub">Khớp Healthcheck (SELECT 1 FROM DUAL)?</text>
+  <text x="810" y="166" text-anchor="middle" class="bsub">Backup định kỳ / Bảng danh mục công khai?</text>
+  <text x="810" y="182" text-anchor="middle" class="bsub">Khóa chặt: User + Src IP + Parsed Query</text>
+
+  <!-- Branch 3A: Ignored / Dropped -->
+  <line x1="848" y1="192" x2="848" y2="212" stroke="#94a3b8" stroke-width="2" marker-end="url(#as)"/>
+  <rect x="708" y="216" width="244" height="36" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+  <text x="830" y="232" text-anchor="middle" class="lbl" fill="#cbd5e1">KHỚP RÁC (~80%) → IGNORE / DROP</text>
+  <text x="830" y="246" text-anchor="middle" class="bsub">0 Disk MX • 0 EPS SIEM</text>
+
+  <!-- Branch 3B: Continue to Step 4 -->
+  <path d="M 688 192 L 688 234 L 154 234 L 154 268" fill="none" stroke="#34d399" stroke-width="2.4" marker-end="url(#ag)"/>
+  <rect x="286" y="222" width="276" height="22" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="424" y="237" text-anchor="middle" class="lbl" fill="#6ee7b7">SQL nghiệp vụ thật (~20% còn lại) đi tiếp →</text>
+
+  <!-- ROW 2: STEPS 4 -> 5 -> 6 -->
+  <!-- Step 4: Dynamic Profiling -->
+  <rect x="28" y="272" width="252" height="178" rx="9" fill="#2e1065" stroke="#a78bfa" stroke-width="1.7"/>
+  <rect x="40" y="282" width="66" height="20" rx="4" fill="#4c1d95"/>
+  <text x="73" y="296" text-anchor="middle" class="step" fill="#ddd6fe">BƯỚC 4</text>
+  <text x="154" y="322" text-anchor="middle" class="box">Dynamic Profiling Check</text>
+  <text x="154" y="344" text-anchor="middle" class="bsub">Đối chiếu 5 thành phần hành vi:</text>
+  <text x="154" y="362" text-anchor="middle" class="lbl" fill="#ddd6fe">User • Src IP • Source App</text>
+  <text x="154" y="378" text-anchor="middle" class="lbl" fill="#ddd6fe">Parsed Query • DB Object</text>
+  <rect x="42" y="394" width="224" height="44" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+  <text x="154" y="412" text-anchor="middle" class="bsub">Learning (2–4 tuần qua EOM)</text>
+  <text x="154" y="429" text-anchor="middle" class="lbl" fill="#7dd3fc">→ Lock / Protect (Bắt lệch chuẩn)</text>
+
+  <line x1="280" y1="361" x2="316" y2="361" stroke="#a78bfa" stroke-width="2.3" marker-end="url(#av)"/>
+
+  <!-- Step 5: Parallel Audit + Security Policy Container -->
+  <rect x="320" y="272" width="314" height="178" rx="9" fill="#111c33" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="477" y="292" text-anchor="middle" class="step" fill="#cbd5e1">BƯỚC 5: ĐÁNH GIÁ SONG SONG 2 LOẠI POLICY</text>
+
+  <!-- 5A: Audit Policy -->
+  <rect x="334" y="302" width="286" height="66" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="477" y="320" text-anchor="middle" class="box" fill="#6ee7b7">5A. Audit Policy (Ghi Log MX / NAS)</text>
+  <text x="477" y="338" text-anchor="middle" class="bsub">App Pool nhạy cảm: Bật Aggregation (1–5m)</text>
+  <text x="477" y="354" text-anchor="middle" class="bsub">DBA / DDL / DCL: Full SQL + Bind Variables</text>
+
+  <!-- 5B: Security Policy -->
+  <rect x="334" y="376" width="286" height="64" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="477" y="394" text-anchor="middle" class="box" fill="#fda4af">5B. Security Policy (Phát hiện Tấn công)</text>
+  <text x="477" y="412" text-anchor="middle" class="bsub">CAV (SQLi đa lớp) • Virtual Patching</text>
+  <text x="477" y="428" text-anchor="middle" class="bsub">Service Account Abuse • Mass Data Extract</text>
+
+  <line x1="634" y1="361" x2="668" y2="361" stroke="#fb7185" stroke-width="2.3" marker-end="url(#ar)"/>
+
+  <!-- Step 6: Action Set & 3-Phase Rollout -->
+  <rect x="672" y="272" width="280" height="178" rx="9" fill="#111c33" stroke="#fb7185" stroke-width="1.7"/>
+  <rect x="684" y="282" width="256" height="20" rx="4" fill="#4c0519"/>
+  <text x="812" y="296" text-anchor="middle" class="step" fill="#fda4af">BƯỚC 6: ACTION SET (LỘ TRÌNH 3 PHA)</text>
+
+  <!-- Phase 1 -->
+  <rect x="686" y="310" width="252" height="38" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="812" y="326" text-anchor="middle" class="lbl" fill="#7dd3fc">Pha 1: Alert-Only (2–4 tuần qua EOM)</text>
+  <text x="812" y="341" text-anchor="middle" class="bsub">Đẩy SIEM TLS 6514 / Email — Không cắt phiên</text>
+
+  <!-- Phase 2 -->
+  <rect x="686" y="356" width="252" height="38" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="812" y="372" text-anchor="middle" class="lbl" fill="#fde68a">Pha 2: Tuning (Exit Gate: 7 ngày = 0 FP)</text>
+  <text x="812" y="387" text-anchor="middle" class="bsub">Họp DBA+App+SOC Whitelist &amp; Lock Profile</text>
+
+  <!-- Phase 3 -->
+  <rect x="686" y="402" width="252" height="38" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="812" y="418" text-anchor="middle" class="lbl" fill="#fda4af">Pha 3: Selective Blocking (TCP RST)</text>
+  <text x="812" y="433" text-anchor="middle" class="bsub">Chỉ chặn rule chuẩn ~100% (CAV, Svc Abuse)</text>
+
+  <!-- Bottom Guardrail Strip -->
+  <rect x="28" y="468" width="924" height="52" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="44" y="490" class="lbl" fill="#fbbf24">NGUYÊN TẮC SỐNG CÒN TRÊN CORE BANKING:</text>
+  <text x="336" y="490" class="bsub">1) Không bật Blocking đại trà ngày đầu Go-Live (TCP RST có thể đánh sập dây chuyền Connection Pool!).</text>
+  <text x="44" y="509" class="bsub">2) Không viết Exclusion quá rộng kiểu "Ignore toàn bộ user app_mb" — kẻ tấn công cướp App Server chạy DROP TABLE sẽ lọt lưới hoàn toàn!</text>
+</svg>

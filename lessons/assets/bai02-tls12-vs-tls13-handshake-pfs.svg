@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .ht { font: 700 14px 'Segoe UI', Arial, sans-serif; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="996" height="616" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="28" y="34" class="title">GIẢI PHẪU BẢN CHẤT TLS 1.2 (RSA CŨ) vs TLS 1.3 (ECDHE PFS) &amp; PHÉP ẨN DỤ PHA MÀU DIFFIE-HELLMAN</text>
+  <text x="28" y="54" class="sub">Chứng minh trực quan vì sao Gateway cắm cổng SPAN có cả Private Key của DB Server vẫn BÓ TAY 100% trước TLS 1.3</text>
+
+  <!-- LEFT PANEL: TLS 1.2 RSA -->
+  <rect x="24" y="72" width="466" height="330" rx="10" fill="#111c33" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="42" y="98" class="ht" fill="#fde68a">1. TLS 1.2 — RSA KEY EXCHANGE (KIỂU CŨ, 2-RTT)</text>
+  <text x="42" y="116" class="desc">Không có PFS → Lộ Private Key là giải mã sạch gói tin SPAN!</text>
+
+  <rect x="42" y="130" width="128" height="34" rx="6" fill="#172554" stroke="#38bdf8"/>
+  <text x="106" y="152" text-anchor="middle" class="box">APP (Client)</text>
+  <rect x="336" y="130" width="136" height="34" rx="6" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="404" y="152" text-anchor="middle" class="box">DB (Private Key)</text>
+
+  <line x1="106" y1="164" x2="106" y2="316" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="404" y1="164" x2="404" y2="316" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <line x1="110" y1="186" x2="398" y2="186" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="254" y="180" text-anchor="middle" class="lbl" fill="#7dd3fc">1. ClientHello (Cipher hỗ trợ)</text>
+
+  <line x1="400" y1="220" x2="112" y2="220" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="254" y="214" text-anchor="middle" class="lbl" fill="#6ee7b7">2. ServerHello + Cert (Public Key)</text>
+
+  <line x1="110" y1="258" x2="398" y2="258" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#aa)"/>
+  <text x="254" y="251" text-anchor="middle" class="lbl" fill="#fde68a">3. Encrypt(Pre-Master Secret, PubKey)</text>
+
+  <line x1="110" y1="296" x2="398" y2="296" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="254" y="289" text-anchor="middle" class="lbl" fill="#6ee7b7">4. Finished + SQL mã hóa bằng AES</text>
+
+  <rect x="42" y="324" width="430" height="64" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.3"/>
+  <text x="56" y="344" class="lbl" fill="#6ee7b7">TẠI SAO SPAN GIẢI MÃ ĐƯỢC KIỂU CŨ?</text>
+  <text x="56" y="362" class="desc">Bí mật phiên đi TRỰC TIẾP trên dây mạng (bọc bằng Public Key).</text>
+  <text x="56" y="378" class="desc">Nạp file Private Key lên GW → GW mở khóa Bước 3 → đọc sạch SQL!</text>
+
+  <!-- RIGHT PANEL: TLS 1.3 ECDHE PFS -->
+  <rect x="510" y="72" width="466" height="330" rx="10" fill="#111c33" stroke="#34d399" stroke-width="1.8"/>
+  <text x="528" y="98" class="ht" fill="#6ee7b7">2. TLS 1.3 — ECDHE PFS (CHUẨN BANK, 1-RTT)</text>
+  <text x="528" y="116" class="desc">Bắt buộc Perfect Forward Secrecy → Nhanh hơn &amp; SPAN MÙ 100%!</text>
+
+  <rect x="528" y="130" width="136" height="34" rx="6" fill="#172554" stroke="#38bdf8"/>
+  <text x="596" y="152" text-anchor="middle" class="box">APP (Bí mật a)</text>
+  <rect x="822" y="130" width="136" height="34" rx="6" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="890" y="152" text-anchor="middle" class="box">DB (Bí mật b)</text>
+
+  <line x1="596" y1="164" x2="596" y2="316" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="890" y1="164" x2="890" y2="316" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <line x1="600" y1="190" x2="884" y2="190" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text x="742" y="183" text-anchor="middle" class="lbl" fill="#7dd3fc">1. ClientHello + KeyShare (gᵃ mod p)</text>
+
+  <line x1="886" y1="234" x2="602" y2="234" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="742" y="226" text-anchor="middle" class="lbl" fill="#6ee7b7">2. ServerHello + KeyShare (gᵇ) + CertVerify (Ký)</text>
+
+  <rect x="536" y="250" width="414" height="28" rx="5" fill="#2e1065" stroke="#a78bfa" stroke-width="1"/>
+  <text x="743" y="268" text-anchor="middle" class="lbl" fill="#ddd6fe">Cả 2 TỰ TÍNH trong RAM: Session Key = gᵃᵇ mod p (Chưa từng gửi qua mạng!)</text>
+
+  <line x1="600" y1="302" x2="884" y2="302" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="742" y="295" text-anchor="middle" class="lbl" fill="#fda4af">3. Finished + SQL mã hóa AES-256-GCM (1-RTT!)</text>
+
+  <rect x="528" y="324" width="430" height="64" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="542" y="344" class="lbl" fill="#fda4af">TẠI SAO SPAN + PRIVATE KEY VÔ DỤNG 100%?</text>
+  <text x="542" y="362" class="desc">Private Key chỉ dùng để KÝ XÁC THỰC (Bước 2). Bí mật a, b chỉ nằm</text>
+  <text x="542" y="378" class="desc">trong RAM và bị xóa ngay → Phải dùng IMPERVA AGENT đọc trên DB!</text>
+
+  <!-- BOTTOM PANEL: PAINT MIXING ANALOGY -->
+  <rect x="24" y="418" width="952" height="184" rx="10" fill="#111c33" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="42" y="444" class="ht" fill="#ddd6fe">3. PHÉP ẨN DỤ "PHA MÀU SƠN" GIÚP NGƯỜI MỚI HIỂU NGAY BẢN CHẤT DIFFIE-HELLMAN (ECDHE)</text>
+
+  <!-- Step boxes -->
+  <rect x="42" y="460" width="212" height="124" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="148" y="482" text-anchor="middle" class="lbl" fill="#fde68a">BƯỚC 1: MÀU CHUNG</text>
+  <circle cx="148" cy="512" r="18" fill="#fbbf24"/>
+  <text x="148" y="546" text-anchor="middle" class="desc">Cả App, DB &amp; Kẻ nghe lén</text>
+  <text x="148" y="562" text-anchor="middle" class="desc">đều biết màu chung: VÀNG</text>
+  <text x="148" y="576" text-anchor="middle" class="desc">(Tham số công khai g, p)</text>
+
+  <line x1="254" y1="522" x2="276" y2="522" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+
+  <rect x="280" y="460" width="218" height="124" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="389" y="482" text-anchor="middle" class="lbl" fill="#7dd3fc">BƯỚC 2: PHA MÀU BÍ MẬT</text>
+  <circle cx="342" cy="512" r="15" fill="#f97316"/>
+  <circle cx="436" cy="512" r="15" fill="#14b8a6"/>
+  <text x="389" y="546" text-anchor="middle" class="desc">App giữ ĐỎ → pha ra CAM</text>
+  <text x="389" y="562" text-anchor="middle" class="desc">DB giữ XANH → pha ra NGỌC</text>
+  <text x="389" y="576" text-anchor="middle" class="desc">Gửi CAM &amp; NGỌC qua mạng!</text>
+
+  <line x1="498" y1="522" x2="520" y2="522" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="524" y="460" width="218" height="124" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.3"/>
+  <text x="633" y="482" text-anchor="middle" class="lbl" fill="#6ee7b7">BƯỚC 3: TỰ RA CÙNG 1 MÀU!</text>
+  <circle cx="633" cy="512" r="18" fill="#78350f" stroke="#34d399" stroke-width="2"/>
+  <text x="633" y="546" text-anchor="middle" class="desc">App lấy NGỌC + ĐỎ = NÂU</text>
+  <text x="633" y="562" text-anchor="middle" class="desc">DB lấy CAM + XANH = NÂU</text>
+  <text x="633" y="576" text-anchor="middle" class="lbl" fill="#6ee7b7">⇒ CÙNG 1 SESSION KEY!</text>
+
+  <line x1="742" y1="522" x2="764" y2="522" stroke="#fb7185" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="768" y="460" width="190" height="124" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="863" y="482" text-anchor="middle" class="lbl" fill="#fda4af">KẺ NGHE LÉN / SPAN</text>
+  <text x="863" y="508" text-anchor="middle" class="desc">Chỉ bắt được trên dây:</text>
+  <text x="863" y="526" text-anchor="middle" class="lbl" fill="#fde68a">VÀNG + CAM + NGỌC</text>
+  <text x="863" y="548" text-anchor="middle" class="desc">Không thể "tách ngược"</text>
+  <text x="863" y="564" text-anchor="middle" class="desc">màu CAM để lấy ĐỎ →</text>
+  <text x="863" y="580" text-anchor="middle" class="lbl" fill="#fda4af">KHÔNG RA ĐƯỢC NÂU!</text>
+</svg>

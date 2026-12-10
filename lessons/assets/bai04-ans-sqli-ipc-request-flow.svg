@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #38bdf8; letter-spacing: 0.3px; }
+      .sec2 { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #fbbf24; letter-spacing: 0.3px; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .code { font: 700 10.2px Consolas, 'Courier New', monospace; }
+      .pill { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Dark Canvas -->
+  <rect x="2" y="2" width="976" height="556" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">LUỒNG YÊU CẦU SQL INJECTION (TẦNG 7) &amp; ĐƯỜNG TẮT LOCAL IPC / BEQUEATH</text>
+  <text x="26" y="54" class="sub">Trên: Imperva DAM chặn SQLi bằng L7 SQL Parser / Virtual Patch • Dưới: Local IPC bỏ qua TCP 1521 &amp; SPAN — chỉ DB Agent bắt được</text>
+
+  <!-- ==================== PANEL 1: SQL INJECTION REQUEST FLOW ==================== -->
+  <rect x="22" y="68" width="936" height="224" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="91" class="sec">1. LUỒNG TẤN CÔNG SQL INJECTION (UNION-BASED / TIME-BASED BLIND) &amp; PHÒNG VỆ L7 CỦA IMPERVA DAM</text>
+
+  <!-- Step 1: Attacker -->
+  <rect x="38" y="106" width="182" height="106" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <circle cx="56" cy="124" r="10" fill="#fb7185"/>
+  <text x="56" y="128" text-anchor="middle" class="pill" fill="#0f172a">1</text>
+  <text x="136" y="128" text-anchor="middle" class="box">ATTACKER / WEB</text>
+  <text x="129" y="150" text-anchor="middle" class="bsub">Tiêm payload vào form:</text>
+  <text x="129" y="170" text-anchor="middle" class="code" fill="#fda4af">' OR 1=1--</text>
+  <text x="129" y="188" text-anchor="middle" class="code" fill="#fda4af">UNION SELECT / pg_sleep</text>
+  <text x="129" y="204" text-anchor="middle" class="bsub">Vượt đăng nhập / rút bảng</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="220" y1="159" x2="254" y2="159" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="237" y="148" text-anchor="middle" class="lbl" fill="#fda4af">HTTP</text>
+
+  <!-- Step 2: Vulnerable App -->
+  <rect x="258" y="106" width="194" height="106" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <circle cx="276" cy="124" r="10" fill="#fbbf24"/>
+  <text x="276" y="128" text-anchor="middle" class="pill" fill="#0f172a">2</text>
+  <text x="364" y="128" text-anchor="middle" class="box">VULNERABLE APP</text>
+  <text x="355" y="150" text-anchor="middle" class="bsub">Nối chuỗi SQL trực tiếp</text>
+  <text x="355" y="168" text-anchor="middle" class="bsub">(không Prepared Statement)</text>
+  <text x="355" y="188" text-anchor="middle" class="code" fill="#fde68a">WHERE acc_no='1002394'...</text>
+  <text x="355" y="204" text-anchor="middle" class="bsub">Gửi qua TCP 1521 / 5432</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="452" y1="159" x2="488" y2="159" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <text x="470" y="148" text-anchor="middle" class="lbl" fill="#fde68a">SQL</text>
+
+  <!-- Step 3: Imperva DAM -->
+  <rect x="492" y="106" width="234" height="106" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <circle cx="510" cy="124" r="10" fill="#34d399"/>
+  <text x="510" y="128" text-anchor="middle" class="pill" fill="#0f172a">3</text>
+  <text x="618" y="128" text-anchor="middle" class="box">IMPERVA DAM (L7 PARSER)</text>
+  <text x="609" y="149" text-anchor="middle" class="bsub">• Khớp ADC SQLi Signatures + CAV</text>
+  <text x="609" y="167" text-anchor="middle" class="bsub">• Lệch Dynamic Profile (sys_users)</text>
+  <text x="609" y="185" text-anchor="middle" class="bsub">• Virtual Patching chặn payload</text>
+  <rect x="518" y="191" width="182" height="17" rx="4" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="609" y="203" text-anchor="middle" class="pill" fill="#fda4af">BLOCK / TCP RST + ALERT SIEM</text>
+
+  <!-- Blocked Arrow 3->4 -->
+  <line x1="726" y1="159" x2="774" y2="159" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <circle cx="750" cy="159" r="12" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="750" y="163" text-anchor="middle" class="lbl" fill="#fda4af">✕</text>
+  <text x="750" y="140" text-anchor="middle" class="pill" fill="#fda4af">CHẶN</text>
+
+  <!-- Step 4: DB Engine -->
+  <rect x="778" y="106" width="164" height="106" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <circle cx="796" cy="124" r="10" fill="#a78bfa"/>
+  <text x="796" y="128" text-anchor="middle" class="pill" fill="#0f172a">4</text>
+  <text x="868" y="128" text-anchor="middle" class="box">DB ENGINE</text>
+  <text x="860" y="150" text-anchor="middle" class="bsub">Bảng accounts &amp;</text>
+  <text x="860" y="168" text-anchor="middle" class="bsub">sys_users được</text>
+  <rect x="802" y="180" width="116" height="22" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="860" y="195" text-anchor="middle" class="pill" fill="#6ee7b7">AN TOÀN 100%</text>
+
+  <!-- Payload examples strip inside Panel 1 -->
+  <rect x="38" y="226" width="446" height="52" rx="6" fill="#1e293b" stroke="#fb7185" stroke-width="1"/>
+  <text x="50" y="244" class="lbl" fill="#fda4af">Log A — Union-Based SQLi (Rút dữ liệu trực tiếp ra Web):</text>
+  <text x="50" y="264" class="code" fill="#e2e8f0">...acc_no='1002394' UNION SELECT username,password_hash FROM sys_users--</text>
+
+  <rect x="496" y="226" width="446" height="52" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+  <text x="508" y="244" class="lbl" fill="#fde68a">Log B — Time-Based Blind SQLi (Dò lỗi &amp; rút từng ký tự qua độ trễ 10s):</text>
+  <text x="508" y="264" class="code" fill="#e2e8f0">...acc_no='1002394' AND 1=(SELECT 1 FROM pg_sleep(10))--</text>
+
+  <!-- ==================== PANEL 2: LOCAL IPC / BEQUEATH VS SPAN & AGENT ==================== -->
+  <rect x="22" y="308" width="936" height="232" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="331" class="sec2">2. ĐƯỜNG TẮT LOCAL IPC / BEQUEATH (ORACLE LINUX): VÌ SAO SPAN MÙ 100% VÀ CHỈ IMPERVA AGENT BẮT ĐƯỢC?</text>
+
+  <!-- DBA Workstation -->
+  <rect x="38" y="368" width="152" height="92" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="114" y="392" text-anchor="middle" class="box">MÁY TRẠM DBA</text>
+  <text x="114" y="412" text-anchor="middle" class="bsub">Đăng nhập SSH</text>
+  <text x="114" y="430" text-anchor="middle" class="code" fill="#7dd3fc">ssh oracle@db-srv</text>
+  <text x="114" y="448" text-anchor="middle" class="bsub">Cổng TCP 22 (mã hóa)</text>
+
+  <!-- Network Switch & SPAN (Blind) -->
+  <rect x="234" y="348" width="170" height="68" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="319" y="369" text-anchor="middle" class="box" fill="#fda4af">SWITCH / CỔNG SPAN</text>
+  <text x="319" y="388" text-anchor="middle" class="pill" fill="#fda4af">MÙ 100% VỚI SQL!</text>
+  <text x="319" y="406" text-anchor="middle" class="bsub">Chỉ thấy SSH TCP 22 mã hóa</text>
+
+  <!-- Bypassed Listener Box -->
+  <rect x="234" y="434" width="170" height="62" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+  <text x="319" y="456" text-anchor="middle" class="box" fill="#94a3b8">ORACLE LISTENER</text>
+  <text x="319" y="474" text-anchor="middle" class="code" fill="#94a3b8">TCP 1521 (BỊ BỎ QUA)</text>
+  <text x="319" y="489" text-anchor="middle" class="bsub">0 byte SQL đi qua NIC</text>
+
+  <!-- SSH Line from DBA to OS Server (passing above Listener, through Switch) -->
+  <line x1="190" y1="396" x2="230" y2="396" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="404" y1="396" x2="454" y2="396" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="429" y="388" text-anchor="middle" class="pill" fill="#7dd3fc">SSH</text>
+
+  <!-- Oracle DB Server OS Boundary -->
+  <rect x="442" y="344" width="500" height="182" rx="10" fill="#0b1220" stroke="#64748b" stroke-width="1.8"/>
+  <text x="458" y="364" class="lbl" fill="#cbd5e1">MÁY CHỦ ORACLE DB (OS LINUX — NỘI BỘ RAM &amp; KERNEL)</text>
+
+  <!-- sqlplus local process -->
+  <rect x="458" y="378" width="166" height="58" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="541" y="399" text-anchor="middle" class="code" fill="#fde68a">sqlplus / as sysdba</text>
+  <text x="541" y="416" text-anchor="middle" class="bsub">OS User: oracle</text>
+  <text x="541" y="430" text-anchor="middle" class="bsub">Không dùng @host:1521</text>
+
+  <!-- Bequeath IPC Arrow -->
+  <line x1="624" y1="407" x2="736" y2="407" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#aa)"/>
+  <rect x="632" y="384" width="98" height="18" rx="4" fill="#451a03"/>
+  <text x="681" y="397" text-anchor="middle" class="pill" fill="#fde68a">Bequeath / IPC</text>
+  <text x="681" y="424" text-anchor="middle" class="bsub">Shared Memory</text>
+
+  <!-- Oracle Server Process -->
+  <rect x="740" y="378" width="186" height="58" rx="7" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="833" y="399" text-anchor="middle" class="box">ORACLE SERVER PROC</text>
+  <text x="833" y="416" text-anchor="middle" class="bsub">DB User: SYS (Local)</text>
+  <text x="833" y="430" text-anchor="middle" class="bsub">Sửa bảng CUSTOMERS</text>
+
+  <!-- Imperva DB Agent hooking IPC -->
+  <line x1="681" y1="458" x2="681" y2="414" stroke="#34d399" stroke-width="2.4" stroke-dasharray="4,3" marker-end="url(#ag)"/>
+  <rect x="476" y="458" width="432" height="54" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="692" y="478" text-anchor="middle" class="box" fill="#6ee7b7">IMPERVA DB AGENT (HOOK TẦNG IPC / SHARED MEMORY) — BẮT 100%!</text>
+  <text x="692" y="497" text-anchor="middle" class="bsub">Thu trọn: OS=oracle • DB=SYS • Tool=sqlplus • Conn=Local → Gửi GW (TCP 443/9443)</text>
+
+  <!-- Bottom Left note under Listener -->
+  <text x="216" y="518" text-anchor="middle" class="bsub" fill="#94a3b8">★ Tương tự: psql (Unix Socket) trên PostgreSQL &amp; Shared Memory trên MS SQL</text>
+</svg>

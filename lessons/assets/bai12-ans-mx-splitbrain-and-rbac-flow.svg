@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 618" width="980" height="618">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .pill { font: 700 10.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="976" height="614" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">CỤM MX HA: SỰ CỐ SPLIT-BRAIN (TC-09) &amp; PHÒNG VỆ RBAC / SYSTEM EVENTS (TC-12)</text>
+  <text x="26" y="54" class="sub">Bài 12 — Câu 3: Cơ chế &amp; khôi phục Split-Brain trên VLAN 99  |  Câu 4: Chặn SOC Read-Only (AD/LDAPS 636) &amp; dấu vết QRadar</text>
+
+  <!-- ==================== PANEL 1: TC-09 SPLIT-BRAIN ==================== -->
+  <rect x="20" y="70" width="940" height="278" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="20" y="70" width="940" height="28" rx="10" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="34" y="89" class="sec" fill="#fda4af">PHẦN 1 (CÂU 3 — TC-09) — HIỆN TƯỢNG SPLIT-BRAIN (NÃO ĐÔI) &amp; QUY TRÌNH KHÔI PHỤC 3 BƯỚC</text>
+
+  <!-- MX-01 -->
+  <rect x="36" y="112" width="186" height="74" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/>
+  <text x="129" y="133" text-anchor="middle" class="box">MX-01 PRIMARY</text>
+  <text x="129" y="151" text-anchor="middle" class="lbl" fill="#fde68a">10.20.99.11 (VLAN 99)</text>
+  <rect x="64" y="159" width="130" height="20" rx="4" fill="#0f172a" stroke="#fb7185" stroke-width="1"/>
+  <text x="129" y="173" text-anchor="middle" class="pill" fill="#fda4af">Tự nhận: ACTIVE (!)</text>
+
+  <!-- Broken Heartbeat Link -->
+  <line x1="222" y1="149" x2="394" y2="149" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <rect x="234" y="129" width="148" height="40" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="308" y="146" text-anchor="middle" class="pill" fill="#fda4af">✗ ĐỨT HEARTBEAT</text>
+  <text x="308" y="161" text-anchor="middle" class="bsub">Rút cáp HA / Chặn ACL</text>
+
+  <!-- MX-02 -->
+  <rect x="394" y="112" width="186" height="74" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/>
+  <text x="487" y="133" text-anchor="middle" class="box">MX-02 SECONDARY</text>
+  <text x="487" y="151" text-anchor="middle" class="lbl" fill="#fde68a">10.20.99.12 (VLAN 99)</text>
+  <rect x="414" y="159" width="146" height="20" rx="4" fill="#0f172a" stroke="#fb7185" stroke-width="1"/>
+  <text x="487" y="173" text-anchor="middle" class="pill" fill="#fda4af">Tưởng MX-01 chết → ACTIVE!</text>
+
+  <!-- Both fighting over VIP -->
+  <line x1="580" y1="149" x2="628" y2="149" stroke="#fb7185" stroke-width="2.3" marker-end="url(#ar)"/>
+  <path d="M 129 186 L 129 208 L 606 208 L 606 174 L 628 174" fill="none" stroke="#fb7185" stroke-width="2.3" marker-end="url(#ar)"/>
+  <text x="366" y="203" text-anchor="middle" class="pill" fill="#fda4af">Cả 2 cùng phát ARP tranh giành VIP 10.20.99.10!</text>
+
+  <!-- VIP Conflict & Consequence Box -->
+  <rect x="634" y="108" width="312" height="106" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="790" y="128" text-anchor="middle" class="box" fill="#fde68a">⚡ XUNG ĐỘT VIP 10.20.99.10</text>
+  <text x="646" y="148" class="bsub" fill="#fecdd3">• ARP Flapping: GUI lúc vào node 1, lúc văng node 2</text>
+  <text x="646" y="167" class="bsub" fill="#fecdd3">• Data Divergence: 2 DB Policy/Audit ghi tách rời!</text>
+  <text x="648" y="186" class="bsub" fill="#fde68a">Nguyên nhân khác: Thiếu Gateway Ping Quorum,</text>
+  <text x="648" y="202" class="bsub" fill="#fde68a">Auto-Failback Preemption sớm, hoặc CPU/I/O treo.</text>
+
+  <!-- 3-Step Recovery Flow -->
+  <text x="36" y="236" class="lbl" fill="#6ee7b7">QUY TRÌNH XỬ LÝ CHUẨN TẠI HIỆN TRƯỜNG UAT (KHÔNG REBOOT CẢ 2 MÁY CÙNG LÚC!):</text>
+
+  <rect x="36" y="246" width="282" height="86" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="177" y="267" text-anchor="middle" class="box" fill="#6ee7b7">BƯỚC 1: CÔ LẬP TỨC THÌ</text>
+  <text x="177" y="286" text-anchor="middle" class="bsub">Ngắt mạng / dừng dịch vụ HA 1 node.</text>
+  <text x="177" y="303" text-anchor="middle" class="bsub">Giữ duy nhất node có dữ liệu mới nhất</text>
+  <text x="177" y="320" text-anchor="middle" class="pill" fill="#a7f3d0">→ Chấm dứt ngay xung đột VIP .99.10!</text>
+
+  <line x1="318" y1="289" x2="344" y2="289" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <rect x="350" y="246" width="282" height="86" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="491" y="267" text-anchor="middle" class="box" fill="#6ee7b7">BƯỚC 2: SỬA NGUYÊN NHÂN GỐC</text>
+  <text x="491" y="286" text-anchor="middle" class="bsub">Kiểm tra cáp vật lý, Switch port, VLAN/ACL</text>
+  <text x="491" y="303" text-anchor="middle" class="bsub">đường HA Heartbeat (.99.11 ↔ .99.12)</text>
+  <text x="491" y="320" text-anchor="middle" class="pill" fill="#a7f3d0">+ Bật Gateway Ping Quorum Monitor</text>
+
+  <line x1="632" y1="289" x2="658" y2="289" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <rect x="664" y="246" width="282" height="86" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="805" y="267" text-anchor="middle" class="box" fill="#6ee7b7">BƯỚC 3: HA RE-SYNC &amp; TEST LẠI</text>
+  <text x="805" y="286" text-anchor="middle" class="bsub">Chạy HA Re-sync từ Active → Standby</text>
+  <text x="805" y="303" text-anchor="middle" class="bsub">Chờ trạng thái Synchronized xanh 100%</text>
+  <text x="805" y="320" text-anchor="middle" class="pill" fill="#a7f3d0">→ Chạy lại TC-09 (tắt nguồn chuẩn IPMI)</text>
+
+  <!-- ==================== PANEL 2: TC-12 RBAC & SYSTEM EVENTS ==================== -->
+  <rect x="20" y="362" width="940" height="240" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="20" y="362" width="940" height="28" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+  <text x="34" y="381" class="sec" fill="#7dd3fc">PHẦN 2 (CÂU 4 — TC-12) — PHÒNG VỆ 2 LỚP TRÊN MX: PHÂN QUYỀN RBAC (AD/LDAPS) &amp; DẤU VẾT SIEM BẤT BIẾN</text>
+
+  <!-- Lane 1: SOC Read-Only Blocked -->
+  <rect x="36" y="404" width="174" height="66" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="123" y="425" text-anchor="middle" class="box">SOC ANALYST</text>
+  <text x="123" y="443" text-anchor="middle" class="bsub">Nhóm AD Read-Only</text>
+  <text x="123" y="459" text-anchor="middle" class="pill" fill="#7dd3fc">Chỉ xem Báo cáo / Alerts</text>
+
+  <line x1="210" y1="437" x2="274" y2="437" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="242" y="427" text-anchor="middle" class="pill" fill="#fda4af">Lén tắt</text>
+  <text x="242" y="452" text-anchor="middle" class="bsub">Policy</text>
+
+  <rect x="280" y="404" width="204" height="66" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="382" y="425" text-anchor="middle" class="box" fill="#ddd6fe">MX RBAC + AD / LDAPS</text>
+  <text x="382" y="443" text-anchor="middle" class="lbl" fill="#c4b5fd">Xác thực nhóm qua TCP 636</text>
+  <text x="382" y="459" text-anchor="middle" class="bsub">Khóa cứng ghi/sửa trên GUI &amp; API</text>
+
+  <line x1="484" y1="437" x2="520" y2="437" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <rect x="526" y="404" width="420" height="66" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="736" y="424" text-anchor="middle" class="box" fill="#fda4af">✗ LỚP 1 (NGĂN CHẶN TỪ GỐC): 403 FORBIDDEN!</text>
+  <text x="736" y="443" text-anchor="middle" class="desc" fill="#fecdd3">Nhân viên SOC hoàn toàn KHÔNG THỂ tắt/sửa Policy hay Agent.</text>
+  <text x="736" y="459" text-anchor="middle" class="bsub">Mọi thao tác đăng nhập &amp; xem báo cáo đều ghi vết theo tên AD cá nhân.</text>
+
+  <!-- Lane 2: DAM Policy Admin Audited -->
+  <rect x="36" y="484" width="174" height="68" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="123" y="505" text-anchor="middle" class="box" fill="#fde68a">DAM POLICY ADMIN</text>
+  <text x="123" y="523" text-anchor="middle" class="bsub">Vận hành ATTT (quyền cao)</text>
+  <text x="123" y="539" text-anchor="middle" class="pill" fill="#fde68a">Đổi Policy: Enabled → Off</text>
+
+  <line x1="210" y1="518" x2="274" y2="518" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <text x="242" y="508" text-anchor="middle" class="pill" fill="#fde68a">Ghi tự</text>
+  <text x="242" y="533" text-anchor="middle" class="bsub">động</text>
+
+  <rect x="280" y="484" width="204" height="68" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="382" y="505" text-anchor="middle" class="box" fill="#6ee7b7">MX SYSTEM EVENTS</text>
+  <text x="382" y="523" text-anchor="middle" class="bsub">Admin Audit Trail chi tiết:</text>
+  <text x="382" y="539" text-anchor="middle" class="pill" fill="#a7f3d0">Ai • IP • Giờ • Tên Policy</text>
+
+  <line x1="484" y1="518" x2="520" y2="518" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="502" y="507" text-anchor="middle" class="pill" fill="#6ee7b7">TLS</text>
+  <text x="502" y="534" text-anchor="middle" class="bsub">6514</text>
+
+  <rect x="526" y="484" width="420" height="68" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="736" y="504" text-anchor="middle" class="box" fill="#ddd6fe">⚡ LỚP 2 (TAMPER-PROOF): IBM QRADAR SIEM (CRITICAL)</text>
+  <text x="736" y="523" text-anchor="middle" class="desc">Đẩy realtime qua Syslog TLS 6514 → Nổ cảnh báo ngay cho Kiểm toán/CISO!</text>
+  <text x="736" y="540" text-anchor="middle" class="pill" fill="#6ee7b7">✓ Quản trị viên MX KHÔNG THỂ xóa dấu vết đã bay sang QRadar!</text>
+
+  <!-- Break-glass Footer -->
+  <rect x="36" y="562" width="910" height="28" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="491" y="580" text-anchor="middle" class="bsub" fill="#fde68a">Tài khoản admin cục bộ (Break-Glass): Chỉ dùng khẩn cấp khi AD sập — cất kín trong PAM Vault phê duyệt 2 lớp, cấm dùng chung hằng ngày!</text>
+</svg>

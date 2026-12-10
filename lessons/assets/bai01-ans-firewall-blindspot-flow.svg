@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 548" width="980" height="548">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13px 'Segoe UI', Arial, sans-serif; letter-spacing: 0.4px; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .step { font: 700 11px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Main Dark Canvas -->
+  <rect x="2" y="2" width="976" height="544" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="28" y="34" class="title">HAI LUỒNG XUYÊN THỦNG WAF/NGFW &amp; NGUY CƠ NATIVE AUDIT VS IMPERVA DAM</text>
+  <text x="28" y="54" class="sub">Minh họa Câu 1 &amp; Câu 2: Điểm mù tầng L7 SQL / Local IPC của Firewall–WAF và nguyên tắc Phân tách quyền (SoD)</text>
+
+  <!-- ==================== PANEL A: SQLi THROUGH FIREWALL ==================== -->
+  <rect x="22" y="70" width="936" height="196" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="80" width="510" height="24" rx="5" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="46" y="96" class="sec" fill="#fda4af">LUỒNG A (CÂU 1): SQL INJECTION / RCE ĐI XUYÊN NGFW BẰNG CỔNG HỢP LỆ (TCP 1521)</text>
+
+  <!-- Step 1: Hacker -->
+  <rect x="36" y="122" width="146" height="88" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <circle cx="50" cy="122" r="10" fill="#fb7185"/>
+  <text x="50" y="126" text-anchor="middle" class="step">1</text>
+  <text x="109" y="148" text-anchor="middle" class="box">HACKER / RCE</text>
+  <text x="109" y="167" text-anchor="middle" class="bsub">Vượt WAF (Zero-day</text>
+  <text x="109" y="184" text-anchor="middle" class="bsub">hoặc API nội bộ)</text>
+  <text x="109" y="201" text-anchor="middle" class="lbl" fill="#fda4af">WAF đã bị vượt!</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="182" y1="166" x2="230" y2="166" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="206" y="156" text-anchor="middle" class="lbl" fill="#fda4af">SQLi</text>
+
+  <!-- Step 2: App Server -->
+  <rect x="234" y="122" width="152" height="88" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <circle cx="248" cy="122" r="10" fill="#38bdf8"/>
+  <text x="248" y="126" text-anchor="middle" class="step">2</text>
+  <text x="310" y="148" text-anchor="middle" class="box">APP SERVER</text>
+  <text x="310" y="167" text-anchor="middle" class="bsub">IP: 10.10.20.15</text>
+  <text x="310" y="184" text-anchor="middle" class="bsub">Chuyển tiếp truy vấn</text>
+  <text x="310" y="201" text-anchor="middle" class="lbl" fill="#7dd3fc">đến Core Oracle DB</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="386" y1="166" x2="434" y2="166" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <text x="410" y="156" text-anchor="middle" class="lbl" fill="#fde68a">TCP 1521</text>
+
+  <!-- Step 3: NGFW -->
+  <rect x="438" y="122" width="188" height="88" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <circle cx="452" cy="122" r="10" fill="#fbbf24"/>
+  <text x="452" y="126" text-anchor="middle" class="step">3</text>
+  <text x="532" y="146" text-anchor="middle" class="box">NETWORK FW (NGFW)</text>
+  <text x="532" y="164" text-anchor="middle" class="bsub">L3/L4: IP App → IP DB</text>
+  <text x="532" y="180" text-anchor="middle" class="lbl" fill="#6ee7b7">Port 1521 Hợp lệ → CHO QUA ✓</text>
+  <rect x="456" y="187" width="152" height="18" rx="4" fill="#4c0519"/>
+  <text x="532" y="200" text-anchor="middle" class="lbl" fill="#fda4af">MÙ NGỮ NGHĨA SQL (L7)!</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="626" y1="166" x2="674" y2="166" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="650" y="154" text-anchor="middle" class="lbl" fill="#fda4af">SELECT</text>
+  <text x="650" y="182" text-anchor="middle" class="bsub">5M rows</text>
+
+  <!-- Step 4: DB Server + Imperva DAM -->
+  <rect x="678" y="114" width="266" height="104" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <circle cx="692" cy="114" r="10" fill="#34d399"/>
+  <text x="692" y="118" text-anchor="middle" class="step">4</text>
+  <text x="811" y="135" text-anchor="middle" class="box">CORE BANKING ORACLE DB</text>
+  <text x="811" y="152" text-anchor="middle" class="bsub">SELECT cccd, balance FROM customers</text>
+  <rect x="690" y="160" width="242" height="48" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="811" y="179" text-anchor="middle" class="lbl" fill="#6ee7b7">IMPERVA AGENT + GW (L7 SQL)</text>
+  <text x="811" y="197" text-anchor="middle" class="desc">Soi 5W1H → PHÁT HIỆN &amp; CHẶN (TCP RST)!</text>
+
+  <!-- Panel A bottom note -->
+  <rect x="36" y="226" width="908" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="490" y="244" text-anchor="middle" class="desc">Mấu chốt: NGFW chỉ kiểm soát IP/Port (L3–L4) nên cho qua 100% lệnh SQL độc hại. Chỉ Imperva DAM mới hiểu ngữ nghĩa SQL tầng L7.</text>
+
+  <!-- ==================== PANEL B: INSIDER DBA & NATIVE AUDIT VS IMPERVA ==================== -->
+  <rect x="22" y="282" width="936" height="248" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="292" width="600" height="24" rx="5" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1"/>
+  <text x="46" y="308" class="sec" fill="#c4b5fd">LUỒNG B (CÂU 1 &amp; CÂU 2): INSIDER DBA ĐƯỜNG TẮT (LOCAL IPC) &amp; NATIVE AUDIT VS SoD</text>
+
+  <!-- Step 1: Insider DBA -->
+  <rect x="36" y="346" width="166" height="92" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <circle cx="50" cy="346" r="10" fill="#fb7185"/>
+  <text x="50" y="350" text-anchor="middle" class="step">1</text>
+  <text x="119" y="370" text-anchor="middle" class="box">INSIDER DBA</text>
+  <text x="119" y="388" text-anchor="middle" class="bsub">SSH thẳng vào OS DB</text>
+  <text x="119" y="405" text-anchor="middle" class="lbl" fill="#fde68a">sqlplus / as sysdba</text>
+  <text x="119" y="424" text-anchor="middle" class="bsub">(Quyền tối cao SYSDBA)</text>
+
+  <!-- Bypassed WAF/NGFW indicator above arrow -->
+  <rect x="214" y="326" width="138" height="36" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="283" y="342" text-anchor="middle" class="lbl" fill="#fda4af">WAF &amp; NGFW / SPAN</text>
+  <text x="283" y="356" text-anchor="middle" class="bsub">BỎ QUA 100% (MÙ!)</text>
+
+  <!-- Arrow 1 -> 2: Local IPC -->
+  <line x1="202" y1="392" x2="358" y2="392" stroke="#fb7185" stroke-width="2.4" marker-end="url(#ar)"/>
+  <text x="280" y="382" text-anchor="middle" class="lbl" fill="#fda4af">Local IPC / RAM</text>
+  <text x="280" y="410" text-anchor="middle" class="bsub">(Không ra dây mạng)</text>
+
+  <!-- Step 2: Core DB -->
+  <rect x="362" y="346" width="164" height="92" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <circle cx="376" cy="346" r="10" fill="#a78bfa"/>
+  <text x="376" y="350" text-anchor="middle" class="step">2</text>
+  <text x="444" y="372" text-anchor="middle" class="box">CORE ORACLE DB</text>
+  <text x="444" y="392" text-anchor="middle" class="bsub">Thực thi truy vấn</text>
+  <text x="444" y="409" text-anchor="middle" class="bsub">trực tiếp trong bộ nhớ</text>
+  <text x="444" y="426" text-anchor="middle" class="lbl" fill="#c4b5fd">Ai giám sát DBA?</text>
+
+  <!-- Diverging arrows to Step 3 (Native Audit) & Step 4 (Imperva DAM) -->
+  <path d="M 526 372 L 560 372 L 560 356 L 594 356" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <path d="M 526 414 L 560 414 L 560 462 L 594 462" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <!-- Step 3: Native Audit Risk -->
+  <rect x="598" y="318" width="346" height="86" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <circle cx="612" cy="318" r="10" fill="#fb7185"/>
+  <text x="612" y="322" text-anchor="middle" class="step">3</text>
+  <text x="771" y="338" text-anchor="middle" class="lbl" fill="#fda4af">ORACLE UNIFIED AUDIT (VI PHẠM SoD ❌)</text>
+  <text x="612" y="357" class="desc">• SYSDBA tự tắt Audit / xóa bảng AUDSYS để xóa dấu vết</text>
+  <text x="612" y="374" class="desc">• Ăn 10%–30% CPU &amp; Disk I/O trực tiếp của Core DB</text>
+  <text x="612" y="391" class="desc">• Chỉ ghi bị động, không Blocking, phân mảnh đa DBMS</text>
+
+  <!-- Step 4: Imperva DAM SoD -->
+  <rect x="598" y="416" width="346" height="100" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <circle cx="612" cy="416" r="10" fill="#34d399"/>
+  <text x="612" y="420" text-anchor="middle" class="step">4</text>
+  <text x="771" y="436" text-anchor="middle" class="lbl" fill="#6ee7b7">IMPERVA AGENT → GW → MX (CHUẨN SoD ✅)</text>
+  <text x="612" y="455" class="desc">• Agent hook nhẹ (~3–7% CPU, Auto-Bypass) bắt Local IPC</text>
+  <text x="612" y="472" class="desc">• Log mã hóa, ký số &amp; lưu độc lập trên MX (InfoSec giữ)</text>
+  <text x="612" y="489" class="desc">• DBA không thể xóa/sửa log → Đạt TT 09 &amp; PCI-DSS</text>
+  <text x="612" y="506" class="desc">• Hỗ trợ 65+ DBMS, Blocking/TCP RST &amp; DRA ML</text>
+
+  <!-- Bottom note inside left side of Panel B -->
+  <rect x="36" y="456" width="490" height="60" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="50" y="476" class="lbl" fill="#fde68a">Nguyên tắc vàng Kiểm toán Ngân hàng (SoD):</text>
+  <text x="50" y="494" class="desc">"Thủ kho (DBA) không được tự giữ sổ ghi chép xuất nhập kho (Audit Log)".</text>
+  <text x="50" y="510" class="bsub">Mọi thao tác Local IPC lẫn truy cập LAN nội bộ đều phải được Imperva giám sát độc lập.</text>
+</svg>

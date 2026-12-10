@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .mono { font: 700 10.2px 'Consolas', 'Courier New', monospace; }
+      .pill { font: 700 10.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="976" height="616" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">MINI-LAB POSTGRESQL: BẮT GÓI PLAINTEXT VS TLS 1.3 (PFS) &amp; CHẨN ĐOÁN NHANH</text>
+  <text x="26" y="54" class="sub">Bài 11 — Câu 3: Bằng chứng TLS 1.3 (mù 100% dù có server.key)  |  Câu 1 &amp; Câu 2: Gỡ lỗi nc Connection refused &amp; quyền server.key</text>
+
+  <!-- ==================== PANEL 1: PLAINTEXT VS TLS 1.3 ==================== -->
+  <rect x="20" y="70" width="940" height="278" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="20" y="70" width="940" height="28" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+  <text x="34" y="89" class="sec" fill="#7dd3fc">PHẦN 1 (CÂU 3) — SO SÁNH BẮT GÓI TCPDUMP / WIRESHARK: CHẾ ĐỘ A (PLAINTEXT) VS CHẾ ĐỘ B (TLS 1.3 PFS)</text>
+
+  <!-- VM1 Box -->
+  <rect x="34" y="114" width="184" height="150" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.7"/>
+  <text x="126" y="138" text-anchor="middle" class="box">VM1 — APP CLIENT</text>
+  <text x="126" y="157" text-anchor="middle" class="lbl" fill="#7dd3fc">192.168.56.10</text>
+  <line x1="50" y1="168" x2="202" y2="168" stroke="#334155" stroke-width="1"/>
+  <text x="126" y="188" text-anchor="middle" class="bsub">psql -d bank_demo</text>
+  <text x="126" y="206" text-anchor="middle" class="bsub">user = app_user</text>
+  <text x="126" y="228" text-anchor="middle" class="pill" fill="#fda4af">Mode A: sslmode=disable</text>
+  <text x="126" y="248" text-anchor="middle" class="pill" fill="#6ee7b7">Mode B: sslmode=require</text>
+
+  <!-- VM2 Box -->
+  <rect x="762" y="114" width="184" height="150" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.7"/>
+  <text x="854" y="138" text-anchor="middle" class="box" fill="#ddd6fe">VM2 — POSTGRESQL 16</text>
+  <text x="854" y="157" text-anchor="middle" class="lbl" fill="#c4b5fd">192.168.56.20 : 5432</text>
+  <line x1="778" y1="168" x2="930" y2="168" stroke="#4c1d95" stroke-width="1"/>
+  <text x="854" y="188" text-anchor="middle" class="bsub">DB: bank_demo</text>
+  <text x="854" y="206" text-anchor="middle" class="bsub">Bảng: customers_cards</text>
+  <text x="854" y="228" text-anchor="middle" class="pill" fill="#fde68a">server.crt + server.key</text>
+  <text x="854" y="248" text-anchor="middle" class="pill" fill="#6ee7b7">TLS 1.3 (ECDHE / PFS)</text>
+
+  <!-- Mode A Flow -->
+  <line x1="218" y1="142" x2="754" y2="142" stroke="#fb7185" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="256" y="112" width="468" height="58" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="490" y="131" text-anchor="middle" class="lbl" fill="#fda4af">CHẾ ĐỘ A (PLAINTEXT) — TCPDUMP / WIRESHARK ĐỌC RÕ 100%!</text>
+  <text x="490" y="148" text-anchor="middle" class="mono" fill="#fecdd3">SELECT * FROM customers_cards;  →  Lộ sạch SQL &amp; số thẻ PAN!</text>
+  <text x="490" y="163" text-anchor="middle" class="bsub" fill="#fda4af">Nguy hiểm: Bất kỳ ai nghe lén mạng (SPAN/Tap) đều thấy hết → Vi phạm PCI-DSS / NHNN</text>
+
+  <!-- Mode B Flow -->
+  <line x1="218" y1="224" x2="754" y2="224" stroke="#34d399" stroke-width="2.5" marker-end="url(#ag)"/>
+  <rect x="256" y="186" width="468" height="78" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="490" y="205" text-anchor="middle" class="lbl" fill="#6ee7b7">CHẾ ĐỘ B (TLS 1.3 + PFS) — MÃ HÓA HOÀN TOÀN TRÊN ĐƯỜNG DÂY!</text>
+  <text x="490" y="222" text-anchor="middle" class="mono" fill="#a7f3d0">0x8f 3a e9 1c 7b ... [Encrypted Application Data — Không đọc được!]</text>
+  <text x="490" y="239" text-anchor="middle" class="bsub" fill="#d1fae5">ECDHE tạo Session Key dùng 1 lần trong RAM • server.key chỉ dùng ký CertificateVerify</text>
+  <text x="490" y="255" text-anchor="middle" class="pill" fill="#fde68a">✗ Nạp cả lab3b_tls13.pcap + server.key vào Wireshark → VẪN MÙ 100%!</text>
+
+  <!-- Takeaway Strip -->
+  <rect x="34" y="280" width="912" height="54" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="490" y="301" text-anchor="middle" class="lbl" fill="#7dd3fc">KẾT LUẬN KIẾN TRÚC DAM TẠI NGÂN HÀNG (TỪ BẰNG CHỨNG LAB 3B):</text>
+  <text x="490" y="321" text-anchor="middle" class="desc">Vì TLS 1.3 bắt buộc PFS nên <tspan font-weight="700" fill="#fda4af">SPAN Port + Private Key vô tác dụng 100%</tspan> → Bắt buộc cài <tspan font-weight="700" fill="#6ee7b7">Imperva DB Agent (Global Mode)</tspan> đọc sau khi DB tự giải mã!</text>
+
+  <!-- ==================== PANEL 2: TROUBLESHOOTING (CAU 1 & CAU 2) ==================== -->
+  <!-- Left Card: Câu 1 nc -zv -->
+  <rect x="20" y="362" width="462" height="240" rx="10" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+  <rect x="20" y="362" width="462" height="28" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1"/>
+  <text x="34" y="381" class="sec" fill="#fde68a">CÂU 1 — CHẨN ĐOÁN NHANH: nc -zv 192.168.56.20 5432</text>
+
+  <!-- Row 1: Connected -->
+  <rect x="34" y="402" width="132" height="36" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.3"/>
+  <text x="100" y="424" text-anchor="middle" class="pill" fill="#6ee7b7">Connected / Succeeded</text>
+  <line x1="166" y1="420" x2="184" y2="420" stroke="#34d399" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="192" y="416" class="desc" fill="#d1fae5">SYN → SYN-ACK → ACK thành công</text>
+  <text x="192" y="432" class="bsub">Firewall thông + PostgreSQL đang LISTEN chuẩn.</text>
+
+  <!-- Row 2: Refused -->
+  <rect x="34" y="448" width="132" height="48" rx="5" fill="#451a03" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="100" y="468" text-anchor="middle" class="pill" fill="#fde68a">Connection refused</text>
+  <text x="100" y="484" text-anchor="middle" class="bsub">(Nhận TCP RST)</text>
+  <line x1="166" y1="472" x2="184" y2="472" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#aa)"/>
+  <text x="192" y="464" class="lbl" fill="#fde68a">Firewall ĐÃ MỞ THÔNG cổng 5432!</text>
+  <text x="192" y="480" class="bsub">PG chưa bật hoặc quên listen_addresses = '*'</text>
+  <text x="192" y="495" class="mono" fill="#7dd3fc">Check: ss -tulpn | grep 5432</text>
+
+  <!-- Row 3: Timed out -->
+  <rect x="34" y="506" width="132" height="44" rx="5" fill="#4c0519" stroke="#fb7185" stroke-width="1.3"/>
+  <text x="100" y="524" text-anchor="middle" class="pill" fill="#fda4af">Connection timed out</text>
+  <text x="100" y="540" text-anchor="middle" class="bsub">(Không có hồi âm)</text>
+  <line x1="166" y1="528" x2="184" y2="528" stroke="#fb7185" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="192" y="522" class="lbl" fill="#fda4af">Gói SYN bị Firewall DROP / sai Routing!</text>
+  <text x="192" y="538" class="mono" fill="#cbd5e1">Check: firewall-cmd --list-all (--reload)</text>
+
+  <!-- Tip 1 -->
+  <rect x="34" y="562" width="434" height="28" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="251" y="580" text-anchor="middle" class="bsub" fill="#fde68a">Bẫy hay nhầm: Thấy "refused" đừng réo đội Network — tự check dịch vụ trên VM2!</text>
+
+  <!-- Right Card: Câu 2 server.key -->
+  <rect x="498" y="362" width="462" height="240" rx="10" fill="#111827" stroke="#fb7185" stroke-width="1.5"/>
+  <rect x="498" y="362" width="462" height="28" rx="10" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="512" y="381" class="sec" fill="#fda4af">CÂU 2 — LỖI QUYỀN FILE server.key KHIẾN POSTGRESQL KHÔNG CHẠY</text>
+
+  <!-- 2 Root Causes -->
+  <rect x="512" y="402" width="434" height="36" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="524" y="418" class="pill" fill="#fda4af">✗ Lỗi 1 — Quyền quá rộng (0644 / 0777 thay vì 0600):</text>
+  <text x="522" y="432" class="mono" fill="#fecdd3">FATAL: private key "server.key" has group/world access</text>
+
+  <rect x="512" y="446" width="434" height="36" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="522" y="462" class="pill" fill="#fda4af">✗ Lỗi 2 — Sai Owner (root:root do sudo openssl quên -u postgres):</text>
+  <text x="522" y="476" class="mono" fill="#fecdd3">FATAL: could not load "server.key": Permission denied</text>
+
+  <!-- Down arrow to fix -->
+  <line x1="729" y1="482" x2="729" y2="498" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <!-- Fix Box -->
+  <rect x="512" y="502" width="434" height="88" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="522" y="520" class="lbl" fill="#6ee7b7">✓ BỘ LỆNH KHẮC PHỤC CHUẨN 100% (/var/lib/pgsql/16/data/):</text>
+  <text x="522" y="538" class="mono" fill="#f8fafc">1. sudo chown postgres:postgres server.crt server.key</text>
+  <text x="522" y="555" class="mono" fill="#6ee7b7">2. sudo chmod 600 server.key ; sudo chmod 644 server.crt</text>
+  <text x="522" y="572" class="mono" fill="#cbd5e1">3. sudo restorecon -v server.* ; systemctl restart postgresql-16</text>
+</svg>

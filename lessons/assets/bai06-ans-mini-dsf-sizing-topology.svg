@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #38bdf8; letter-spacing: 0.3px; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.2px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .big { font: 700 17px 'Segoe UI', Arial, sans-serif; }
+      .pill { font: 700 10.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Dark Canvas -->
+  <rect x="2" y="2" width="976" height="536" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">KIẾN TRÚC SIZING &amp; BOM TỐI ƯU — IMPERVA DAM + DSF HUB (48,000 TPS / 65 DBs)</text>
+  <text x="26" y="54" class="sub">Bài tập Mini Phần B: 2×X6530 (1+1 DSF Hub) + 2×M180 MX HA + DSF Hub VM + NAS 35–40 TB (2 năm) • 8U / 840W / 2,280 BTU</text>
+
+  <!-- ==================== STAGE 1: ON-PREM DB TIER ==================== -->
+  <rect x="26" y="76" width="196" height="278" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="124" y="100" text-anchor="middle" class="box" fill="#7dd3fc">1. TẦNG DATABASE</text>
+  <text x="124" y="117" text-anchor="middle" class="bsub">(On-Premises Production)</text>
+  <line x1="40" y1="128" x2="208" y2="128" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.35"/>
+
+  <rect x="40" y="140" width="168" height="44" rx="6" fill="#0b1220" stroke="#38bdf8" stroke-width="1"/>
+  <text x="124" y="159" text-anchor="middle" class="lbl" fill="#7dd3fc">48,000 TPS Peak</text>
+  <text x="124" y="175" text-anchor="middle" class="bsub">(đã tính tăng trưởng 3 năm)</text>
+
+  <rect x="40" y="194" width="168" height="44" rx="6" fill="#0b1220" stroke="#38bdf8" stroke-width="1"/>
+  <text x="124" y="213" text-anchor="middle" class="lbl" fill="#f8fafc">65 DB Servers</text>
+  <text x="124" y="229" text-anchor="middle" class="bsub">180 DB Instances (VA Scan)</text>
+
+  <rect x="40" y="248" width="168" height="32" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="124" y="268" text-anchor="middle" class="pill" fill="#fde68a">Mã hóa TLS 1.3 (PFS)</text>
+
+  <rect x="40" y="290" width="168" height="48" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="124" y="310" text-anchor="middle" class="lbl" fill="#6ee7b7">65× Imperva Agent</text>
+  <text x="124" y="328" text-anchor="middle" class="bsub">Global Mode (bắt bản rõ)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="222" y1="215" x2="266" y2="215" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#ab)"/>
+  <text x="244" y="198" text-anchor="middle" class="pill" fill="#7dd3fc">TCP</text>
+  <text x="244" y="210" text-anchor="middle" class="pill" fill="#7dd3fc">443</text>
+  <text x="244" y="232" text-anchor="middle" class="pill" fill="#6ee7b7">10G SR</text>
+
+  <!-- ==================== STAGE 2: GATEWAY CLUSTER 2x X6530 ==================== -->
+  <rect x="270" y="76" width="224" height="278" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="382" y="100" text-anchor="middle" class="box" fill="#6ee7b7">2. GATEWAY CLUSTER (1+1)</text>
+  <text x="382" y="117" text-anchor="middle" class="lbl" fill="#f8fafc">2 × X6530 (DSF Hub Mode)</text>
+  <line x1="284" y1="128" x2="480" y2="128" stroke="#34d399" stroke-width="1" stroke-opacity="0.4"/>
+
+  <rect x="284" y="138" width="94" height="54" rx="6" fill="#0b1220" stroke="#34d399" stroke-width="1.3"/>
+  <text x="331" y="158" text-anchor="middle" class="lbl" fill="#6ee7b7">X6530 #1</text>
+  <text x="331" y="174" text-anchor="middle" class="bsub">2U • 210W</text>
+  <text x="331" y="187" text-anchor="middle" class="pill" fill="#7dd3fc">10GbE SR</text>
+
+  <rect x="386" y="138" width="94" height="54" rx="6" fill="#0b1220" stroke="#34d399" stroke-width="1.3"/>
+  <text x="433" y="158" text-anchor="middle" class="lbl" fill="#6ee7b7">X6530 #2</text>
+  <text x="433" y="174" text-anchor="middle" class="bsub">2U • 210W</text>
+  <text x="433" y="187" text-anchor="middle" class="pill" fill="#7dd3fc">10GbE SR</text>
+
+  <text x="382" y="212" text-anchor="middle" class="bsub">Thông số mỗi Node (với DSF Hub):</text>
+  <text x="382" y="230" text-anchor="middle" class="pill" fill="#a7f3d0">60K TPS (80%=48K) • 100 Ag • 400 VA</text>
+
+  <rect x="284" y="244" width="196" height="52" rx="6" fill="#111827" stroke="#34d399" stroke-width="1.2"/>
+  <text x="382" y="263" text-anchor="middle" class="pill" fill="#6ee7b7">KHI CHẾT 1 NODE (1 NODE SỐNG):</text>
+  <text x="382" y="280" text-anchor="middle" class="bsub">80% TPS • 65% Agents • 45% VA</text>
+
+  <rect x="284" y="304" width="196" height="36" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+  <text x="382" y="320" text-anchor="middle" class="pill" fill="#7dd3fc">Tối ưu hơn 3×X4530:</text>
+  <text x="382" y="334" text-anchor="middle" class="bsub">Giảm 1 máy, gọn 2U, tiết kiệm 210W</text>
+
+  <!-- Split Arrows 2 -> 3 (Upper to MX HA, Lower to DSF Hub) -->
+  <path d="M 494 170 L 516 170 L 516 144 L 542 144" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#av)"/>
+  <text x="518" y="135" text-anchor="middle" class="pill" fill="#ddd6fe">8083</text>
+
+  <path d="M 494 260 L 516 260 L 516 286 L 542 286" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <text x="518" y="276" text-anchor="middle" class="pill" fill="#fde68a">8443</text>
+
+  <!-- ==================== STAGE 3: MX HA + DSF HUB ==================== -->
+  <!-- Top: MX HA -->
+  <rect x="546" y="76" width="206" height="130" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="649" y="99" text-anchor="middle" class="box" fill="#ddd6fe">3A. MX HA ACTIVE–STANDBY</text>
+  <text x="649" y="118" text-anchor="middle" class="lbl" fill="#f8fafc">2 × M180 Appliance (4U)</text>
+  <text x="649" y="138" text-anchor="middle" class="bsub">• Policy, Alert &amp; VA Scan (180 DB)</text>
+  <text x="649" y="156" text-anchor="middle" class="bsub">• Web UI TCP 8083 + HA Sync</text>
+  <text x="649" y="174" text-anchor="middle" class="bsub">• Cổng đồng 1GbE Mgmt &amp; IPMI</text>
+  <rect x="562" y="182" width="174" height="17" rx="4" fill="#111827"/>
+  <text x="649" y="194" text-anchor="middle" class="pill" fill="#c4b5fd">128GB RAM • 2×4TB RAID 1</text>
+
+  <!-- Bottom: DSF Hub -->
+  <rect x="546" y="222" width="206" height="132" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="649" y="245" text-anchor="middle" class="box" fill="#fde68a">3B. DSF HUB (SONAR)</text>
+  <text x="649" y="264" text-anchor="middle" class="pill" fill="#fef3c7">Software / Customer-provided VM</text>
+  <text x="649" y="284" text-anchor="middle" class="bsub">• Offload Indexing &amp; Data Lake</text>
+  <text x="649" y="302" text-anchor="middle" class="bsub">• Nâng X6530: 25K → 60K (2.4×)</text>
+  <text x="649" y="320" text-anchor="middle" class="bsub">• UEBA → Alerts SIEM (TLS 6514)</text>
+  <rect x="562" y="328" width="174" height="17" rx="4" fill="#111827"/>
+  <text x="649" y="340" text-anchor="middle" class="pill" fill="#fde68a">TCP 8443 / 27117 Stream</text>
+
+  <!-- Arrows 3 -> 4 (NAS Archive) -->
+  <path d="M 752 144 L 774 144 L 774 185 L 796 185" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+  <path d="M 752 286 L 774 286 L 774 245 L 796 245" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="774" y="219" text-anchor="middle" class="pill" fill="#7dd3fc">NFS</text>
+
+  <!-- ==================== STAGE 4: NAS ARCHIVE 2 YEARS ==================== -->
+  <rect x="800" y="76" width="154" height="278" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="877" y="100" text-anchor="middle" class="box" fill="#7dd3fc">4. NAS ARCHIVE</text>
+  <text x="877" y="117" text-anchor="middle" class="pill" fill="#cbd5e1">Lưu trữ 2 năm (730d)</text>
+  <line x1="814" y1="128" x2="940" y2="128" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.35"/>
+
+  <text x="877" y="149" text-anchor="middle" class="bsub">3,000 events / giây</text>
+  <text x="877" y="167" text-anchor="middle" class="bsub">150 Bytes / event</text>
+  <text x="877" y="189" text-anchor="middle" class="lbl" fill="#f8fafc">38.88 GB / ngày</text>
+  <text x="877" y="210" text-anchor="middle" class="lbl" fill="#f8fafc">14.19 TB / năm</text>
+  <text x="877" y="231" text-anchor="middle" class="lbl" fill="#fde68a">28.38 TB (2 năm)</text>
+  <text x="877" y="252" text-anchor="middle" class="bsub">+20% dự phòng:</text>
+  <text x="877" y="270" text-anchor="middle" class="lbl" fill="#7dd3fc">= 34.06 TB usable</text>
+
+  <rect x="812" y="286" width="130" height="52" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="877" y="307" text-anchor="middle" class="pill" fill="#a7f3d0">CHỐT BOM NAS:</text>
+  <text x="877" y="328" text-anchor="middle" class="box" fill="#6ee7b7">35 – 40 TB</text>
+
+  <!-- ==================== BOTTOM PHYSICAL INFRASTRUCTURE STRIP ==================== -->
+  <rect x="26" y="372" width="928" height="148" rx="10" fill="#111827" stroke="#475569" stroke-width="1.6"/>
+  <text x="42" y="395" class="sec">THÔNG SỐ VẬT LÝ TỦ RACK &amp; ĐIỆN / LÀM MÁT — 4 APPLIANCE (2×X6530 + 2×M180 • DATASHEET 2024)</text>
+
+  <!-- Tile 1: Rack 8U -->
+  <rect x="42" y="408" width="170" height="98" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="127" y="428" text-anchor="middle" class="pill" fill="#7dd3fc">KHÔNG GIAN RACK</text>
+  <text x="127" y="457" text-anchor="middle" class="big" fill="#f8fafc">8U (4 × 2U)</text>
+  <text x="127" y="478" text-anchor="middle" class="bsub">Tủ sâu ≥ 1000 mm</text>
+  <text x="127" y="494" text-anchor="middle" class="bsub">(thân máy sâu 81 cm)</text>
+
+  <!-- Tile 2: Power 840W -->
+  <rect x="224" y="408" width="170" height="98" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="309" y="428" text-anchor="middle" class="pill" fill="#fde68a">ĐIỆN NĂNG FULL LOAD</text>
+  <text x="309" y="457" text-anchor="middle" class="big" fill="#fde68a">840 W</text>
+  <text x="309" y="478" text-anchor="middle" class="bsub">4 × 210W thực tế</text>
+  <text x="309" y="494" text-anchor="middle" class="bsub">Khối lượng: 98 kg</text>
+
+  <!-- Tile 3: BTU 2,280 -->
+  <rect x="406" y="408" width="170" height="98" rx="8" fill="#1e293b" stroke="#fb7185" stroke-width="1.4"/>
+  <text x="491" y="428" text-anchor="middle" class="pill" fill="#fda4af">NHIỆT LƯỢNG TỎA RA</text>
+  <text x="491" y="457" text-anchor="middle" class="big" fill="#fda4af">2,280 BTU/h</text>
+  <text x="491" y="478" text-anchor="middle" class="bsub">4 × 570 BTU/h</text>
+  <text x="491" y="494" text-anchor="middle" class="bsub">Vận hành: 5 – 40°C</text>
+
+  <!-- Tile 4: Dual PDU A&B -->
+  <rect x="588" y="408" width="170" height="98" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="673" y="428" text-anchor="middle" class="pill" fill="#6ee7b7">NGUỒN DỰ PHÒNG</text>
+  <text x="673" y="457" text-anchor="middle" class="big" fill="#6ee7b7">Dual PDU A&amp;B</text>
+  <text x="673" y="478" text-anchor="middle" class="bsub">8 ổ cắm (4 A + 4 B)</text>
+  <text x="673" y="494" text-anchor="middle" class="bsub">PSU 2 × 550W / máy</text>
+
+  <!-- Tile 5: Network 10GbE SR -->
+  <rect x="770" y="408" width="168" height="98" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="854" y="428" text-anchor="middle" class="pill" fill="#ddd6fe">HẠ TẦNG MẠNG</text>
+  <text x="854" y="457" text-anchor="middle" class="big" fill="#ddd6fe">10GbE SR</text>
+  <text x="854" y="478" text-anchor="middle" class="bsub">X6530: Fiber SR LC</text>
+  <text x="854" y="494" text-anchor="middle" class="bsub">M180/Mgmt: 1G RJ45</text>
+</svg>

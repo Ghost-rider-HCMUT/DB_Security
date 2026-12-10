@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="980" height="580">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #38bdf8; letter-spacing: 0.3px; }
+      .sec2 { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #fbbf24; letter-spacing: 0.3px; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.2px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .pill { font: 700 10.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Dark Canvas -->
+  <rect x="2" y="2" width="976" height="576" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">ĐẾM AGENT TRÊN CLUSTER / DR (19 AGENTS) &amp; MÔ PHỎNG FAILOVER 1 NODE (X2530 vs X4530)</text>
+  <text x="26" y="54" class="sub">Câu 2: Đếm 100% OS Host (DC + DR) • Câu 3: So sánh 1-Node Failover trong HA 1+1 (9,000 TPS / 45 Agents / 120 VA — DAM thuần)</text>
+
+  <!-- ==================== PANEL 1: CLUSTER AGENT COUNTING & ROUTING (CAU 2) ==================== -->
+  <rect x="22" y="68" width="936" height="200" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="90" class="sec">1. CÂU 2 — ĐỊNH TUYẾN AGENT TỪ CLUSTER DC &amp; DR VỀ GATEWAY CLUSTER N+1 (TỔNG = 19 AGENTS, +20% = 23 AGENTS)</text>
+
+  <!-- Oracle RAC + DR -->
+  <rect x="38" y="104" width="214" height="148" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="145" y="124" text-anchor="middle" class="box" fill="#7dd3fc">ORACLE RAC + DATA GUARD</text>
+  <rect x="52" y="135" width="186" height="36" rx="5" fill="#0b1220" stroke="#38bdf8" stroke-width="1"/>
+  <text x="145" y="151" text-anchor="middle" class="bsub">DC: 4 RAC Nodes (Active–Active)</text>
+  <text x="145" y="165" text-anchor="middle" class="pill" fill="#7dd3fc">→ 4 Agents (cài đủ 4/4)</text>
+  <rect x="52" y="178" width="186" height="36" rx="5" fill="#0b1220" stroke="#fbbf24" stroke-width="1"/>
+  <text x="145" y="194" text-anchor="middle" class="bsub">DR: 2 Standby Nodes</text>
+  <text x="145" y="208" text-anchor="middle" class="pill" fill="#fde68a">→ 2 Agents (phủ DR Drill)</text>
+  <rect x="82" y="222" width="126" height="22" rx="4" fill="#064e3b"/>
+  <text x="145" y="237" text-anchor="middle" class="pill" fill="#6ee7b7">TỔNG: 6 AGENTS</text>
+
+  <!-- MSSQL AlwaysOn + DR -->
+  <rect x="266" y="104" width="194" height="148" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="363" y="124" text-anchor="middle" class="box" fill="#ddd6fe">MSSQL ALWAYSON</text>
+  <rect x="280" y="135" width="166" height="36" rx="5" fill="#0b1220" stroke="#a78bfa" stroke-width="1"/>
+  <text x="363" y="151" text-anchor="middle" class="bsub">DC: 2 Nodes (Pri + Sec)</text>
+  <text x="363" y="165" text-anchor="middle" class="pill" fill="#ddd6fe">→ 2 Agents</text>
+  <rect x="280" y="178" width="166" height="36" rx="5" fill="#0b1220" stroke="#fbbf24" stroke-width="1"/>
+  <text x="363" y="194" text-anchor="middle" class="bsub">DR: 1 Standby Node</text>
+  <text x="363" y="208" text-anchor="middle" class="pill" fill="#fde68a">→ 1 Agent</text>
+  <rect x="300" y="222" width="126" height="22" rx="4" fill="#064e3b"/>
+  <text x="363" y="237" text-anchor="middle" class="pill" fill="#6ee7b7">TỔNG: 3 AGENTS</text>
+
+  <!-- PostgreSQL Standalone -->
+  <rect x="474" y="104" width="166" height="148" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="557" y="124" text-anchor="middle" class="box" fill="#fde68a">POSTGRESQL ĐƠN LẺ</text>
+  <rect x="488" y="135" width="138" height="79" rx="5" fill="#0b1220" stroke="#fbbf24" stroke-width="1"/>
+  <text x="557" y="159" text-anchor="middle" class="bsub">DC: 10 OS Servers</text>
+  <text x="557" y="177" text-anchor="middle" class="bsub">DR: 0 Node</text>
+  <text x="557" y="199" text-anchor="middle" class="pill" fill="#fde68a">1 Agent / 1 OS Host</text>
+  <rect x="494" y="222" width="126" height="22" rx="4" fill="#064e3b"/>
+  <text x="557" y="237" text-anchor="middle" class="pill" fill="#6ee7b7">TỔNG: 10 AGENTS</text>
+
+  <!-- Arrow converging to Gateway Cluster -->
+  <line x1="640" y1="178" x2="684" y2="178" stroke="#34d399" stroke-width="2.6" marker-end="url(#ag)"/>
+  <text x="662" y="164" text-anchor="middle" class="pill" fill="#6ee7b7">TCP</text>
+  <text x="662" y="196" text-anchor="middle" class="pill" fill="#6ee7b7">443</text>
+
+  <!-- Gateway Cluster Summary -->
+  <rect x="688" y="104" width="254" height="148" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="815" y="125" text-anchor="middle" class="box">GATEWAY CLUSTER (N+1)</text>
+  <text x="815" y="146" text-anchor="middle" class="bsub">6 + 3 + 10 = 19 Agents (16 DC + 3 DR)</text>
+  <rect x="706" y="156" width="218" height="28" rx="5" fill="#0b1220" stroke="#34d399" stroke-width="1"/>
+  <text x="815" y="174" text-anchor="middle" class="lbl" fill="#6ee7b7">+20% Dự phòng 3 năm = 23 Agents</text>
+  <text x="815" y="204" text-anchor="middle" class="bsub">★ Mẹo Senior: Đặt GW cục bộ tại DR</text>
+  <text x="815" y="220" text-anchor="middle" class="bsub">cho 3 Agent DR để KHÔNG đẩy</text>
+  <text x="815" y="236" text-anchor="middle" class="bsub">Raw SQL xuyên đường truyền WAN!</text>
+
+  <!-- ==================== PANEL 2: 1-NODE FAILOVER SIMULATION (CAU 3) ==================== -->
+  <rect x="22" y="284" width="936" height="276" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="306" class="sec2">2. CÂU 3 — MÔ PHỎNG FAILOVER CHẾT 1 NODE TRONG HA 1+1 (TẢI: 9,000 TPS • 45 AGENTS • 120 VA — DAM THUẦN)</text>
+
+  <!-- LEFT: FAILED 2x X2530 -->
+  <rect x="38" y="320" width="444" height="226" rx="9" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
+  <rect x="38" y="320" width="444" height="30" rx="9" fill="#4c0519"/>
+  <text x="260" y="340" text-anchor="middle" class="box" fill="#fda4af">✕ CẤU HÌNH LỖI: 2 × X2530 (1+1) — VỠ CẢ 3 CHẶN!</text>
+
+  <!-- Dead Node + Live Node -->
+  <rect x="54" y="362" width="136" height="44" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="122" y="381" text-anchor="middle" class="lbl" fill="#fb7185">X2530 #1 (CHẾT)</text>
+  <text x="122" y="397" text-anchor="middle" class="pill" fill="#94a3b8">Failover 100% tải →</text>
+
+  <line x1="190" y1="384" x2="236" y2="384" stroke="#fb7185" stroke-width="2.4" marker-end="url(#ar)"/>
+
+  <rect x="240" y="362" width="226" height="44" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="353" y="381" text-anchor="middle" class="box" fill="#fda4af">X2530 #2 (GÁNH 100% — SẬP!)</text>
+  <text x="353" y="397" text-anchor="middle" class="pill" fill="#fecdd3">Trần: 6.9K TPS • 25 Agents • 100 VA</text>
+
+  <!-- 3 Overflow Gauge Bars -->
+  <!-- Bar 1: TPS -->
+  <text x="54" y="429" class="lbl" fill="#f8fafc">Chặn 1 — TPS:</text>
+  <text x="466" y="429" text-anchor="end" class="lbl" fill="#fda4af">9,000 / 6,900 = 130% (VỠ TRẦN CỨNG!)</text>
+  <rect x="54" y="435" width="412" height="14" rx="4" fill="#0f172a" stroke="#334155"/>
+  <rect x="54" y="435" width="412" height="14" rx="4" fill="#e11d48"/>
+  <line x1="307" y1="432" x2="307" y2="452" stroke="#fbbf24" stroke-width="2"/>
+  <text x="301" y="446" text-anchor="end" class="pill" fill="#ffffff">An toàn 80% = 5,520</text>
+
+  <!-- Bar 2: Agents -->
+  <text x="54" y="473" class="lbl" fill="#f8fafc">Chặn 2 — Agents:</text>
+  <text x="466" y="473" text-anchor="end" class="lbl" fill="#fda4af">45 / 25 = 180% (THIẾU 20 AGENTS!)</text>
+  <rect x="54" y="479" width="412" height="14" rx="4" fill="#0f172a" stroke="#334155"/>
+  <rect x="54" y="479" width="412" height="14" rx="4" fill="#e11d48"/>
+
+  <!-- Bar 3: VA -->
+  <text x="54" y="517" class="lbl" fill="#f8fafc">Chặn 3 — VA Scans:</text>
+  <text x="466" y="517" text-anchor="end" class="lbl" fill="#fda4af">120 / 100 = 120% (THIẾU 20 DBs!)</text>
+  <rect x="54" y="523" width="412" height="14" rx="4" fill="#0f172a" stroke="#334155"/>
+  <rect x="54" y="523" width="412" height="14" rx="4" fill="#e11d48"/>
+
+  <!-- RIGHT: PASSED 2x X4530 -->
+  <rect x="498" y="320" width="444" height="226" rx="9" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <rect x="498" y="320" width="444" height="30" rx="9" fill="#064e3b"/>
+  <text x="720" y="340" text-anchor="middle" class="box" fill="#6ee7b7">✓ CẤU HÌNH TỐI ƯU ★: 2 × X4530 (1+1) — AN TOÀN ≤ 80%!</text>
+
+  <!-- Dead Node + Live Node -->
+  <rect x="514" y="362" width="136" height="44" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="582" y="381" text-anchor="middle" class="lbl" fill="#fde68a">X4530 #1 (CHẾT)</text>
+  <text x="582" y="397" text-anchor="middle" class="pill" fill="#94a3b8">Failover mượt mà →</text>
+
+  <line x1="650" y1="384" x2="696" y2="384" stroke="#34d399" stroke-width="2.4" marker-end="url(#ag)"/>
+
+  <rect x="700" y="362" width="226" height="44" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="813" y="381" text-anchor="middle" class="box" fill="#6ee7b7">X4530 #2 (KHỎE MẠNH!)</text>
+  <text x="813" y="397" text-anchor="middle" class="pill" fill="#a7f3d0">Trần: 12.5K TPS • 50 Agents • 200 VA</text>
+
+  <!-- 3 Healthy Gauge Bars -->
+  <!-- Bar 1: TPS (72% of 412 = 297px, 80% mark = 330px) -->
+  <text x="514" y="429" class="lbl" fill="#f8fafc">Chặn 1 — TPS:</text>
+  <text x="926" y="429" text-anchor="end" class="lbl" fill="#6ee7b7">9,000 / 12,500 = 72% (≤ 80% = 10,000 — ĐẠT!)</text>
+  <rect x="514" y="435" width="412" height="14" rx="4" fill="#0f172a" stroke="#334155"/>
+  <rect x="514" y="435" width="297" height="14" rx="4" fill="#10b981"/>
+  <line x1="844" y1="432" x2="844" y2="452" stroke="#fbbf24" stroke-width="2"/>
+  <text x="850" y="446" text-anchor="start" class="pill" fill="#fde68a">80% max</text>
+
+  <!-- Bar 2: Agents (90% of 412 = 371px) -->
+  <text x="514" y="473" class="lbl" fill="#f8fafc">Chặn 2 — Agents:</text>
+  <text x="926" y="473" text-anchor="end" class="lbl" fill="#6ee7b7">45 / 50 Agents = 90% (DƯ 5 AGENTS — ĐẠT!)</text>
+  <rect x="514" y="479" width="412" height="14" rx="4" fill="#0f172a" stroke="#334155"/>
+  <rect x="514" y="479" width="371" height="14" rx="4" fill="#10b981"/>
+
+  <!-- Bar 3: VA (60% of 412 = 247px) -->
+  <text x="514" y="517" class="lbl" fill="#f8fafc">Chặn 3 — VA Scans:</text>
+  <text x="926" y="517" text-anchor="end" class="lbl" fill="#6ee7b7">120 / 200 VA = 60% (DƯ 80 DBs — ĐẠT!)</text>
+  <rect x="514" y="523" width="412" height="14" rx="4" fill="#0f172a" stroke="#334155"/>
+  <rect x="514" y="523" width="247" height="14" rx="4" fill="#10b981"/>
+</svg>

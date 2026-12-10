@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 508" width="1040" height="508">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .stage { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .cmd { font: 700 11.5px 'Consolas', 'Segoe UI', monospace; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .num { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    </style>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="1036" height="504" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">LUỒNG GÓI TIN &amp; BẢN ĐỒ GỠ LỖI 5 TẦNG TRÊN MÁY CHỦ LINUX (DB / GATEWAY)</text>
+  <text x="26" y="54" class="sub">Đi từ ngoài dây mạng vào tới RAM / Ổ đĩa / Mount — Dùng đúng lệnh tại mỗi tầng để bắt bệnh trong 30 giây (Câu 1 – Câu 5)</text>
+
+  <!-- ==================== TOP ROW: 5 REQUEST PATH STAGES ==================== -->
+  <!-- Stage 1: NIC / IP -->
+  <rect x="24" y="84" width="178" height="158" rx="9" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <circle cx="42" cy="84" r="11" fill="#38bdf8"/>
+  <text x="42" y="88" text-anchor="middle" class="num">1</text>
+  <text x="113" y="112" text-anchor="middle" class="stage">NIC / IP &amp; WIRE</text>
+  <text x="113" y="130" text-anchor="middle" class="bsub">Card mạng, IP/Route</text>
+  <text x="113" y="145" text-anchor="middle" class="bsub">&amp; Gói tin đến NIC</text>
+  <rect x="34" y="158" width="158" height="72" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="113" y="177" text-anchor="middle" class="cmd" fill="#7dd3fc">ip a</text>
+  <text x="113" y="196" text-anchor="middle" class="cmd" fill="#7dd3fc">ip route</text>
+  <text x="113" y="215" text-anchor="middle" class="cmd" fill="#7dd3fc">tcpdump -i eth0</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="202" y1="163" x2="224" y2="163" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#as)"/>
+
+  <!-- Stage 2: OS Firewall -->
+  <rect x="228" y="84" width="178" height="158" rx="9" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <circle cx="246" cy="84" r="11" fill="#fbbf24"/>
+  <text x="246" y="88" text-anchor="middle" class="num">2</text>
+  <text x="317" y="112" text-anchor="middle" class="stage">OS FIREWALL</text>
+  <text x="317" y="130" text-anchor="middle" class="bsub">Lọc cổng cục bộ</text>
+  <text x="317" y="145" text-anchor="middle" class="bsub">(firewalld / nftables)</text>
+  <rect x="238" y="158" width="158" height="72" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
+  <text x="317" y="182" text-anchor="middle" class="cmd" fill="#fde68a">firewall-cmd</text>
+  <text x="317" y="199" text-anchor="middle" class="cmd" fill="#fde68a">--list-all</text>
+  <text x="317" y="218" text-anchor="middle" class="cmd" fill="#fde68a">nc -zv / -zuv</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="406" y1="163" x2="428" y2="163" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#as)"/>
+
+  <!-- Stage 3: Kernel Socket -->
+  <rect x="432" y="84" width="178" height="158" rx="9" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <circle cx="450" cy="84" r="11" fill="#a78bfa"/>
+  <text x="450" y="88" text-anchor="middle" class="num">3</text>
+  <text x="521" y="112" text-anchor="middle" class="stage">KERNEL SOCKET</text>
+  <text x="521" y="130" text-anchor="middle" class="bsub">Kiểm tra cổng TCP/UDP</text>
+  <text x="521" y="145" text-anchor="middle" class="bsub">đang ở trạng thái LISTEN</text>
+  <rect x="442" y="158" width="158" height="72" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+  <text x="521" y="184" text-anchor="middle" class="cmd" fill="#c4b5fd">ss -tulpn</text>
+  <text x="521" y="208" text-anchor="middle" class="bsub">Xác minh đúng Port</text>
+  <text x="521" y="222" text-anchor="middle" class="bsub">&amp; Bind IP (0.0.0.0)</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="610" y1="163" x2="632" y2="163" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#as)"/>
+
+  <!-- Stage 4: Service Process & Kernel Compat -->
+  <rect x="636" y="84" width="178" height="158" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <circle cx="654" cy="84" r="11" fill="#34d399"/>
+  <text x="654" y="88" text-anchor="middle" class="num">4</text>
+  <text x="725" y="112" text-anchor="middle" class="stage">SERVICE &amp; KERNEL</text>
+  <text x="725" y="130" text-anchor="middle" class="bsub">Tiến trình Agent/GW</text>
+  <text x="725" y="145" text-anchor="middle" class="bsub">&amp; Kernel Module (Câu 1)</text>
+  <rect x="646" y="158" width="158" height="72" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <text x="725" y="177" text-anchor="middle" class="cmd" fill="#6ee7b7">systemctl status</text>
+  <text x="725" y="196" text-anchor="middle" class="cmd" fill="#6ee7b7">uname -r</text>
+  <text x="725" y="215" text-anchor="middle" class="cmd" fill="#6ee7b7">/etc/os-release</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="814" y1="163" x2="836" y2="163" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#as)"/>
+
+  <!-- Stage 5: RAM / Disk / Inodes / Mount -->
+  <rect x="840" y="84" width="178" height="158" rx="9" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <circle cx="858" cy="84" r="11" fill="#fb7185"/>
+  <text x="858" y="88" text-anchor="middle" class="num">5</text>
+  <text x="929" y="112" text-anchor="middle" class="stage">RAM / DISK / FS</text>
+  <text x="929" y="130" text-anchor="middle" class="bsub">Bộ nhớ, Ổ đĩa, Inode</text>
+  <text x="929" y="145" text-anchor="middle" class="bsub">&amp; Mount (Câu 2–5)</text>
+  <rect x="850" y="158" width="158" height="72" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="1"/>
+  <text x="929" y="177" text-anchor="middle" class="cmd" fill="#fda4af">free -h (available)</text>
+  <text x="929" y="196" text-anchor="middle" class="cmd" fill="#fda4af">df -h | df -i</text>
+  <text x="929" y="215" text-anchor="middle" class="cmd" fill="#fda4af">lsof +L1 | mount</text>
+
+  <!-- ==================== VERTICAL CONNECTORS ==================== -->
+  <line x1="113" y1="242" x2="113" y2="274" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#ab)"/>
+  <line x1="317" y1="242" x2="317" y2="274" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#aa)"/>
+  <line x1="521" y1="242" x2="521" y2="274" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#av)"/>
+  <line x1="725" y1="242" x2="725" y2="274" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#ag)"/>
+  <line x1="929" y1="242" x2="929" y2="274" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#ar)"/>
+
+  <!-- ==================== BOTTOM ROW: FAILURE MODES CAUGHT ==================== -->
+  <!-- Failure 1 -->
+  <rect x="24" y="278" width="178" height="162" rx="8" fill="#111c33" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="113" y="299" text-anchor="middle" class="lbl" fill="#7dd3fc">BẮT LỖI TẦNG 1</text>
+  <text x="34" y="320" class="desc">• Card mạng DOWN hoặc</text>
+  <text x="34" y="336" class="desc">  cấu hình sai IP/CIDR</text>
+  <text x="34" y="356" class="desc">• Thiếu Static Route</text>
+  <text x="34" y="376" class="desc">• Gói tin chưa tới NIC</text>
+  <text x="34" y="396" class="bsub">→ Xác minh ngay bằng</text>
+  <text x="34" y="412" class="bsub">  tcpdump xem gói có</text>
+  <text x="34" y="427" class="bsub">  chạm tới máy không.</text>
+
+  <!-- Failure 2 -->
+  <rect x="228" y="278" width="178" height="162" rx="8" fill="#111c33" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="317" y="299" text-anchor="middle" class="lbl" fill="#fde68a">BẮT LỖI TẦNG 2</text>
+  <text x="238" y="320" class="desc">• Cùng Subnet nhưng</text>
+  <text x="238" y="336" class="desc">  test vẫn Timeout</text>
+  <text x="238" y="356" class="desc">• Chặn cổng Agent/GW</text>
+  <text x="238" y="376" class="desc">• Chặn NTP (UDP 123)</text>
+  <text x="238" y="396" class="bsub">→ Kiểm tra zone &amp; port</text>
+  <text x="238" y="412" class="bsub">  của firewalld cục bộ</text>
+  <text x="238" y="427" class="bsub">  trước khi báo Network.</text>
+
+  <!-- Failure 3 -->
+  <rect x="432" y="278" width="178" height="162" rx="8" fill="#111c33" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="521" y="299" text-anchor="middle" class="lbl" fill="#c4b5fd">BẮT LỖI TẦNG 3</text>
+  <text x="442" y="320" class="desc">• Báo Connection refused</text>
+  <text x="442" y="340" class="desc">• Dịch vụ nghe sai cổng</text>
+  <text x="442" y="356" class="desc">  (vd 9443 thay vì 443)</text>
+  <text x="442" y="376" class="desc">• Chỉ bind 127.0.0.1</text>
+  <text x="442" y="396" class="bsub">→ Dùng ss -tulpn thấy</text>
+  <text x="442" y="412" class="bsub">  ngay PID &amp; cổng đang</text>
+  <text x="442" y="427" class="bsub">  mở trên máy chủ.</text>
+
+  <!-- Failure 4 -->
+  <rect x="636" y="278" width="178" height="162" rx="8" fill="#111c33" stroke="#34d399" stroke-width="1.2"/>
+  <text x="725" y="299" text-anchor="middle" class="lbl" fill="#6ee7b7">BẮT LỖI TẦNG 4 (C1)</text>
+  <text x="646" y="320" class="desc">• Câu 1: Sai Kernel →</text>
+  <text x="646" y="336" class="desc">  Unsupported Kernel</text>
+  <text x="646" y="352" class="desc">  hoặc Kernel Panic!</text>
+  <text x="646" y="372" class="desc">• Agent failed / OOM</text>
+  <text x="646" y="392" class="bsub">→ Đối chiếu Matrix,</text>
+  <text x="646" y="408" class="bsub">  đọc journalctl -u &amp;</text>
+  <text x="646" y="424" class="bsub">  dmesg -T tìm SIGKILL.</text>
+
+  <!-- Failure 5 -->
+  <rect x="840" y="278" width="178" height="162" rx="8" fill="#111c33" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="929" y="299" text-anchor="middle" class="lbl" fill="#fda4af">BẮT LỖI TẦNG 5 (C2–5)</text>
+  <text x="850" y="319" class="desc">• C2: Đọc cột available</text>
+  <text x="850" y="334" class="desc">  (không sợ free nhỏ!)</text>
+  <text x="850" y="352" class="desc">• C3: /tmp noexec →</text>
+  <text x="850" y="367" class="desc">  chuyển /opt + TMPDIR</text>
+  <text x="850" y="385" class="desc">• C4: rm còn giữ FD →</text>
+  <text x="850" y="400" class="desc">  lsof +L1 &amp; truncate</text>
+  <text x="850" y="418" class="desc">• C5: fstab _netdev,</text>
+  <text x="850" y="432" class="desc">  nofail + mount -a</text>
+
+  <!-- Bottom Footer -->
+  <rect x="24" y="454" width="994" height="36" rx="7" fill="#111c33" stroke="#334155" stroke-width="1.2"/>
+  <text x="521" y="476" text-anchor="middle" class="desc"><tspan font-weight="700" fill="#6ee7b7">Tư duy Senior Linux:</tspan> Luôn kiểm tra tuần tự từ Tầng 1 → Tầng 5 (NIC → OS FW → Socket → Service/Kernel → RAM/Disk/Mount) để không bao giờ đoán mò!</text>
+</svg>

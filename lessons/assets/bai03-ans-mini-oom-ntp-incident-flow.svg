@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 556" width="1000" height="556">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .sec { font: 700 12.5px 'Segoe UI', Arial, sans-serif; letter-spacing: 0.3px; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .cmd { font: 700 11px 'Consolas', 'Segoe UI', monospace; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .num { font: 700 11px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="996" height="552" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">CHUỖI NHÂN QUẢ SỰ CỐ OOM KILLER + LỖI ẨN NTP &amp; 3 BƯỚC XỬ LÝ (BÀI TẬP MINI)</text>
+  <text x="26" y="54" class="sub">Đọc 3 dòng output thật lúc Tue 02:14:03 +07 để tách bạch đúng 2 vấn đề độc lập trên máy chủ DB Production</text>
+
+  <!-- ==================== PANEL 1: OOM KILLER CAUSAL CHAIN ==================== -->
+  <rect x="20" y="68" width="960" height="190" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="78" width="540" height="24" rx="5" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="46" y="94" class="sec" fill="#fda4af">SỰ CỐ CHÍNH (LỆNH 1 + 2): LINUX OOM KILLER GIẾT ragent LÚC 02:14:03</text>
+
+  <!-- Box 1 -->
+  <rect x="34" y="114" width="198" height="94" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+  <circle cx="48" cy="114" r="10" fill="#fbbf24"/>
+  <text x="48" y="118" text-anchor="middle" class="num">1</text>
+  <text x="133" y="138" text-anchor="middle" class="box">02:00 BATCH ĐÊM DB</text>
+  <text x="133" y="157" text-anchor="middle" class="bsub">EOD / Backup RMAN /</text>
+  <text x="133" y="173" text-anchor="middle" class="bsub">ETL tổng hợp báo cáo</text>
+  <text x="133" y="193" text-anchor="middle" class="lbl" fill="#fde68a">Tiêu thụ RAM tăng vọt</text>
+
+  <line x1="232" y1="161" x2="260" y2="161" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+
+  <!-- Box 2 -->
+  <rect x="264" y="114" width="198" height="94" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <circle cx="278" cy="114" r="10" fill="#fb7185"/>
+  <text x="278" y="118" text-anchor="middle" class="num">2</text>
+  <text x="363" y="138" text-anchor="middle" class="box">CẠN RAM &amp; SWAP</text>
+  <text x="363" y="157" text-anchor="middle" class="bsub">Bộ nhớ vật lý + Swap</text>
+  <text x="363" y="173" text-anchor="middle" class="bsub">của máy DB chạm đáy</text>
+  <text x="363" y="193" text-anchor="middle" class="lbl" fill="#fda4af">OS sắp treo cứng!</text>
+
+  <line x1="462" y1="161" x2="490" y2="161" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <!-- Box 3 -->
+  <rect x="494" y="114" width="206" height="94" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+  <circle cx="508" cy="114" r="10" fill="#fb7185"/>
+  <text x="508" y="118" text-anchor="middle" class="num">3</text>
+  <text x="597" y="138" text-anchor="middle" class="box">LINUX OOM KILLER</text>
+  <text x="597" y="157" text-anchor="middle" class="bsub">Quét điểm oom_score,</text>
+  <text x="597" y="173" text-anchor="middle" class="bsub">ưu tiên giữ sống lõi DB</text>
+  <text x="597" y="193" text-anchor="middle" class="lbl" fill="#fda4af">Bắn SIGKILL giết ragent</text>
+
+  <line x1="700" y1="161" x2="728" y2="161" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <!-- Box 4 -->
+  <rect x="732" y="114" width="234" height="94" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <circle cx="746" cy="114" r="10" fill="#a78bfa"/>
+  <text x="746" y="118" text-anchor="middle" class="num">4</text>
+  <text x="849" y="136" text-anchor="middle" class="box">02:14:03 AGENT FAILED</text>
+  <text x="849" y="155" text-anchor="middle" class="cmd" fill="#fda4af">Active: failed (Result: signal)</text>
+  <text x="849" y="173" text-anchor="middle" class="desc">PID 29104 • anon-rss: 412MB</text>
+  <text x="849" y="193" text-anchor="middle" class="lbl" fill="#6ee7b7">→ KHÔNG phải Agent rò RAM!</text>
+
+  <!-- Evidence Strip -->
+  <rect x="34" y="220" width="932" height="28" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="500" y="238" text-anchor="middle" class="cmd" fill="#fde68a">dmesg -T: [Tue 02:14:03] Out of memory: Killed process 29104 (ragent) total-vm:1420MB, anon-rss:412MB</text>
+
+  <!-- ==================== PANEL 2: HIDDEN INCIDENT — NTP BLOCKED ==================== -->
+  <rect x="20" y="272" width="960" height="122" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <rect x="34" y="282" width="490" height="24" rx="5" fill="#451a03" stroke="#fbbf24" stroke-width="1"/>
+  <text x="46" y="298" class="sec" fill="#fde68a">VẤN ĐỀ ẨN THỨ 2 (LỆNH 3): MẤT ĐỒNG BỘ THỜI GIAN NTP (UDP 123)</text>
+
+  <!-- NTP Box 1 -->
+  <rect x="34" y="316" width="280" height="66" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="174" y="338" text-anchor="middle" class="box">LỆNH 3: chronyc sources</text>
+  <text x="174" y="357" text-anchor="middle" class="cmd" fill="#fde68a">^? 10.20.99.123  0  10  0</text>
+  <text x="174" y="373" text-anchor="middle" class="bsub">Dấu ^? + Stratum=0 + Reach=0 (Mất kết nối)</text>
+
+  <line x1="314" y1="349" x2="346" y2="349" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+
+  <!-- NTP Box 2 -->
+  <rect x="350" y="316" width="290" height="66" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="495" y="338" text-anchor="middle" class="box">NGUYÊN NHÂN: CHẶN UDP 123</text>
+  <text x="495" y="356" text-anchor="middle" class="desc">Firewall mạng hoặc firewalld cục bộ</text>
+  <text x="495" y="373" text-anchor="middle" class="lbl" fill="#fde68a">chưa mở DB → 10.20.99.123 (UDP 123)</text>
+
+  <line x1="640" y1="349" x2="672" y2="349" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <!-- NTP Box 3 -->
+  <rect x="676" y="316" width="290" height="66" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="821" y="338" text-anchor="middle" class="box">RỦI RO KIỂM TOÁN &amp; SOC</text>
+  <text x="821" y="356" text-anchor="middle" class="desc">Đồng hồ DB trôi lệch MX &amp; SIEM</text>
+  <text x="821" y="373" text-anchor="middle" class="lbl" fill="#fda4af">→ Sai Correlation, vi phạm PCI-DSS 10.6</text>
+
+  <!-- ==================== PANEL 3: 3 ACTION STEPS ==================== -->
+  <rect x="20" y="408" width="960" height="130" rx="10" fill="#111c33" stroke="#34d399" stroke-width="1.4"/>
+  <text x="36" y="430" class="sec" fill="#6ee7b7">3 BƯỚC HÀNH ĐỘNG TIẾP THEO CỦA KỸ SƯ SENIOR (KHÔNG CHỈ RESTART RỒI ĐÓNG TICKET!)</text>
+
+  <!-- Action 1 -->
+  <rect x="34" y="442" width="300" height="84" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="184" y="462" text-anchor="middle" class="lbl" fill="#6ee7b7">BƯỚC 1: KHÔI PHỤC GIÁM SÁT</text>
+  <text x="46" y="481" class="cmd" fill="#e2e8f0">free -h &amp;&amp; swapon --show</text>
+  <text x="46" y="498" class="cmd" fill="#e2e8f0">systemctl restart imperva-ragent</text>
+  <text x="46" y="515" class="desc">→ Check is-enabled &amp; MX Connected</text>
+
+  <!-- Action 2 -->
+  <rect x="350" y="442" width="300" height="84" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="500" y="462" text-anchor="middle" class="lbl" fill="#fde68a">BƯỚC 2: CHỐNG TÁI DIỄN 2H SÁNG</text>
+  <text x="362" y="481" class="cmd" fill="#e2e8f0">dmesg -T | grep -Ei "Out of memory"</text>
+  <text x="362" y="498" class="cmd" fill="#e2e8f0">sar -r (khung giờ 01:50–02:20)</text>
+  <text x="362" y="515" class="desc">→ Phối hợp DBA chỉnh SGA/PGA &amp; Batch</text>
+
+  <!-- Action 3 -->
+  <rect x="666" y="442" width="300" height="84" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="816" y="462" text-anchor="middle" class="lbl" fill="#7dd3fc">BƯỚC 3: KHÔI PHỤC NTP (UDP 123)</text>
+  <text x="678" y="481" class="cmd" fill="#e2e8f0">nc -zuv -w 3 10.20.99.123 123</text>
+  <text x="678" y="498" class="cmd" fill="#e2e8f0">firewall-cmd --list-all / Ticket FW</text>
+  <text x="678" y="515" class="desc">→ chronyc makestep (xác nhận ra ^*)</text>
+</svg>

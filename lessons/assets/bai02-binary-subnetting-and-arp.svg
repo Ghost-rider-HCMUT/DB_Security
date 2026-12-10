@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .ptitle { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #38bdf8; }
+      .ptitle2 { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #34d399; }
+      .mono { font: 700 12.5px Consolas, 'Courier New', monospace; fill: #f8fafc; }
+      .monosub { font: 400 12px Consolas, 'Courier New', monospace; fill: #cbd5e1; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="996" height="616" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="28" y="34" class="title">BẢN CHẤT NHỊ PHÂN SUBNETTING (PHÉP AND) &amp; ĐỊNH TUYẾN HOP-BY-HOP (IP GIỮ NGUYÊN, MAC ĐỔI)</text>
+  <text x="28" y="54" class="sub">Hiểu tận gốc cách máy tính tự tính Network ID bằng nhị phân và tại sao gói tin cần CẢ Địa chỉ IP (L3) lẫn Địa chỉ MAC (L2)</text>
+
+  <!-- PANEL 1: BINARY BITWISE AND -->
+  <rect x="24" y="70" width="952" height="248" rx="10" fill="#111c33" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="42" y="96" class="ptitle">PHẦN 1: BẢN CHẤT PHÉP TOÁN BITWISE AND XÁC ĐỊNH CÙNG MẠNG HAY KHÁC MẠNG</text>
+
+  <!-- 8-bit weights bar -->
+  <rect x="42" y="108" width="916" height="32" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
+  <text x="58" y="129" class="lbl" fill="#7dd3fc">BẢNG TRỌNG SỐ 8 BIT (1 OCTET):</text>
+  <text x="300" y="129" class="mono">128  |   64  |   32  |   16  |    8  |    4  |    2  |    1    (Tổng = 255)</text>
+
+  <!-- Left math card: /24 example -->
+  <rect x="42" y="150" width="446" height="154" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="58" y="172" class="lbl" fill="#fde68a">Ví dụ 1: 10.10.50.10 / 24 (Mask: 255.255.255.0)</text>
+  <text x="58" y="196" class="monosub">IP   : 00001010.00001010.00110010 . <tspan fill="#34d399">00001010</tspan>  (.10)</text>
+  <text x="58" y="216" class="monosub">Mask : 11111111.11111111.11111111 . <tspan fill="#fbbf24">00000000</tspan>  (/24)</text>
+  <line x1="58" y1="226" x2="470" y2="226" stroke="#475569" stroke-width="1.2"/>
+  <text x="58" y="246" class="mono">AND  : 00001010.00001010.00110010 . <tspan fill="#38bdf8">00000000</tspan></text>
+  <text x="58" y="268" class="lbl" fill="#6ee7b7">⇒ Network ID = 10.10.50.0/24  (24 bit mạng | 8 bit máy)</text>
+  <text x="58" y="288" class="desc">Quy tắc AND: 1 &amp; 1 = 1 | Mọi cặp khác = 0 (32-24=8 bit → 2⁸-2 = 254 IP)</text>
+
+  <!-- Right math card: /26 subnetting example -->
+  <rect x="504" y="150" width="454" height="154" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="520" y="172" class="lbl" fill="#fde68a">Ví dụ 2: 10.10.50.70 / 26 (Mask: 255.255.255.192)</text>
+  <text x="520" y="196" class="monosub">Octet 4 của .70  : <tspan fill="#38bdf8">01</tspan><tspan fill="#34d399">000110</tspan>  (64 + 4 + 2 = 70)</text>
+  <text x="520" y="216" class="monosub">Octet 4 của /26  : <tspan fill="#38bdf8">11</tspan><tspan fill="#fbbf24">000000</tspan>  (128 + 64 = 192)</text>
+  <line x1="520" y1="226" x2="942" y2="226" stroke="#475569" stroke-width="1.2"/>
+  <text x="520" y="246" class="mono">AND Octet 4      : <tspan fill="#38bdf8">01</tspan>000000  (= 64 !)</text>
+  <text x="520" y="268" class="lbl" fill="#6ee7b7">⇒ Mạng: 10.10.50.64/26 | Usable: .65–.126 | BC: .127</text>
+  <text x="520" y="288" class="desc">Mẹo nhảy bước (Block Size): 256 - 192 = 64 → .0, .64, .128, .192</text>
+
+  <!-- PANEL 2: HOP-BY-HOP ROUTING & ARP -->
+  <rect x="24" y="334" width="952" height="266" rx="10" fill="#111c33" stroke="#34d399" stroke-width="1.5"/>
+  <text x="42" y="360" class="ptitle2">PHẦN 2: ĐƯỜNG ĐI HOP-BY-HOP — TẠI SAO CẦN CẢ IP (L3) LẪN MAC (L2) + VAI TRÒ CỦA ARP</text>
+
+  <!-- Nodes -->
+  <rect x="42" y="380" width="178" height="86" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="131" y="402" text-anchor="middle" class="box">APP SERVER</text>
+  <text x="131" y="422" text-anchor="middle" class="lbl" fill="#7dd3fc">IP: 10.10.20.15</text>
+  <text x="131" y="440" text-anchor="middle" class="desc">MAC: AA:AA:AA:01</text>
+  <text x="131" y="456" text-anchor="middle" class="desc">GW: 10.10.20.1</text>
+
+  <rect x="380" y="376" width="240" height="94" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="500" y="398" text-anchor="middle" class="box" fill="#fde68a">ROUTER / INTERNAL FIREWALL</text>
+  <text x="500" y="418" text-anchor="middle" class="desc">Cổng trái (VLAN 20): .20.1 | MAC: R1</text>
+  <text x="500" y="436" text-anchor="middle" class="desc">Cổng phải (VLAN 50): .50.1 | MAC: R2</text>
+  <text x="500" y="456" text-anchor="middle" class="lbl" fill="#fde68a">Tháo vỏ L2 cũ → Bọc vỏ L2 mới!</text>
+
+  <rect x="780" y="380" width="178" height="86" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/>
+  <text x="869" y="402" text-anchor="middle" class="box">ORACLE DB SERVER</text>
+  <text x="869" y="422" text-anchor="middle" class="lbl" fill="#a5b4fc">IP: 10.10.50.10</text>
+  <text x="869" y="440" text-anchor="middle" class="desc">MAC: BB:BB:BB:99</text>
+  <text x="869" y="456" text-anchor="middle" class="desc">VLAN 50 (DB Zone)</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="423" x2="374" y2="423" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#ab)"/>
+  <line x1="620" y1="423" x2="774" y2="423" stroke="#34d399" stroke-width="2.5" marker-end="url(#ag)"/>
+
+  <!-- Hop 1 packet card -->
+  <rect x="42" y="482" width="430" height="58" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="56" y="502" class="lbl" fill="#7dd3fc">CHẶNG 1 (VLAN 20 — Nhờ ARP hỏi MAC của Gateway .20.1):</text>
+  <text x="56" y="520" class="desc">L3 IP (Cố định): <tspan fill="#6ee7b7" font-weight="700">10.10.20.15 → 10.10.50.10</tspan> | L2 MAC: <tspan fill="#fde68a" font-weight="700">AA:01 → R1</tspan></text>
+  <text x="56" y="534" class="desc">VLAN 802.1Q Tag (4 byte): VID = 20</text>
+
+  <!-- Hop 2 packet card -->
+  <rect x="528" y="482" width="430" height="58" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
+  <text x="542" y="502" class="lbl" fill="#6ee7b7">CHẶNG 2 (VLAN 50 — Firewall ARP hỏi MAC của DB .50.10):</text>
+  <text x="542" y="520" class="desc">L3 IP (GIỮ NGUYÊN): <tspan fill="#6ee7b7" font-weight="700">10.10.20.15 → 10.10.50.10</tspan> | L2 MAC: <tspan fill="#fde68a" font-weight="700">R2 → BB:99</tspan></text>
+  <text x="542" y="534" class="desc">VLAN 802.1Q Tag (4 byte): VID = 50 (Đã đổi MAC &amp; VLAN!)</text>
+
+  <!-- Bottom key takeaway -->
+  <rect x="42" y="550" width="916" height="38" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="500" y="573" text-anchor="middle" class="lbl" fill="#fde68a">★ NGUYÊN LÝ VÀNG: Đi qua Router/Firewall → IP Nguồn/Đích GIỮ NGUYÊN (trừ khi bật NAT!), còn MAC Nguồn/Đích ĐỔI MỚI ở từng chặng!</text>
+</svg>

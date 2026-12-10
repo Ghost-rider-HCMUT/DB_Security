@@ -1,0 +1,32 @@
+[
+  {
+    "id": "part-1",
+    "tag": "PHẦN 1 / PART 1",
+    "title": "Nền tảng Hạ tầng (Mạng, Linux & Database)",
+    "desc": "Làm chủ các thiết bị phòng máy từ số 0 (Switch, Router, Core Switch L3, Default Gateway, Firewall, Proxy, VM, NAS/SAN), giao thức OSI/CIDR/ARP/TLS 1.3 PFS, hệ điều hành Linux RHEL Internals và lõi DBMS/SQL Injection."
+  },
+  {
+    "id": "part-2",
+    "tag": "PHẦN 2 / PART 2",
+    "title": "Làm chủ Imperva DAM v14.19 & DSF Hub",
+    "desc": "Giải phẫu kiến trúc MX/SOM/Gateway/Agent/DRA/DSF Hub, phương pháp Sizing phần cứng X2530/X4530/X6530 & M180 theo lý thuyết hàng đợi M/M/1, cài đặt HA/Fail-safe và cấu hình nghiệp vụ Sites Tree/Profiling/Policy."
+  },
+  {
+    "id": "part-3",
+    "tag": "PHẦN 3 / PART 3",
+    "title": "Tích hợp Hệ thống Doanh nghiệp (Integration)",
+    "desc": "Tích hợp SIEM (Syslog TLS 6514, CEF/LEEF, EPS), AD/LDAPS RBAC 2-Step Bind, NAS/NFSv4 WORM, SNMPv3, MX REST API, giải bài toán Connection Pooling/UUT, PAM/ITSM, WAF+DAM và quy trình Support Guide 2024."
+  },
+  {
+    "id": "part-4",
+    "tag": "PHẦN 4 / PART 4",
+    "title": "Mini-Lab Thực chiến & Dự án Tốt nghiệp",
+    "desc": "Tự dựng Mini-Lab 3 VM (PostgreSQL + pgaudit + TLS 1.3 + Wireshark + rsyslog/NFS) và hoàn thành trọn bộ hồ sơ Dự án Ngân hàng ABC (LLD + BOM + 15 UAT + Runbook + 15 Câu Phỏng vấn)."
+  },
+  {
+    "id": "part-5",
+    "tag": "PHỤ LỤC A / APPENDIX A",
+    "title": "Từ điển Toàn tập 123 Khái niệm & Thiết bị",
+    "desc": "Sổ tay tra cứu nhanh từ Nhóm 0 (12 Thiết bị cơ bản Switch/Router/Firewall/Proxy/VM/NAS) đến Nhóm 7 (Dự án SI, SLA, RMA) dành cho Kỹ sư Triển khai & Tích hợp DB Security."
+  }
+]

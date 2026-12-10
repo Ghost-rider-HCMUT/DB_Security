@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 620" width="1020" height="620">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .ctitle { font: 700 13.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .cbadge { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+      .canalogy { font: 700 11.5px 'Segoe UI', Arial, sans-serif; fill: #fde68a; }
+      .cdesc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .fnote { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #6ee7b7; }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1016" height="616" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="28" y="34" class="title">NHẬN DIỆN 9 THIẾT BỊ MẠNG &amp; HẠ TẦNG CƠ BẢN (CHO NGƯỜI MỚI TỪ SỐ 0)</text>
+  <text x="28" y="54" class="sub">Nhớ mặt đặt tên từng thiết bị trong phòng máy Ngân hàng bằng hình ảnh đời thường trước khi học sâu vào giao thức!</text>
+
+  <!-- ROW 1: NIC, SWITCH, ROUTER -->
+  <!-- Card 1: NIC -->
+  <rect x="24" y="72" width="312" height="154" rx="10" fill="#111c33" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="38" y="84" width="76" height="20" rx="4" fill="#172554"/>
+  <text x="76" y="98" text-anchor="middle" class="cbadge" fill="#7dd3fc">TẦNG 1–2</text>
+  <text x="124" y="99" class="ctitle">1. NIC (Card mạng)</text>
+  <text x="38" y="122" class="canalogy">Ví như: "Cái miệng &amp; đôi tai" của máy tính</text>
+  <text x="38" y="144" class="cdesc">• Mảnh phần cứng gắn trong máy chủ có lỗ</text>
+  <text x="38" y="160" class="cdesc">  cắm dây đồng RJ45 hoặc dây quang SFP+.</text>
+  <text x="38" y="178" class="cdesc">• Mỗi NIC có 1 địa chỉ MAC khắc cứng duy</text>
+  <text x="38" y="194" class="cdesc">  nhất và được gán địa chỉ IP để nói chuyện.</text>
+  <text x="38" y="214" class="cbadge" fill="#7dd3fc">★ Imperva dùng Bypass NIC cho Fail-Open</text>
+
+  <!-- Card 2: SWITCH -->
+  <rect x="354" y="72" width="312" height="154" rx="10" fill="#111c33" stroke="#a78bfa" stroke-width="1.6"/>
+  <rect x="368" y="84" width="76" height="20" rx="4" fill="#2e1065"/>
+  <text x="406" y="98" text-anchor="middle" class="cbadge" fill="#ddd6fe">TẦNG 2</text>
+  <text x="454" y="99" class="ctitle">2. SWITCH (Bộ chuyển mạch)</text>
+  <text x="368" y="122" class="canalogy">Ví như: "Ổ cắm nối các máy cùng 1 phòng"</text>
+  <text x="368" y="144" class="cdesc">• Hộp có 24–48 lỗ cắm nối các Server trong</text>
+  <text x="368" y="160" class="cdesc">  cùng 1 mạng LAN / cùng 1 VLAN với nhau.</text>
+  <text x="368" y="178" class="cdesc">• Chỉ đọc địa chỉ MAC (không hiểu IP/SQL).</text>
+  <text x="368" y="194" class="cdesc">• Biết chia phòng ảo (VLAN) &amp; copy gói (SPAN).</text>
+  <text x="368" y="214" class="cbadge" fill="#ddd6fe">★ Giống cầu nối nội bộ siêu tốc trong phòng</text>
+
+  <!-- Card 3: ROUTER -->
+  <rect x="684" y="72" width="312" height="154" rx="10" fill="#111c33" stroke="#34d399" stroke-width="1.6"/>
+  <rect x="698" y="84" width="76" height="20" rx="4" fill="#064e3b"/>
+  <text x="736" y="98" text-anchor="middle" class="cbadge" fill="#6ee7b7">TẦNG 3</text>
+  <text x="784" y="99" class="ctitle">3. ROUTER (Bộ định tuyến)</text>
+  <text x="698" y="122" class="canalogy">Ví như: "Bưu điện liên tỉnh chỉ đường"</text>
+  <text x="698" y="144" class="cdesc">• Nối NHIỀU mạng khác nhau lại với nhau</text>
+  <text x="698" y="160" class="cdesc">  (vd: App Zone .20.x ↔ DB Zone .50.x ↔ Net).</text>
+  <text x="698" y="178" class="cdesc">• Đọc địa chỉ IP và tra Bảng định tuyến</text>
+  <text x="698" y="194" class="cdesc">  (Routing Table) để chọn đường ngắn nhất.</text>
+  <text x="698" y="214" class="cbadge" fill="#6ee7b7">★ Cửa ngõ của nó gọi là "Default Gateway"</text>
+
+  <!-- ROW 2: CORE SWITCH L3, FIREWALL, WAF/DBF -->
+  <!-- Card 4: CORE SWITCH L3 -->
+  <rect x="24" y="242" width="312" height="154" rx="10" fill="#111c33" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="38" y="254" width="76" height="20" rx="4" fill="#172554"/>
+  <text x="76" y="268" text-anchor="middle" class="cbadge" fill="#7dd3fc">TẦNG 2+3</text>
+  <text x="124" y="269" class="ctitle">4. CORE SWITCH L3</text>
+  <text x="38" y="292" class="canalogy">Ví như: "Siêu xa lộ trung tâm phòng máy"</text>
+  <text x="38" y="314" class="cdesc">• Là Switch "lai" Router chạy bằng chip phần</text>
+  <text x="38" y="330" class="cdesc">  cứng (ASIC) tốc độ cực cao (10G–100G).</text>
+  <text x="38" y="348" class="cdesc">• Nằm ở trục xương sống Data Center, gom</text>
+  <text x="38" y="364" class="cdesc">  hết các Switch tủ Rack và định tuyến VLAN.</text>
+  <text x="38" y="384" class="cbadge" fill="#7dd3fc">★ Bank luôn có cặp Core Switch A/B dự phòng</text>
+
+  <!-- Card 5: FIREWALL -->
+  <rect x="354" y="242" width="312" height="154" rx="10" fill="#111c33" stroke="#fbbf24" stroke-width="1.7"/>
+  <rect x="368" y="254" width="76" height="20" rx="4" fill="#451a03"/>
+  <text x="406" y="268" text-anchor="middle" class="cbadge" fill="#fde68a">TẦNG 3–4</text>
+  <text x="454" y="269" class="ctitle">5. FIREWALL (Tường lửa)</text>
+  <text x="368" y="292" class="canalogy">Ví như: "Bảo vệ gác cổng cầm sổ duyệt"</text>
+  <text x="368" y="314" class="cdesc">• Đứng chắn giữa các vùng mạng, áp luật:</text>
+  <text x="368" y="330" class="cdesc">  "Mặc định CẤM HẾT (Default Deny), chỉ cho</text>
+  <text x="368" y="346" class="cdesc">  qua đúng IP &amp; Port trong Port Matrix!".</text>
+  <text x="368" y="364" class="cdesc">• Hãng phổ biến: Palo Alto, Fortinet, Check Point.</text>
+  <text x="368" y="384" class="cbadge" fill="#fde68a">✗ Nhược điểm: Mù hoàn toàn câu lệnh SQL!</text>
+
+  <!-- Card 6: WAF & DB FIREWALL -->
+  <rect x="684" y="242" width="312" height="154" rx="10" fill="#052e2b" stroke="#34d399" stroke-width="1.8"/>
+  <rect x="698" y="254" width="76" height="20" rx="4" fill="#065f46"/>
+  <text x="736" y="268" text-anchor="middle" class="cbadge" fill="#6ee7b7">TẦNG 7</text>
+  <text x="784" y="269" class="ctitle">6. WAF &amp; DB FIREWALL</text>
+  <text x="698" y="292" class="canalogy">Ví như: "Máy soi X-quang đọc tận ruột thư"</text>
+  <text x="698" y="314" class="cdesc">• WAF: Đứng trước Web/App, đọc HTTP/API</text>
+  <text x="698" y="330" class="cdesc">  để chặn hacker ngoài Internet tấn công Web.</text>
+  <text x="698" y="348" class="cdesc">• Imperva DB Firewall / DAM: Đứng canh DB,</text>
+  <text x="698" y="364" class="cdesc">  đọc từng câu SQL (SELECT/DROP) &amp; soi cả DBA!</text>
+  <text x="698" y="384" class="cbadge" fill="#6ee7b7">★ Đây chính là "món" bạn đang học triển khai!</text>
+
+  <!-- ROW 3: LOAD BALANCER / PROXY, SERVER / VM, NAS / SAN -->
+  <!-- Card 7: LB & PROXY -->
+  <rect x="24" y="412" width="312" height="142" rx="10" fill="#111c33" stroke="#fb7185" stroke-width="1.5"/>
+  <rect x="38" y="424" width="76" height="20" rx="4" fill="#4c0519"/>
+  <text x="76" y="438" text-anchor="middle" class="cbadge" fill="#fda4af">TẦNG 4–7</text>
+  <text x="124" y="439" class="ctitle">7. LOAD BALANCER &amp; PROXY</text>
+  <text x="38" y="462" class="canalogy">Ví như: "Nhân viên chia quầy &amp; Lễ tân"</text>
+  <text x="38" y="484" class="cdesc">• Load Balancer (F5, HAProxy): Chia đều</text>
+  <text x="38" y="500" class="cdesc">  khách vào nhiều App Server để chống sập.</text>
+  <text x="38" y="518" class="cdesc">• Proxy: Máy trung gian đi ra Internet hộ</text>
+  <text x="38" y="534" class="cdesc">  (Forward Proxy) hoặc đón khách hộ (Reverse).</text>
+
+  <!-- Card 8: SERVER / VM / RACK / PDU -->
+  <rect x="354" y="412" width="312" height="142" rx="10" fill="#111c33" stroke="#a78bfa" stroke-width="1.5"/>
+  <rect x="368" y="424" width="76" height="20" rx="4" fill="#2e1065"/>
+  <text x="406" y="438" text-anchor="middle" class="cbadge" fill="#ddd6fe">HẠ TẦNG</text>
+  <text x="454" y="439" class="ctitle">8. SERVER, VM &amp; TỦ RACK</text>
+  <text x="368" y="462" class="canalogy">Ví như: "Tòa nhà thật &amp; Căn hộ ảo"</text>
+  <text x="368" y="484" class="cdesc">• Server vật lý (Appliance): Máy tính công</text>
+  <text x="368" y="500" class="cdesc">  nghiệp gắn trong Tủ Rack (cao 1U/2U), nguồn PDU.</text>
+  <text x="368" y="518" class="cdesc">• VM (Máy ảo trên VMware ESXi/KVM): Chia 1</text>
+  <text x="368" y="534" class="cdesc">  máy chủ vật lý mạnh thành hàng chục máy ảo.</text>
+
+  <!-- Card 9: NAS / SAN -->
+  <rect x="684" y="412" width="312" height="142" rx="10" fill="#111c33" stroke="#fbbf24" stroke-width="1.5"/>
+  <rect x="698" y="424" width="76" height="20" rx="4" fill="#451a03"/>
+  <text x="736" y="438" text-anchor="middle" class="cbadge" fill="#fde68a">LƯU TRỮ</text>
+  <text x="784" y="439" class="ctitle">9. NAS &amp; SAN (Kho dữ liệu)</text>
+  <text x="698" y="462" class="canalogy">Ví như: "Kho lưu trữ tập trung khổng lồ"</text>
+  <text x="698" y="484" class="cdesc">• NAS: Ổ đĩa chia sẻ qua mạng Ethernet</text>
+  <text x="698" y="500" class="cdesc">  (NFS/SMB) → Imperva lưu Audit Log 1–5 năm.</text>
+  <text x="698" y="518" class="cdesc">• SAN: Mạng lưu trữ tốc độ cực cao (cáp</text>
+  <text x="698" y="534" class="cdesc">  quang Fibre Channel) cho Core Banking DB.</text>
+
+  <!-- BOTTOM CLARIFICATION BAR: DEFAULT GATEWAY vs IMPERVA GATEWAY -->
+  <rect x="24" y="566" width="972" height="38" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="510" y="590" text-anchor="middle" class="fnote">⚠ ĐỪNG NHẦM 2 CHỮ "GATEWAY":  "Default Gateway" = IP cửa ra của Router/Firewall  ≠  "Imperva Gateway" = Thiết bị X2530/4530/6530 soi SQL!</text>
+</svg>

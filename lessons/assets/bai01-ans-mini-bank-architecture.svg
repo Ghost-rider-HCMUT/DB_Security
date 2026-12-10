@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 530" width="1040" height="530">
+  <defs>
+    <style>
+      .title { font: 700 18.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .zone { font: 700 12px 'Segoe UI', Arial, sans-serif; letter-spacing: 0.4px; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="1036" height="526" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">KIẾN TRÚC TRIỂN KHAI IMPERVA DAM — BÀI TẬP MINI LLD NGÂN HÀNG (6 AGENTS)</text>
+  <text x="26" y="54" class="sub">Luồng chuẩn SoD: App/Users → 6 DB Nodes (Agent Global Mode) → GW Cluster (N+1) → MX HA → QRadar / NAS / AD / ITSM</text>
+
+  <!-- ==================== COLUMN 1: APP & USERS ==================== -->
+  <rect x="20" y="76" width="160" height="368" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="100" y="96" text-anchor="middle" class="zone" fill="#7dd3fc">1. APP &amp; USERS</text>
+
+  <rect x="32" y="110" width="136" height="86" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="100" y="132" text-anchor="middle" class="box">CORE BANK APP</text>
+  <text x="100" y="150" text-anchor="middle" class="bsub">Web / Mobile</text>
+  <rect x="44" y="160" width="112" height="22" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="100" y="175" text-anchor="middle" class="lbl" fill="#7dd3fc">TLS 1.3 (PFS)</text>
+
+  <rect x="32" y="216" width="136" height="86" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="100" y="238" text-anchor="middle" class="box">HỆ THỐNG THẺ</text>
+  <text x="100" y="256" text-anchor="middle" class="bsub">Giao dịch PCI-DSS</text>
+  <rect x="44" y="266" width="112" height="22" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="100" y="281" text-anchor="middle" class="lbl" fill="#7dd3fc">TCP 1433 (CHD)</text>
+
+  <rect x="32" y="324" width="136" height="92" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="100" y="346" text-anchor="middle" class="box">DBA / VENDOR</text>
+  <text x="100" y="364" text-anchor="middle" class="bsub">SSH / RDP trực tiếp</text>
+  <text x="100" y="382" text-anchor="middle" class="lbl" fill="#fde68a">Local IPC / LAN</text>
+  <text x="100" y="400" text-anchor="middle" class="bsub">(Không qua WAF)</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="168" y1="153" x2="218" y2="153" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <line x1="168" y1="259" x2="218" y2="259" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <path d="M 168 370 L 194 370 L 194 180 L 218 180" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#aa)"/>
+  <path d="M 194 282 L 218 282" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#aa)"/>
+
+  <!-- ==================== COLUMN 2: DB SERVERS + 6 AGENTS ==================== -->
+  <rect x="210" y="76" width="242" height="368" rx="10" fill="#111c33" stroke="#34d399" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="331" y="96" text-anchor="middle" class="zone" fill="#6ee7b7">2. DB ZONE — 6 AGENT LICENSES</text>
+
+  <!-- Oracle RAC Box -->
+  <rect x="222" y="108" width="218" height="106" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="331" y="128" text-anchor="middle" class="box">ORACLE 19c RAC (CORE)</text>
+  <text x="331" y="146" text-anchor="middle" class="bsub">DC: 2 Node vật lý + DR: 2 Node</text>
+  <text x="331" y="163" text-anchor="middle" class="bsub">Giám sát liên tục khi DR Failover</text>
+  <rect x="234" y="173" width="194" height="30" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="331" y="192" text-anchor="middle" class="lbl" fill="#6ee7b7">+ 4× Imperva Agent (Global)</text>
+
+  <!-- MS SQL AlwaysOn Box -->
+  <rect x="222" y="226" width="218" height="104" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="331" y="246" text-anchor="middle" class="box">MS SQL 2019 ALWAYSON</text>
+  <text x="331" y="264" text-anchor="middle" class="bsub">DC: Primary + Secondary (PCI-DSS)</text>
+  <text x="331" y="281" text-anchor="middle" class="bsub">Đạt chuẩn PCI-DSS Req 10 khi failover</text>
+  <rect x="234" y="290" width="194" height="30" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="331" y="309" text-anchor="middle" class="lbl" fill="#6ee7b7">+ 2× Imperva Agent (Global)</text>
+
+  <!-- Why Agent Global Mode card -->
+  <rect x="222" y="342" width="218" height="90" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="331" y="361" text-anchor="middle" class="lbl" fill="#6ee7b7">TẠI SAO CHỌN AGENT GLOBAL?</text>
+  <text x="232" y="379" class="desc">• Đọc SQL sau TLS 1.3 (SPAN mù)</text>
+  <text x="232" y="396" class="desc">• Bắt trọn Local IPC của DBA</text>
+  <text x="232" y="413" class="desc">• Tổng BOM: 4 + 2 = 6 Agents</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <path d="M 440 162 L 464 162 L 464 232 L 486 232" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <path d="M 440 278 L 464 278 L 464 258 L 486 258" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <!-- ==================== COLUMN 3: GATEWAY CLUSTER ==================== -->
+  <rect x="490" y="138" width="150" height="214" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="565" y="160" text-anchor="middle" class="zone" fill="#6ee7b7">3. GATEWAY</text>
+  <text x="565" y="182" text-anchor="middle" class="box">IMPERVA GW</text>
+  <text x="565" y="200" text-anchor="middle" class="lbl" fill="#6ee7b7">Cluster (N+1)</text>
+  <line x1="504" y1="212" x2="626" y2="212" stroke="#10b981" stroke-width="1"/>
+  <text x="504" y="232" class="desc">• Phân tích L7 SQL</text>
+  <text x="504" y="251" class="desc">• Offload CPU DB</text>
+  <text x="504" y="270" class="desc">• Áp Policy / Alert</text>
+  <text x="504" y="289" class="desc">• Auto-Bypass an toàn</text>
+  <text x="504" y="308" class="desc">• Dự phòng HA N+1</text>
+  <text x="504" y="330" class="bsub">(Chạy Monitor-Only</text>
+  <text x="504" y="344" class="bsub">giai đoạn đầu)</text>
+
+  <!-- Arrow Col 3 -> Col 4 -->
+  <line x1="640" y1="245" x2="674" y2="245" stroke="#a78bfa" stroke-width="2.4" marker-end="url(#av)"/>
+
+  <!-- ==================== COLUMN 4: IMPERVA MX HA ==================== -->
+  <rect x="678" y="138" width="150" height="214" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="753" y="160" text-anchor="middle" class="zone" fill="#c4b5fd">4. MANAGEMENT</text>
+  <text x="753" y="182" text-anchor="middle" class="box">IMPERVA MX</text>
+  <text x="753" y="200" text-anchor="middle" class="lbl" fill="#c4b5fd">HA Active–Standby</text>
+  <line x1="692" y1="212" x2="814" y2="212" stroke="#6366f1" stroke-width="1"/>
+  <text x="692" y="232" class="desc">• Lưu 90 ngày Online</text>
+  <text x="692" y="250" class="desc">  (nén &amp; ký số toàn vẹn)</text>
+  <text x="692" y="269" class="desc">• Quản trị Policy tập</text>
+  <text x="692" y="287" class="desc">  trung toàn Bank</text>
+  <text x="692" y="306" class="desc">• Lọc Alert sang SIEM</text>
+  <text x="692" y="325" class="desc">• Báo cáo TT 09 &amp;</text>
+  <text x="692" y="341" class="desc">  PCI-DSS Req 10</text>
+
+  <!-- Arrows Col 4 -> Col 5 -->
+  <path d="M 828 190 L 848 190 L 848 118 L 866 118" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 828 225 L 866 225" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+  <path d="M 828 265 L 848 265 L 848 318 L 866 318" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+  <path d="M 828 300 L 842 300 L 842 408 L 866 408" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#aa)"/>
+
+  <!-- ==================== COLUMN 5: INTEGRATIONS & SoD ==================== -->
+  <!-- Box 1: QRadar SIEM -->
+  <rect x="870" y="78" width="150" height="80" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="945" y="99" text-anchor="middle" class="box">QRADAR SIEM</text>
+  <text x="945" y="117" text-anchor="middle" class="lbl" fill="#fda4af">LEEF / TLS (TCP 6514)</text>
+  <text x="945" y="135" text-anchor="middle" class="bsub">Chỉ đẩy Alert, DBA,</text>
+  <text x="945" y="150" text-anchor="middle" class="bsub">DDL/CHD (tránh nổ EPS)</text>
+
+  <!-- Box 2: NAS / SAN Archive -->
+  <rect x="870" y="172" width="150" height="80" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="945" y="193" text-anchor="middle" class="box">NAS / SAN ARCHIVE</text>
+  <text x="945" y="211" text-anchor="middle" class="lbl" fill="#7dd3fc">NFSv4 / SMB (Tự động)</text>
+  <text x="945" y="229" text-anchor="middle" class="bsub">Lưu dài hạn 3 năm</text>
+  <text x="945" y="244" text-anchor="middle" class="bsub">(Mã hóa &amp; ký số)</text>
+
+  <!-- Box 3: AD / LDAPS SoD -->
+  <rect x="870" y="266" width="150" height="96" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="945" y="286" text-anchor="middle" class="box">AD / LDAPS (SoD)</text>
+  <text x="880" y="305" class="desc">• DBA: Không vào MX</text>
+  <text x="880" y="322" class="desc">• SOC: Admin MX</text>
+  <text x="880" y="339" class="desc">• Audit: Read-Only</text>
+  <text x="880" y="355" class="bsub">(Phân quyền RBAC)</text>
+
+  <!-- Box 4: ITSM -->
+  <rect x="870" y="374" width="150" height="70" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="945" y="395" text-anchor="middle" class="box">ITSM / TICKETING</text>
+  <text x="945" y="413" text-anchor="middle" class="lbl" fill="#fde68a">CR &amp; Incident Sync</text>
+  <text x="945" y="431" text-anchor="middle" class="bsub">Đối chiếu phiên DBA</text>
+
+  <!-- ==================== BOTTOM SUMMARY BAR ==================== -->
+  <rect x="20" y="460" width="1000" height="52" rx="8" fill="#111c33" stroke="#334155" stroke-width="1.4"/>
+  <text x="520" y="481" text-anchor="middle" class="lbl" fill="#6ee7b7">TÓM TẮT 4 QUYẾT ĐỊNH LLD ĐẠT CHUẨN TT 09/2020 &amp; PCI-DSS v4.0:</text>
+  <text x="520" y="501" text-anchor="middle" class="desc">1) BOM tối thiểu 6 Agents (4 Oracle DC+DR &amp; 2 MSSQL)  |  2) Agent Global Mode (TLS 1.3 + Local IPC)  |  3) 90d MX + 3y NAS + LEEF/TLS QRadar  |  4) Tách bạch SoD 3 nhóm</text>
+</svg>

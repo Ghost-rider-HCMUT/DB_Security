@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .phead { font: 700 13px 'Segoe UI', Arial, sans-serif; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .pill { font: 700 11.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="976" height="556" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">CỔNG KIỂM SOÁT CÀI ĐẶT / NÂNG CẤP AGENT &amp; LUỒNG BẢO VỆ FAIL-SAFE (AUTO-BYPASS)</text>
+  <text x="26" y="54" class="sub">Luôn kiểm tra Kernel (uname -r) vs Compatibility Matrix trước khi cài — và bật Auto-Bypass + Alert SOC để bảo vệ 100% Core Banking DB</text>
+
+  <!-- PANEL 1: INSTALL & UPGRADE GATE -->
+  <rect x="22" y="70" width="936" height="214" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="92" class="phead" fill="#38bdf8">PHẦN 1: CỔNG TƯƠNG THÍCH KERNEL (COMPATIBILITY GATE) &amp; THỨ TỰ NÂNG CẤP KHÔNG GIÁN ĐOẠN</text>
+
+  <!-- Step 1 -->
+  <rect x="38" y="106" width="212" height="84" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="144" y="128" text-anchor="middle" class="box">1. Thu thập Thông số DB</text>
+  <text x="144" y="148" text-anchor="middle" class="bsub">OS Minor + Arch (x86_64)</text>
+  <text x="144" y="164" text-anchor="middle" class="bsub">Kernel: uname -r (UEK / RHCK)</text>
+  <text x="144" y="180" text-anchor="middle" class="bsub">DB Version + Patchset (RU)</text>
+
+  <line x1="250" y1="148" x2="280" y2="148" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+  <!-- Step 2 -->
+  <rect x="284" y="106" width="216" height="84" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="392" y="128" text-anchor="middle" class="box">2. Đối chiếu Matrix Hãng</text>
+  <text x="392" y="148" text-anchor="middle" class="bsub">Agent Compatibility Matrix</text>
+  <text x="392" y="164" text-anchor="middle" class="bsub">Khớp gói Kernel Hook (KTP/eBPF)</text>
+  <text x="392" y="180" text-anchor="middle" class="bsub">Quy tắc: MX / GW &gt;= Agent</text>
+
+  <!-- Branch: Mismatch (Top) -->
+  <path d="M 500 128 L 590 128" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <rect x="506" y="109" width="76" height="16" rx="3" fill="#111c33"/>
+  <text x="544" y="121" text-anchor="middle" class="lbl" fill="#fda4af">LỆCH KERNEL</text>
+
+  <rect x="594" y="104" width="348" height="44" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="768" y="123" text-anchor="middle" class="box" fill="#fda4af">CHẶN CÀI ĐẶT / AGENT HOOK FAIL!</text>
+  <text x="768" y="139" text-anchor="middle" class="bsub">Nguy cơ mất Local IPC hoặc Kernel Panic → Xin gói KTP chuẩn</text>
+
+  <!-- Branch: Match (Bottom) -->
+  <path d="M 500 170 L 590 170" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <rect x="506" y="151" width="76" height="16" rx="3" fill="#111c33"/>
+  <text x="544" y="163" text-anchor="middle" class="lbl" fill="#6ee7b7">KHỚP 100%</text>
+
+  <rect x="594" y="154" width="348" height="44" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="768" y="173" text-anchor="middle" class="box" fill="#6ee7b7">CHO PHÉP TRIỂN KHAI (UAT → PROD)</text>
+  <text x="768" y="189" text-anchor="middle" class="bsub">Xác minh racli status xanh &amp; Agent chỉ ăn 2%–5% CPU</text>
+
+  <!-- Upgrade Order Strip -->
+  <rect x="38" y="212" width="904" height="58" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+  <text x="52" y="236" class="lbl" fill="#fbbf24">THỨ TỰ NÂNG CẤP</text>
+  <text x="52" y="253" class="bsub">(Rolling Upgrade)</text>
+
+  <rect x="176" y="222" width="134" height="38" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="243" y="239" text-anchor="middle" class="pill" fill="#fde68a">0. Backup MX</text>
+  <text x="243" y="253" text-anchor="middle" class="bsub">Đẩy ra NAS ngoài</text>
+
+  <line x1="310" y1="241" x2="328" y2="241" stroke="#fbbf24" stroke-width="2" marker-end="url(#aa)"/>
+
+  <rect x="332" y="222" width="114" height="38" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="389" y="239" text-anchor="middle" class="pill">1. SOM</text>
+  <text x="389" y="253" text-anchor="middle" class="bsub">(nếu hệ thống có)</text>
+
+  <line x1="446" y1="241" x2="464" y2="241" stroke="#a78bfa" stroke-width="2" marker-end="url(#av)"/>
+
+  <rect x="468" y="222" width="136" height="38" rx="6" fill="#172554" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="536" y="239" text-anchor="middle" class="pill">2. Cụm MX HA</text>
+  <text x="536" y="253" text-anchor="middle" class="bsub">Active–Standby</text>
+
+  <line x1="604" y1="241" x2="622" y2="241" stroke="#38bdf8" stroke-width="2" marker-end="url(#ab)"/>
+
+  <rect x="626" y="222" width="150" height="38" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.3"/>
+  <text x="701" y="239" text-anchor="middle" class="pill">3. GW Cluster (N+1)</text>
+  <text x="701" y="253" text-anchor="middle" class="bsub">Từng node: GW1→2→3</text>
+
+  <line x1="776" y1="241" x2="794" y2="241" stroke="#34d399" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="798" y="222" width="132" height="38" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.3"/>
+  <text x="864" y="239" text-anchor="middle" class="pill">4. DB Agents</text>
+  <text x="864" y="253" text-anchor="middle" class="bsub">Cuốn chiếu từng lô</text>
+
+  <!-- PANEL 2: FAIL-SAFE AUTO-BYPASS FLOW -->
+  <rect x="22" y="298" width="936" height="242" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="320" class="phead" fill="#34d399">PHẦN 2: LUỒNG BẢO VỆ PRODUCTION DB — AUTO-BYPASS (FAIL-SAFE) &amp; AUTO-RECOVERY</text>
+
+  <!-- Node A: DB Traffic -->
+  <rect x="38" y="338" width="164" height="86" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="120" y="360" text-anchor="middle" class="box">DB Traffic (Batch)</text>
+  <text x="120" y="379" text-anchor="middle" class="bsub">Core Banking / EOM</text>
+  <text x="120" y="396" text-anchor="middle" class="bsub">SQL tăng đột biến,</text>
+  <text x="120" y="412" text-anchor="middle" class="bsub">CPU máy chủ lên 90%</text>
+
+  <line x1="202" y1="381" x2="228" y2="381" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+  <!-- Node B: Imperva Agent -->
+  <rect x="232" y="338" width="194" height="86" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="329" y="360" text-anchor="middle" class="box">Imperva DB Agent</text>
+  <text x="329" y="379" text-anchor="middle" class="bsub">Lớp 1: Theo dõi CPU/RAM</text>
+  <text x="329" y="396" text-anchor="middle" class="bsub">Lớp 2: Cap RAM &lt;=1GB, CPU &lt;=20%</text>
+  <text x="329" y="412" text-anchor="middle" class="bsub">Lớp 3: Buffer đầy → Fail-Open</text>
+
+  <!-- Arrow B -> C -->
+  <line x1="426" y1="381" x2="490" y2="381" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#aa)"/>
+  <text x="458" y="364" text-anchor="middle" class="lbl" fill="#fde68a">CPU &gt; 80%</text>
+  <text x="458" y="376" text-anchor="middle" class="bsub">(30 giây)</text>
+
+  <!-- Node C: Auto-Bypass -->
+  <rect x="494" y="338" width="204" height="86" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="596" y="360" text-anchor="middle" class="box" fill="#fde68a">AUTO-BYPASS (FAIL-SAFE)</text>
+  <text x="596" y="379" text-anchor="middle" class="bsub">Tạm ngưng bắt/đóng gói SQL</text>
+  <text x="596" y="396" text-anchor="middle" class="bsub">Fail-Open: xả đệm, không block DB</text>
+  <text x="596" y="412" text-anchor="middle" class="bsub">Nhường 100% tài nguyên cho DB</text>
+
+  <!-- Arrow C -> D -->
+  <line x1="698" y1="381" x2="728" y2="381" stroke="#34d399" stroke-width="2.4" marker-end="url(#ag)"/>
+
+  <!-- Node D: Core Banking Protected -->
+  <rect x="732" y="338" width="210" height="86" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="837" y="360" text-anchor="middle" class="box" fill="#6ee7b7">CORE BANKING AN TOÀN</text>
+  <text x="837" y="379" text-anchor="middle" class="bsub">Chạy mượt 100% không bị chậm</text>
+  <text x="837" y="396" text-anchor="middle" class="bsub">Không treo / Không lỗi OOM</text>
+  <text x="837" y="412" text-anchor="middle" class="bsub">Hoàn tất Batch chốt sổ đúng SLA</text>
+
+  <!-- Bottom Left: Auto-Recovery Loop -->
+  <rect x="38" y="460" width="388" height="62" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="232" y="482" text-anchor="middle" class="box" fill="#6ee7b7">AUTO-RECOVERY (TỰ ĐỘNG GIÁM SÁT LẠI)</text>
+  <text x="232" y="500" text-anchor="middle" class="bsub">Khi Batch xong &amp; CPU hạ ổn định &lt; 60%, Agent tự động thoát Bypass</text>
+  <text x="232" y="514" text-anchor="middle" class="bsub">và khôi phục giám sát 100% — không cần DBA hay ATTT can thiệp tay!</text>
+
+  <!-- Path from C bottom-left to Auto-Recovery -->
+  <path d="M 530 424 L 530 491 L 430 491" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <rect x="440" y="468" width="84" height="18" rx="3" fill="#111c33"/>
+  <text x="482" y="481" text-anchor="middle" class="lbl" fill="#6ee7b7">CPU &lt; 60%</text>
+
+  <!-- Path from Auto-Recovery straight UP into Agent (Box B) -->
+  <line x1="329" y1="460" x2="329" y2="428" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <!-- Bottom Right: SOC System Event Alert -->
+  <rect x="564" y="460" width="378" height="62" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="753" y="482" text-anchor="middle" class="box" fill="#fda4af">LỚP 4 (CHO SOC): CẢNH BÁO TỨC THỜI CHỐNG ĐIỂM MÙ</text>
+  <text x="753" y="500" text-anchor="middle" class="bsub">MX đẩy SIEM + SNMP Trap + Email: "Agent Entered Bypass Mode"</text>
+  <text x="753" y="514" text-anchor="middle" class="bsub">SOC đối chiếu lịch Batch EOM &amp; phát hiện nội gián tắt Agent!</text>
+
+  <!-- Path from C bottom-right straight DOWN to SOC Alert -->
+  <line x1="636" y1="424" x2="636" y2="456" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="706" y="446" text-anchor="middle" class="lbl" fill="#fda4af">System Event tức thời</text>
+</svg>

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .phead { font: 700 12.5px 'Segoe UI', Arial, sans-serif; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="976" height="556" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">BÀI TẬP MINI BÀI 9: KIẾN TRÚC PHÂN LUỒNG 2 ĐÍCH (&lt; 500 EPS) &amp; VÒNG ĐIỀU TRA SOC</text>
+  <text x="26" y="54" class="sub">Tuyệt đối không đẩy thô 10,000–12,000 SQL/s sang SIEM — Phân tầng: Cảnh báo tinh gọn sang SIEM, 100% Audit Trail lưu tại MX / NAS 1–5 năm</text>
+
+  <!-- SOURCE: RAW SQL TRAFFIC -->
+  <rect x="24" y="150" width="174" height="154" rx="9" fill="#172554" stroke="#38bdf8" stroke-width="1.7"/>
+  <text x="111" y="176" text-anchor="middle" class="box">Core Banking &amp; Card</text>
+  <rect x="36" y="186" width="150" height="24" rx="5" fill="#0c4a6e"/>
+  <text x="111" y="202" text-anchor="middle" class="lbl" fill="#7dd3fc">10,000–12,000 SQL/s</text>
+  <text x="111" y="226" text-anchor="middle" class="bsub">• Healthcheck / Public (~7.8k)</text>
+  <text x="111" y="244" text-anchor="middle" class="bsub">• App Pool nhạy cảm (~4.0k)</text>
+  <text x="111" y="262" text-anchor="middle" class="bsub">• DBA / DDL / Attacks (~0.2k)</text>
+  <text x="111" y="288" text-anchor="middle" class="lbl" fill="#fda4af">Vượt 24x trần 500 EPS!</text>
+
+  <line x1="198" y1="227" x2="230" y2="227" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#ab)"/>
+
+  <!-- CENTER ROUTER: IMPERVA GATEWAY -->
+  <rect x="234" y="114" width="188" height="226" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="328" y="140" text-anchor="middle" class="box">IMPERVA GATEWAY</text>
+  <text x="328" y="158" text-anchor="middle" class="bsub">Bộ lọc &amp; Phân luồng 3 Tầng</text>
+
+  <rect x="248" y="172" width="160" height="44" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="328" y="191" text-anchor="middle" class="lbl" fill="#fda4af">1. Action Set Filter</text>
+  <text x="328" y="207" text-anchor="middle" class="bsub">Chỉ chọn Alert + DBA + DDL</text>
+
+  <rect x="248" y="226" width="160" height="44" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+  <text x="328" y="245" text-anchor="middle" class="lbl" fill="#6ee7b7">2. Audit Aggregation</text>
+  <text x="328" y="261" text-anchor="middle" class="bsub">Gộp App Pool (1–5 phút)</text>
+
+  <rect x="248" y="280" width="160" height="44" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+  <text x="328" y="299" text-anchor="middle" class="lbl" fill="#cbd5e1">3. Exclusion Filter</text>
+  <text x="328" y="315" text-anchor="middle" class="bsub">Xả rác ngay tại Gateway</text>
+
+  <!-- BRANCH 1 (TOP): TO SIEM (< 500 EPS) -->
+  <path d="M 422 194 L 460 194 L 460 128 L 516 128" fill="none" stroke="#fb7185" stroke-width="2.4" marker-end="url(#ar)"/>
+  <rect x="424" y="102" width="88" height="20" rx="4" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
+  <text x="468" y="116" text-anchor="middle" class="lbl" fill="#fda4af">~30–180 EPS</text>
+
+  <rect x="520" y="76" width="436" height="106" rx="9" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+  <text x="738" y="98" text-anchor="middle" class="box" fill="#fda4af">ĐÍCH 1: SIEM (Syslog TLS 6514 — CEF/LEEF) | DƯỚI TRẦN 500 EPS!</text>
+  <text x="738" y="118" text-anchor="middle" class="bsub">• Security Alerts &amp; CAV (~1–15 EPS)  • System Health / Bypass (&lt; 1 EPS)</text>
+  <text x="738" y="136" text-anchor="middle" class="bsub">• DBA Privileged Activity (~10–60 EPS) • DDL/DCL Changes (&lt; 5 EPS)</text>
+  <text x="738" y="154" text-anchor="middle" class="bsub">• Failed Logins (Aggregation 1 phút) &amp; Human Sensitive Access (~15–100 EPS)</text>
+  <text x="738" y="172" text-anchor="middle" class="lbl" fill="#6ee7b7">→ Tổng thực tế ~30–180 EPS &lt;&lt; 500 EPS (Bảo toàn License SIEM!)</text>
+
+  <!-- BRANCH 2 (MID): TO MX ONLINE + NAS ARCHIVE (0 EPS SIEM) -->
+  <line x1="422" y1="248" x2="516" y2="248" stroke="#34d399" stroke-width="2.4" marker-end="url(#ag)"/>
+  <rect x="427" y="224" width="82" height="18" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="468" y="237" text-anchor="middle" class="lbl" fill="#6ee7b7">0 EPS SIEM</text>
+
+  <!-- MX Online -->
+  <rect x="520" y="196" width="198" height="104" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="1.7"/>
+  <text x="619" y="218" text-anchor="middle" class="box" fill="#6ee7b7">ĐÍCH 2A: IMPERVA MX</text>
+  <text x="619" y="237" text-anchor="middle" class="lbl" fill="#f8fafc">Online Audit (30–90 ngày)</text>
+  <text x="619" y="255" text-anchor="middle" class="bsub">App Pool (~4,000 SQL/s gốc)</text>
+  <text x="619" y="271" text-anchor="middle" class="bsub">đã nén 80–95% (Aggregation)</text>
+  <text x="619" y="288" text-anchor="middle" class="bsub">Tra cứu tức thì (có Index)</text>
+
+  <!-- Arrow MX -> NAS -->
+  <line x1="718" y1="248" x2="762" y2="248" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="740" y="234" text-anchor="middle" class="lbl" fill="#6ee7b7">NFS</text>
+  <text x="740" y="264" text-anchor="middle" class="bsub">2049</text>
+
+  <!-- NAS Archive -->
+  <rect x="766" y="196" width="190" height="104" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="1.7"/>
+  <text x="861" y="218" text-anchor="middle" class="box" fill="#6ee7b7">ĐÍCH 2B: NAS ARCHIVE</text>
+  <text x="861" y="237" text-anchor="middle" class="lbl" fill="#f8fafc">Lưu trữ 1–5 năm (WORM)</text>
+  <text x="861" y="255" text-anchor="middle" class="bsub">100% Audit Trail tuân thủ</text>
+  <text x="861" y="271" text-anchor="middle" class="bsub">Chạy hằng đêm (02:00 AM)</text>
+  <text x="861" y="288" text-anchor="middle" class="bsub">Restore khi Thanh tra cần</text>
+
+  <!-- BRANCH 3 (LOW): DROP / IGNORE -->
+  <path d="M 422 302 L 460 302 L 460 344 L 516 344" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#as)"/>
+  <text x="468" y="362" text-anchor="middle" class="bsub">Cắt ~7.8k/s</text>
+
+  <rect x="520" y="314" width="436" height="60" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+  <text x="738" y="336" text-anchor="middle" class="box" fill="#cbd5e1">TẦNG LOẠI TRỪ (DROP / IGNORE TẠI GATEWAY) — 0 EPS / 0 DISK</text>
+  <text x="738" y="356" text-anchor="middle" class="bsub">Bỏ qua Healthcheck (SELECT 1 FROM DUAL) &amp; SELECT bảng danh mục công khai</text>
+
+  <!-- BOTTOM PANEL: SOC INVESTIGATION DRILL-DOWN LOOP -->
+  <rect x="24" y="394" width="932" height="146" rx="10" fill="#111c33" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="40" y="418" class="phead" fill="#fbbf24">VÒNG LẶP ĐIỀU TRA NGƯỢC CỦA SOC (SIEM ↔ IMPERVA MX / NAS DRILL-DOWN LOOP)</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="434" width="204" height="90" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="142" y="456" text-anchor="middle" class="box" fill="#fda4af">1. SIEM Báo Alert Critical</text>
+  <text x="142" y="475" text-anchor="middle" class="bsub">Nhận CEF/LEEF (Mass Extract)</text>
+  <text x="142" y="492" text-anchor="middle" class="bsub">Trích 4 khóa truy vết:</text>
+  <text x="142" y="509" text-anchor="middle" class="lbl" fill="#fde68a">Time • Src IP • User • Table</text>
+
+  <line x1="244" y1="479" x2="270" y2="479" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+
+  <!-- Step 2 -->
+  <rect x="274" y="434" width="208" height="90" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="378" y="456" text-anchor="middle" class="box">2. SOC Drill-Down vào MX</text>
+  <text x="378" y="475" text-anchor="middle" class="bsub">Lọc Audit Analytics (±24 giờ)</text>
+  <text x="378" y="492" text-anchor="middle" class="bsub">Xem đủ từng câu SQL trinh sát</text>
+  <text x="378" y="509" text-anchor="middle" class="lbl" fill="#7dd3fc">kể cả câu không bắn Alert SIEM</text>
+
+  <line x1="482" y1="479" x2="508" y2="479" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+
+  <!-- Step 3 -->
+  <rect x="512" y="434" width="206" height="90" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="615" y="456" text-anchor="middle" class="box" fill="#6ee7b7">3. Restore NAS (&gt; 90 ngày)</text>
+  <text x="615" y="475" text-anchor="middle" class="bsub">Nếu tấn công âm thầm dài ngày,</text>
+  <text x="615" y="492" text-anchor="middle" class="bsub">bấm Restore Archive từ NAS</text>
+  <text x="615" y="509" text-anchor="middle" class="lbl" fill="#6ee7b7">về MX để dựng đủ lịch sử</text>
+
+  <line x1="718" y1="479" x2="744" y2="479" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+
+  <!-- Step 4 -->
+  <rect x="748" y="434" width="192" height="90" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="844" y="456" text-anchor="middle" class="box" fill="#fde68a">4. Đóng gói Bằng chứng</text>
+  <text x="844" y="475" text-anchor="middle" class="bsub">Xuất PDF/CSV đầy đủ SQL,</text>
+  <text x="844" y="492" text-anchor="middle" class="bsub">Bind Vars &amp; Affected Rows</text>
+  <text x="844" y="509" text-anchor="middle" class="lbl" fill="#fde68a">Nộp CISO / Kiểm toán / NHNN</text>
+</svg>

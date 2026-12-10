@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 550" width="980" height="550">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .phead { font: 700 12.5px 'Segoe UI', Arial, sans-serif; }
+      .box { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="aa-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="2" y="2" width="976" height="546" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">3 LUỒNG TÍCH HỢP DOANH NGHIỆP TRÊN IMPERVA MX: SIEM, LDAPS &amp; REST API</text>
+  <text x="26" y="54" class="sub">Chuẩn tích hợp Ngân hàng: Syslog mã hóa TLS 6514 (CEF/LEEF), Xác thực AD qua LDAPS 636 (SoD), và Quản lý vòng đời Session REST API 8083</text>
+
+  <!-- STREAM 1: SIEM CEF/LEEF OVER TLS 6514 -->
+  <rect x="22" y="72" width="936" height="146" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="94" class="phead" fill="#fb7185">LUỒNG 1: ĐẨY SỰ KIỆN SANG SIEM — ĐỊNH DẠNG CEF / LEEF OVER SYSLOG TLS (TCP 6514)</text>
+
+  <rect x="38" y="108" width="174" height="94" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="125" y="131" text-anchor="middle" class="box">SQL Event / Alert</text>
+  <text x="125" y="150" text-anchor="middle" class="bsub">Vi phạm Security Policy,</text>
+  <text x="125" y="166" text-anchor="middle" class="bsub">DBA, DDL hoặc System</text>
+  <text x="125" y="184" text-anchor="middle" class="lbl" fill="#7dd3fc">Đủ 5W1H (suser/duser)</text>
+
+  <line x1="212" y1="155" x2="238" y2="155" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+  <rect x="242" y="108" width="198" height="94" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="341" y="131" text-anchor="middle" class="box">GW / MX Action Set</text>
+  <text x="341" y="150" text-anchor="middle" class="bsub">Đóng gói bản tin chuẩn:</text>
+  <text x="341" y="167" text-anchor="middle" class="lbl" fill="#ddd6fe">LEEF → IBM QRadar</text>
+  <text x="341" y="184" text-anchor="middle" class="lbl" fill="#ddd6fe">CEF → Splunk / ArcSight</text>
+
+  <line x1="440" y1="155" x2="554" y2="155" stroke="#fb7185" stroke-width="2.4" marker-end="url(#ar)"/>
+  <text x="497" y="138" text-anchor="middle" class="lbl" fill="#fda4af">TCP 6514 (TLS)</text>
+  <text x="497" y="173" text-anchor="middle" class="bsub">Đủ SQL dài &amp; ACK</text>
+  <text x="497" y="188" text-anchor="middle" class="bsub">(Cấm UDP 514 rõ!)</text>
+
+  <rect x="558" y="108" width="184" height="94" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="650" y="131" text-anchor="middle" class="box">SIEM Collector</text>
+  <text x="650" y="150" text-anchor="middle" class="bsub">Giải mã chuẩn DSM/Parser</text>
+  <text x="650" y="167" text-anchor="middle" class="bsub">Tương quan chéo:</text>
+  <text x="650" y="184" text-anchor="middle" class="lbl" fill="#fda4af">AD + VPN + PAM + EDR</text>
+
+  <line x1="742" y1="155" x2="766" y2="155" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <rect x="770" y="108" width="172" height="94" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="856" y="131" text-anchor="middle" class="box" fill="#6ee7b7">SOC Ứng cứu</text>
+  <text x="856" y="150" text-anchor="middle" class="bsub">Phát hiện Exfiltration</text>
+  <text x="856" y="167" text-anchor="middle" class="bsub">Cô lập nguồn tấn công</text>
+  <text x="856" y="184" text-anchor="middle" class="lbl" fill="#6ee7b7">Đạt chuẩn PCI-DSS</text>
+
+  <!-- STREAM 2: AD / LDAPS 636 & RBAC -->
+  <rect x="22" y="232" width="936" height="146" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="254" class="phead" fill="#fbbf24">LUỒNG 2: XÁC THỰC QUẢN TRỊ TẬP TRUNG — LDAPS (TCP 636) &amp; ÁNH XẠ AD GROUP → RBAC (SoD)</text>
+
+  <rect x="38" y="268" width="174" height="94" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="125" y="291" text-anchor="middle" class="box">Quản trị / SOC Login</text>
+  <text x="125" y="310" text-anchor="middle" class="bsub">Tài khoản AD cá nhân</text>
+  <text x="125" y="327" text-anchor="middle" class="bsub">Truy cập MX GUI (8083)</text>
+  <text x="125" y="344" text-anchor="middle" class="bsub">(Giữ 1 Break-Glass local)</text>
+
+  <line x1="212" y1="315" x2="238" y2="315" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+  <rect x="242" y="268" width="198" height="94" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="341" y="291" text-anchor="middle" class="box">Imperva MX Server</text>
+  <text x="341" y="310" text-anchor="middle" class="bsub">Cấu hình Base DN + Bind DN</text>
+  <text x="341" y="327" text-anchor="middle" class="bsub">Import Root CA Ngân hàng</text>
+  <text x="341" y="344" text-anchor="middle" class="lbl" fill="#ddd6fe">Gọi FQDN Domain Controller</text>
+
+  <line x1="444" y1="315" x2="554" y2="315" stroke="#fbbf24" stroke-width="2.4" marker-start="url(#aa-rev)" marker-end="url(#aa)"/>
+  <text x="499" y="298" text-anchor="middle" class="lbl" fill="#fde68a">LDAPS TCP 636</text>
+  <text x="499" y="333" text-anchor="middle" class="bsub">Xác thực TLS &amp;</text>
+  <text x="499" y="348" text-anchor="middle" class="bsub">Trả danh sách Group</text>
+
+  <rect x="558" y="268" width="184" height="94" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="650" y="291" text-anchor="middle" class="box" fill="#fde68a">Active Directory</text>
+  <text x="650" y="310" text-anchor="middle" class="bsub">Kiểm tra Password &amp; OU</text>
+  <text x="650" y="327" text-anchor="middle" class="bsub">Trả AD Group tương ứng:</text>
+  <text x="650" y="344" text-anchor="middle" class="lbl" fill="#fde68a">GRP_IMPERVA_SOC / RO</text>
+
+  <line x1="742" y1="315" x2="766" y2="315" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <rect x="770" y="268" width="172" height="94" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="856" y="291" text-anchor="middle" class="box" fill="#6ee7b7">Áp Role RBAC (SoD)</text>
+  <text x="856" y="310" text-anchor="middle" class="bsub">ATTT: Admin | SOC: Analyst</text>
+  <text x="856" y="327" text-anchor="middle" class="bsub">DBA: Xem qua Zabbix / RO</text>
+  <text x="856" y="344" text-anchor="middle" class="lbl" fill="#fda4af">Cấm Admin MX cho DBA!</text>
+
+  <!-- STREAM 3: REST API 8083 SESSION LIFECYCLE -->
+  <rect x="22" y="392" width="936" height="142" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="38" y="414" class="phead" fill="#34d399">LUỒNG 3: TỰ ĐỘNG HÓA — MX REST API (HTTPS TCP 8083) &amp; ĐÓNG PHIÊN BẮT BUỘC (TRY...FINALLY)</text>
+
+  <rect x="38" y="428" width="166" height="92" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="121" y="451" text-anchor="middle" class="box">Script (curl / Python)</text>
+  <text x="121" y="470" text-anchor="middle" class="bsub">Tài khoản api_automation</text>
+  <text x="121" y="486" text-anchor="middle" class="bsub">(Quyền tối thiểu Read-Only)</text>
+  <text x="121" y="504" text-anchor="middle" class="lbl" fill="#7dd3fc">1 Session / chu kỳ poll</text>
+
+  <line x1="204" y1="474" x2="230" y2="474" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+  <rect x="234" y="428" width="222" height="92" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="345" y="450" text-anchor="middle" class="box">1. POST /auth/session</text>
+  <text x="345" y="468" text-anchor="middle" class="lbl" fill="#ddd6fe">/SecureSphere/api/v1/auth/session</text>
+  <text x="345" y="486" text-anchor="middle" class="bsub">HTTPS TCP 8083 (Basic Auth)</text>
+  <text x="345" y="504" text-anchor="middle" class="lbl" fill="#6ee7b7">→ Trả về Cookie: session-id</text>
+
+  <line x1="456" y1="474" x2="484" y2="474" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+
+  <rect x="488" y="428" width="218" height="92" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="597" y="450" text-anchor="middle" class="box" fill="#6ee7b7">2. GET Health / Reports</text>
+  <text x="597" y="468" text-anchor="middle" class="lbl" fill="#7dd3fc">GET /api/v1/conf/agents</text>
+  <text x="597" y="486" text-anchor="middle" class="bsub">Gửi kèm Cookie: session-id</text>
+  <text x="597" y="504" text-anchor="middle" class="bsub">Trả JSON 150 Agents trong 1 lệnh!</text>
+
+  <line x1="706" y1="474" x2="734" y2="474" stroke="#fb7185" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <rect x="738" y="428" width="204" height="92" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.7"/>
+  <text x="840" y="450" text-anchor="middle" class="box" fill="#fda4af">3. DELETE /auth/session</text>
+  <text x="840" y="468" text-anchor="middle" class="lbl" fill="#fde68a">BẮT BUỘC trong try...finally!</text>
+  <text x="840" y="486" text-anchor="middle" class="bsub">Giải phóng phiên kể cả khi lỗi</text>
+  <text x="840" y="504" text-anchor="middle" class="bsub">Tránh tràn Max Sessions trên MX</text>
+</svg>

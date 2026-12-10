@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="980" height="580">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .box { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .bsub { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .lbl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; }
+      .desc { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .pill { font: 700 10.8px 'Segoe UI', Arial, sans-serif; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="976" height="576" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="26" y="34" class="title">KIẾN TRÚC MỞ RỘNG GIAI ĐOẠN 2 (2027) — HYBRID MULTI-CLOUD VỚI IMPERVA DSF HUB</text>
+  <text x="26" y="54" class="sub">Bảo toàn 100% cụm 3×X4530 Giai đoạn 1 (tăng tốc ×2.4 lên 60,000 TPS HA N+1) + Mở rộng AWS &amp; Azure không cần Agent</text>
+
+  <!-- ==================== ROW 1: DATA SOURCES ==================== -->
+  <!-- Col 1: On-Prem -->
+  <rect x="34" y="76" width="286" height="78" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="177" y="98" text-anchor="middle" class="box" fill="#7dd3fc">ON-PREMISES DC: 48,000 TPS</text>
+  <text x="177" y="117" text-anchor="middle" class="desc">Oracle • MSSQL • PostgreSQL</text>
+  <text x="177" y="138" text-anchor="middle" class="pill" fill="#6ee7b7">Imperva DB Agents (trong hạn mức 150 sẵn có)</text>
+
+  <!-- Col 2: AWS -->
+  <rect x="347" y="76" width="286" height="78" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="490" y="98" text-anchor="middle" class="box" fill="#fde68a">AWS CLOUD (DIGITAL BANKING)</text>
+  <text x="490" y="117" text-anchor="middle" class="desc">Amazon RDS PostgreSQL • Aurora</text>
+  <text x="490" y="138" text-anchor="middle" class="pill" fill="#fde68a">CloudWatch Logs / Kinesis / S3 (Không cài Agent)</text>
+
+  <!-- Col 3: Azure -->
+  <rect x="660" y="76" width="286" height="78" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="803" y="98" text-anchor="middle" class="box" fill="#7dd3fc">AZURE CLOUD (DIGITAL BANKING)</text>
+  <text x="803" y="117" text-anchor="middle" class="desc">Azure SQL Database (PaaS)</text>
+  <text x="803" y="138" text-anchor="middle" class="pill" fill="#7dd3fc">Azure Event Hubs / Diagnostics (Không cài Agent)</text>
+
+  <!-- Arrows Row 1 -> Row 2 -->
+  <line x1="177" y1="154" x2="177" y2="184" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <line x1="490" y1="154" x2="490" y2="184" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <line x1="803" y1="154" x2="803" y2="184" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+  <!-- ==================== ROW 2: GATEWAY LAYER ==================== -->
+  <!-- Col 1: Existing 3xX4530 -->
+  <rect x="34" y="190" width="286" height="94" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="177" y="211" text-anchor="middle" class="box" fill="#6ee7b7">3 × X4530 (GIỮ NGUYÊN 100% GĐ1!)</text>
+  <text x="177" y="229" text-anchor="middle" class="desc">Với DSF Hub: <tspan font-weight="700" fill="#fde68a">30,000 TPS/máy (×2.4!)</tspan></text>
+  <rect x="52" y="237" width="250" height="20" rx="4" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <text x="177" y="251" text-anchor="middle" class="pill" fill="#6ee7b7">Tổng 90k • HA N+1 = 60,000 TPS &gt; 48,000!</text>
+  <text x="177" y="274" text-anchor="middle" class="bsub">Mạng: 2×10GbE Fiber SR (24k TPS/máy khi lỗi)</text>
+
+  <!-- Col 2: AWS Agentless GW -->
+  <rect x="347" y="190" width="286" height="94" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="490" y="213" text-anchor="middle" class="box" fill="#fde68a">DSF AGENTLESS GW (HA)</text>
+  <text x="490" y="233" text-anchor="middle" class="desc">AWS EC2 triển khai trong VPC</text>
+  <text x="490" y="252" text-anchor="middle" class="bsub">Hút Native Cloud Audit không cần root OS</text>
+  <text x="490" y="271" text-anchor="middle" class="pill" fill="#fde68a">Chuẩn hóa định dạng → Đẩy về DSF Hub</text>
+
+  <!-- Col 3: Azure Agentless GW -->
+  <rect x="660" y="190" width="286" height="94" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="803" y="213" text-anchor="middle" class="box" fill="#7dd3fc">DSF AGENTLESS GW (HA)</text>
+  <text x="803" y="233" text-anchor="middle" class="desc">Azure VM triển khai trong VNet</text>
+  <text x="803" y="252" text-anchor="middle" class="bsub">Hút Event Hubs Audit không cần root OS</text>
+  <text x="803" y="271" text-anchor="middle" class="pill" fill="#7dd3fc">Chuẩn hóa định dạng → Đẩy về DSF Hub</text>
+
+  <!-- ==================== ROW 3: MX HA + DSF HUB (SONAR) ==================== -->
+  <!-- Arrow 3xX4530 -> 2xM180 MX HA -->
+  <line x1="146" y1="284" x2="146" y2="324" stroke="#34d399" stroke-width="2.2" marker-end="url(#ag)"/>
+  <text x="196" y="310" text-anchor="middle" class="pill" fill="#6ee7b7">2×10GbE SR</text>
+
+  <!-- Arrow AWS GW -> DSF Hub -->
+  <line x1="490" y1="284" x2="490" y2="324" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#aa)"/>
+  <rect x="394" y="294" width="192" height="20" rx="4" fill="#0f172a"/>
+  <text x="490" y="308" text-anchor="middle" class="pill" fill="#fde68a">Direct Connect / VPN TLS</text>
+
+  <!-- Arrow Azure GW -> DSF Hub -->
+  <line x1="803" y1="284" x2="803" y2="324" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ab)"/>
+  <rect x="712" y="294" width="182" height="20" rx="4" fill="#0f172a"/>
+  <text x="803" y="308" text-anchor="middle" class="pill" fill="#7dd3fc">ExpressRoute / VPN TLS</text>
+
+  <!-- 2xM180 MX HA -->
+  <rect x="34" y="330" width="224" height="86" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+  <text x="146" y="354" text-anchor="middle" class="box" fill="#6ee7b7">2 × M180 MX HA (GĐ1)</text>
+  <text x="146" y="374" text-anchor="middle" class="bsub">Quản trị cụm 3×X4530 &amp; Agents</text>
+  <text x="146" y="393" text-anchor="middle" class="bsub">Offload lưu trữ Audit lên DSF Hub</text>
+
+  <!-- Arrow MX HA -> DSF Hub -->
+  <line x1="258" y1="373" x2="306" y2="373" stroke="#34d399" stroke-width="2.3" marker-end="url(#ag)"/>
+
+  <!-- DSF Hub (Sonar) HA Cluster -->
+  <rect x="312" y="330" width="634" height="86" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+  <text x="629" y="355" text-anchor="middle" class="box" fill="#f8fafc">IMPERVA DSF HUB (SONAR) — HA CLUSTER</text>
+  <text x="629" y="376" text-anchor="middle" class="desc" fill="#ddd6fe">Hợp nhất 1 Mặt phẳng Quản trị: On-Premises + AWS + Azure</text>
+  <text x="629" y="398" text-anchor="middle" class="pill" fill="#6ee7b7">Unified Audit • Offload Index (×2.4 TPS cho X4530) • Phân tích UEBA • Báo cáo NHNN / PCI-DSS</text>
+
+  <!-- ==================== ROW 4: OUTPUTS (SIEM + ARCHIVE) ==================== -->
+  <!-- Branching paths from DSF Hub -->
+  <path d="M 629 416 L 629 442 L 260 442 L 260 468" fill="none" stroke="#fbbf24" stroke-width="2.3" marker-end="url(#aa)"/>
+  <path d="M 629 416 L 629 442 L 720 442 L 720 468" fill="none" stroke="#38bdf8" stroke-width="2.3" marker-end="url(#ab)"/>
+  <rect x="328" y="431" width="188" height="20" rx="4" fill="#0f172a"/>
+  <text x="422" y="445" text-anchor="middle" class="pill" fill="#fde68a">Syslog TLS 6514 (Filtered)</text>
+  <rect x="668" y="431" width="164" height="20" rx="4" fill="#0f172a"/>
+  <text x="750" y="445" text-anchor="middle" class="pill" fill="#7dd3fc">100% Raw Cold Archive</text>
+
+  <!-- Output 1: IBM QRadar SIEM -->
+  <rect x="60" y="474" width="400" height="84" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="260" y="497" text-anchor="middle" class="box" fill="#fde68a">IBM QRADAR SIEM (SYSLOG TLS 6514)</text>
+  <text x="260" y="517" text-anchor="middle" class="desc">Chỉ đẩy Security Alerts &amp; UEBA Incidents ưu tiên</text>
+  <text x="260" y="538" text-anchor="middle" class="pill" fill="#6ee7b7">✓ Giảm &gt;95% nhiễu • Tiết kiệm tối đa bản quyền EPS!</text>
+
+  <!-- Output 2: Long-Term Archive -->
+  <rect x="520" y="474" width="400" height="84" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.7"/>
+  <text x="720" y="497" text-anchor="middle" class="box" fill="#7dd3fc">LONG-TERM ARCHIVE (3–5 NĂM NHNN)</text>
+  <text x="720" y="517" text-anchor="middle" class="desc">NAS NFSv4 • AWS S3 Glacier • Azure Immutable Blob</text>
+  <text x="720" y="538" text-anchor="middle" class="pill" fill="#6ee7b7">✓ Lưu lạnh dài hạn chi phí thấp • Chống sửa xóa (WORM)</text>
+</svg>

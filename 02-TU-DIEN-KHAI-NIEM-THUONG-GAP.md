@@ -1,9 +1,10 @@
 # TỪ ĐIỂN TOÀN TẬP CÁC KHÁI NIỆM THƯỜNG GẶP TRONG DB SECURITY & TRIỂN KHAI IMPERVA (A–Z MASTER GLOSSARY)
 
-- **Mục đích:** Sổ tay tra cứu nhanh **111 khái niệm cốt lõi nhất** chia làm **7 nhóm chủ đề** dành cho Kỹ sư Triển khai & Tích hợp Bảo mật CSDL (**Imperva DAM `v14.19` / DSF Hub**). Gặp thuật ngữ lạ trong RFP, LLD, Datasheet hay cuộc họp với Ngân hàng — mở file này bấm `Ctrl + F` là hiểu bản chất trong 10 giây!
+- **Mục đích:** Sổ tay tra cứu nhanh **123 khái niệm cốt lõi nhất** chia làm **8 nhóm chủ đề** (bắt đầu từ **Nhóm 0 — Các thiết bị cơ bản như Switch, Router, Firewall, Proxy, VM...** cho người mới từ số 0) dành cho Kỹ sư Triển khai & Tích hợp Bảo mật CSDL (**Imperva DAM `v14.19` / DSF Hub**). Gặp thuật ngữ lạ trong RFP, LLD, Datasheet hay cuộc họp với Ngân hàng — mở file này bấm `Ctrl + F` là hiểu bản chất trong 10 giây!
 - **Tài liệu liên kết:** [01-LO-TRINH-HOC-FULL.md](file:///d:/Engify/docs/security_db/01-LO-TRINH-HOC-FULL.md) | [00-TONG-HOP-DOC-NHANH-IMPERVA.md](file:///d:/Engify/docs/security_db/00-TONG-HOP-DOC-NHANH-IMPERVA.md) | [Imperva-Hardware-DSF-Appliances-Notes.md](file:///d:/Engify/docs/security_db/Imperva-Hardware-DSF-Appliances-Notes.md) | [Imperva_Customer_Support_Guide_2024-Notes.md](file:///d:/Engify/docs/security_db/Imperva_Customer_Support_Guide_2024-Notes.md)
 
-### Mục lục Nhảy nhanh 7 Nhóm Chủ đề
+### Mục lục Nhảy nhanh 8 Nhóm Chủ đề
+0. [Nhóm 0: Các Thiết bị Mạng & Hạ tầng Cơ bản — Cho Người Mới từ Số 0 (12 thiết bị)](#nhóm-0-các-thiết-bị-mạng--hạ-tầng-cơ-bản--cho-người-mới-từ-số-0)
 1. [Nhóm 1: Khái niệm Lõi về DB Security & Tuân thủ (20 thuật ngữ)](#nhóm-1-khái-niệm-lõi-về-db-security--tuân-thủ)
 2. [Nhóm 2: Kiến trúc & Sản phẩm Imperva / Thales (15 thuật ngữ)](#nhóm-2-kiến-trúc--sản-phẩm-imperva--thales)
 3. [Nhóm 3: Mạng & Kiến trúc Triển khai (22 thuật ngữ)](#nhóm-3-mạng--kiến-trúc-triển-khai)
@@ -11,6 +12,97 @@
 5. [Nhóm 5: Cơ sở dữ liệu — Database Internals (11 thuật ngữ)](#nhóm-5-cơ-sở-dữ-liệu--database-internals)
 6. [Nhóm 6: Tích hợp Hệ thống Doanh nghiệp (15 thuật ngữ)](#nhóm-6-tích-hợp-hệ-thống-doanh-nghiệp)
 7. [Nhóm 7: Dự án SI & Vận hành Hãng Imperva (16 thuật ngữ)](#nhóm-7-dự-án-si--vận-hành-hãng-imperva)
+
+---
+
+## Nhóm 0: Các Thiết bị Mạng & Hạ tầng Cơ bản — Cho Người Mới từ Số 0
+
+> *Dành riêng cho người mới chưa từng vào phòng máy (Data Center): nhớ "mặt mũi & ví dụ đời thường" của 12 thiết bị nền tảng này trước khi đọc các thuật ngữ chuyên sâu bên dưới!*
+
+<table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:13px; border:1px solid #334155;">
+  <thead>
+    <tr style="background-color:#2e1065; color:#f8fafc;">
+      <th style="padding:10px 9px; border:1px solid #334155; text-align:left; width:17%;">Thiết bị / Khái niệm</th>
+      <th style="padding:10px 9px; border:1px solid #334155; text-align:left; width:21%;">Ví dụ đời thường</th>
+      <th style="padding:10px 9px; border:1px solid #334155; text-align:left; width:34%;">Giải thích dễ hiểu bằng tiếng Việt</th>
+      <th style="padding:10px 9px; border:1px solid #334155; text-align:left; width:28%;">Vai trò thực tế trong dự án Imperva</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#2e1065; color:#ddd6fe; padding:2px 7px; border-radius:4px; font-weight:700;">Switch (L2)</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Ổ cắm chia mạng thông minh trong cùng 1 phòng</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Hộp có 24–48 cổng mạng nối các máy tính/server <strong>cùng 1 mạng LAN/VLAN</strong> bằng <strong>địa chỉ MAC (Tầng 2)</strong>. Không biết định tuyến sang mạng khác.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Cắm dây mạng DB Server, MX, GW; cấu hình chia VLAN và tạo cổng <strong>SPAN</strong> copy gói tin.</td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#064e3b; color:#6ee7b7; padding:2px 7px; border-radius:4px; font-weight:700;">Router (L3)</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Bưu điện liên tỉnh chỉ đường</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Thiết bị nối <strong>nhiều mạng (Subnet/VLAN) khác nhau</strong> lại với nhau, đọc <strong>địa chỉ IP (Tầng 3)</strong> và tra bảng định tuyến để dẫn gói tin tới đúng đích.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Chuyển luồng từ DB Zone (<code>.50.x</code>) sang Security Zone (<code>.99.x</code>) nơi đặt Imperva MX/GW.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#172554; color:#7dd3fc; padding:2px 7px; border-radius:4px; font-weight:700;">Core Switch L3</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Ngã tư siêu xa lộ trung tâm phòng máy</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Switch "lai" Router chạy bằng chip phần cứng siêu tốc (10G–100G), vừa gom dây các tủ Rack vừa định tuyến giữa các VLAN.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Bank luôn có cặp Core Switch A/B dự phòng — nguồn gốc dễ gây <strong>Asymmetric Routing</strong> nếu cắm Inline.</td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#4c0519; color:#fda4af; padding:2px 7px; border-radius:4px; font-weight:700;">Default Gateway</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Cánh cửa duy nhất để ra khỏi phòng</td>
+      <td style="padding:8px 9px; border:1px solid #334155;"><strong>Địa chỉ IP của cổng Router/Firewall ở cửa mạng nhà bạn</strong> (vd <code>.1</code>). Muốn đi ra mạng khác, máy tính phải gửi gói qua cửa này. <strong>Khác hoàn toàn với Imperva Gateway!</strong></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Thông số bắt buộc nhập khi cấu hình IP tĩnh cho MX, Gateway và các máy ảo Lab.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#451a03; color:#fde68a; padding:2px 7px; border-radius:4px; font-weight:700;">Firewall (NGFW)</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Bảo vệ gác cổng cầm sổ duyệt</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Tường lửa mạng (Palo Alto, Fortinet...) đứng giữa các Zone, mặc định chặn hết (<em>Default Deny</em>) và chỉ cho qua đúng IP + Port đã duyệt.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Nơi bạn phải gửi <strong>Firewall Port Matrix</strong> xin mở port cho Agent, MX, SIEM, AD, NTP, NAS.</td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#172554; color:#7dd3fc; padding:2px 7px; border-radius:4px; font-weight:700;">NIC</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Cái miệng &amp; đôi tai của máy tính</td>
+      <td style="padding:8px 9px; border:1px solid #334155;"><em>Network Interface Card</em> — card mạng gắn trên máy chủ để cắm dây đồng RJ45 hoặc cáp quang SFP+; mang 1 địa chỉ MAC duy nhất.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Imperva <code>X-series</code> có card <code>8×1GbE Copper</code> mặc định, tùy chọn <code>10GbE Fiber SR</code> hoặc <code>Bypass NIC</code>.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#4c0519; color:#fda4af; padding:2px 7px; border-radius:4px; font-weight:700;">Load Balancer</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Nhân viên điều phối chia khách vào nhiều quầy</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Thiết bị (F5 BIG-IP, HAProxy, NGINX) nhận lưu lượng lớn rồi chia đều cho nhiều máy chủ App/Web giống nhau để chống quá tải &amp; tăng HA.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Lưu ý tắt SNAT hoặc bật <code>X-Forwarded-For</code> để không che mất IP nguồn thật của người dùng.</td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#4c0519; color:#fda4af; padding:2px 7px; border-radius:4px; font-weight:700;">Proxy / Reverse Proxy</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Người trung gian đi hộ / Lễ tân đứng đại diện</td>
+      <td style="padding:8px 9px; border:1px solid #334155;"><strong>Forward Proxy:</strong> đứng giữa giúp máy nội bộ đi ra Internet an toàn. <strong>Reverse Proxy:</strong> đứng chắn trước Server nhận yêu cầu từ khách rồi mới gọi vào Server thật.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">MX dùng Forward Proxy (<code>TCP 443</code>) để tải bản cập nhật chữ ký <strong>ADC</strong> khi DC không có Internet trực tiếp.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#2e1065; color:#ddd6fe; padding:2px 7px; border-radius:4px; font-weight:700;">Server / Appliance</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Tòa nhà thật / Hộp chuyên dụng</td>
+      <td style="padding:8px 9px; border:1px solid #334155;"><strong>Server:</strong> máy chủ vật lý công nghiệp chạy 24/7. <strong>Appliance:</strong> máy chủ chuyên dụng được hãng cài sẵn phần cứng + OS gia cố riêng cho 1 nhiệm vụ (vd Imperva <code>M180</code>, <code>X4530</code>).</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Lắp vừa tủ Rack <code>2U</code> sâu <code>≥1000mm</code>, có nguồn đôi hot-swap &amp; ổ cứng đôi RAID 1.</td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#2e1065; color:#ddd6fe; padding:2px 7px; border-radius:4px; font-weight:700;">VM &amp; Hypervisor</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Nhiều căn hộ ảo trong cùng 1 tòa nhà</td>
+      <td style="padding:8px 9px; border:1px solid #334155;"><strong>Hypervisor</strong> (VMware ESXi, KVM, VirtualBox) là lớp phần mềm chia 1 Server vật lý mạnh thành nhiều <strong>Máy ảo (VM)</strong> chạy hệ điều hành độc lập.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Dùng để dựng Imperva Virtual Appliance (file <code>.OVA</code>), DSF Hub VM và Mini-Lab 3 VM học thực hành.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#451a03; color:#fde68a; padding:2px 7px; border-radius:4px; font-weight:700;">Tủ Rack &amp; PDU</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Kệ sắt chuẩn hóa &amp; Ổ điện công nghiệp</td>
+      <td style="padding:8px 9px; border:1px solid #334155;"><strong>Tủ Rack (42U):</strong> tủ tiêu chuẩn rộng 19 inch xếp chồng thiết bị (<code>1U ≈ 4.45 cm</code>). <strong>PDU:</strong> thanh chia nguồn điện công nghiệp trong tủ Rack (luôn có 2 nhánh độc lập A và B).</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Khảo sát Site Survey luôn kiểm tra số <code>U</code> trống, độ sâu tủ (<code>≥1000mm</code>) và số ổ cắm PDU A/B.</td>
+    </tr>
+    <tr style="background-color:rgba(148,163,184,0.07);">
+      <td style="padding:8px 9px; border:1px solid #334155;"><span style="background:#451a03; color:#fde68a; padding:2px 7px; border-radius:4px; font-weight:700;">NAS &amp; SAN</span></td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Kho lưu trữ hồ sơ tập trung khổng lồ</td>
+      <td style="padding:8px 9px; border:1px solid #334155;"><strong>NAS:</strong> thiết bị gắn nhiều ổ đĩa chia sẻ thư mục qua mạng Ethernet (<code>NFS/SMB</code>). <strong>SAN:</strong> mạng lưu trữ chuyên dụng cáp quang <code>Fibre Channel</code> siêu tốc độ cho CSDL lớn.</td>
+      <td style="padding:8px 9px; border:1px solid #334155;">Imperva MX/GW đẩy Audit Log sang <strong>NAS/SAN</strong> để lưu trữ dài hạn 1–5 năm theo luật NHNN &amp; PCI-DSS.</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
