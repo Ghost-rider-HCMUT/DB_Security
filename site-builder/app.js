@@ -1,9 +1,17 @@
 (function () {
-  const STORAGE_DONE = 'dbsec_completed_lessons_v1';
-  const STORAGE_CHECKS = 'dbsec_checklist_v1';
+  const STORAGE_DONE = 'dbsec_completed_lessons_v2';
+  const STORAGE_CHECKS = 'dbsec_checklist_v2';
   const STORAGE_THEME = 'dbsec_theme_v1';
   const STORAGE_LAST = 'dbsec_last_lesson_v1';
+  const STORAGE_FONT = 'dbsec_font_size_v1';
+  const STORAGE_FLOW = 'dbsec_svg_flow_v1';
   const TOTAL_LESSONS = 12;
+
+  // Clear legacy v1 pre-seeded completion key so Lesson 1 starts cleanly unchecked
+  try {
+    localStorage.removeItem('dbsec_completed_lessons_v1');
+    localStorage.removeItem('dbsec_checklist_v1');
+  } catch {}
 
   const rootPath = document.body.dataset.root || './';
   const currentLessonId = document.body.dataset.lessonId || '';
@@ -77,8 +85,8 @@
   }
 
   function getCompletedSet() {
-    const arr = readJson(STORAGE_DONE, ['bai-01']);
-    return new Set(Array.isArray(arr) ? arr : ['bai-01']);
+    const arr = readJson(STORAGE_DONE, []);
+    return new Set(Array.isArray(arr) ? arr : []);
   }
 
   function saveCompletedSet(set) {
@@ -164,6 +172,23 @@
       renderCompletionUI();
     });
   });
+
+  const resetProgressBtn = document.getElementById('resetProgressBtn');
+  if (resetProgressBtn) {
+    resetProgressBtn.addEventListener('click', () => {
+      if (!confirm('Đặt lại toàn bộ tiến độ 12 bài học và checklist về 0%?')) return;
+      try {
+        localStorage.removeItem(STORAGE_DONE);
+        localStorage.removeItem(STORAGE_CHECKS);
+        localStorage.removeItem(STORAGE_LAST);
+      } catch {}
+      document.querySelectorAll('.task-item input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+        cb.closest('.task-item').classList.remove('checked');
+      });
+      renderCompletionUI();
+    });
+  }
 
   renderCompletionUI();
 
@@ -402,8 +427,36 @@
       if (e.target === searchModal) closeSearch();
     });
   }
+  let selectedSearchIdx = -1;
+  function updateSearchHighlight() {
+    const items = Array.from(searchResults.querySelectorAll('.search-result-item'));
+    items.forEach((el, idx) => el.classList.toggle('is-selected', idx === selectedSearchIdx));
+    if (selectedSearchIdx >= 0 && items[selectedSearchIdx]) {
+      items[selectedSearchIdx].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
   if (searchInput) {
-    searchInput.addEventListener('input', () => runSearch(searchInput.value));
+    searchInput.addEventListener('input', () => {
+      selectedSearchIdx = -1;
+      runSearch(searchInput.value);
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      const items = Array.from(searchResults.querySelectorAll('.search-result-item'));
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedSearchIdx = (selectedSearchIdx + 1) % items.length;
+        updateSearchHighlight();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedSearchIdx = (selectedSearchIdx - 1 + items.length) % items.length;
+        updateSearchHighlight();
+      } else if (e.key === 'Enter' && selectedSearchIdx >= 0 && items[selectedSearchIdx]) {
+        e.preventDefault();
+        window.location.href = items[selectedSearchIdx].getAttribute('href');
+      }
+    });
   }
 
   document.addEventListener('keydown', (e) => {
@@ -464,6 +517,88 @@
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register(rootPath + 'sw.js').catch(() => {});
+    });
+  }
+
+  // 14. Global SVG Flow Animation Toggle (Animated <-> Static SVGs)
+  const flowToggleBtn = document.getElementById('flowToggleBtn');
+  let flowEnabled = localStorage.getItem(STORAGE_FLOW) !== 'off';
+  function applySvgFlowMode() {
+    document.querySelectorAll('.diagram-stage img[data-anim-src]').forEach((img) => {
+      const target = flowEnabled ? img.dataset.animSrc : img.dataset.staticSrc;
+      if (target && img.getAttribute('src') !== target) {
+        img.setAttribute('src', target);
+      }
+    });
+    if (flowToggleBtn) {
+      flowToggleBtn.setAttribute('aria-pressed', String(flowEnabled));
+      flowToggleBtn.textContent = flowEnabled ? '✨' : '⏸';
+      flowToggleBtn.title = flowEnabled ? 'Hiệu ứng Flow SVG: Đang BẬT (bấm để tắt)' : 'Hiệu ứng Flow SVG: Đang TẮT (bấm để bật)';
+    }
+  }
+  applySvgFlowMode();
+  if (flowToggleBtn) {
+    flowToggleBtn.addEventListener('click', () => {
+      flowEnabled = !flowEnabled;
+      localStorage.setItem(STORAGE_FLOW, flowEnabled ? 'on' : 'off');
+      applySvgFlowMode();
+      showToast(flowEnabled ? '✨ Đã <strong>BẬT</strong> hiệu ứng dòng chảy gói tin trên toàn bộ 43 sơ đồ SVG.' : '⏸ Đã <strong>TẠM DỪNG</strong> hiệu ứng động trên sơ đồ SVG.', 3000);
+    });
+  }
+
+  // 15. Reader Font Size Comfort Controls (A- / A+)
+  const savedFont = Number(localStorage.getItem(STORAGE_FONT) || 15.5);
+  let currentFont = Number.isFinite(savedFont) ? Math.min(20, Math.max(13, savedFont)) : 15.5;
+  function applyFontSize() {
+    document.body.style.fontSize = currentFont + 'px';
+  }
+  applyFontSize();
+  const fontDecBtn = document.getElementById('fontDecBtn');
+  const fontIncBtn = document.getElementById('fontIncBtn');
+  if (fontDecBtn) {
+    fontDecBtn.addEventListener('click', () => {
+      currentFont = Math.max(13, currentFont - 1);
+      localStorage.setItem(STORAGE_FONT, String(currentFont));
+      applyFontSize();
+    });
+  }
+  if (fontIncBtn) {
+    fontIncBtn.addEventListener('click', () => {
+      currentFont = Math.min(20, currentFont + 1);
+      localStorage.setItem(STORAGE_FONT, String(currentFont));
+      applyFontSize();
+    });
+  }
+
+  // 16. Back-to-top button
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('visible', window.scrollY > 420);
+    }, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // 17. Subtle Scroll Reveal on Cards & Diagram Figures
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('.lesson-card, .diagram-figure, .fl-card');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+    );
+    targets.forEach((el) => {
+      el.classList.add('reveal-ready');
+      io.observe(el);
     });
   }
 })();

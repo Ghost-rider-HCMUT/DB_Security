@@ -390,7 +390,7 @@ function parseMarkdown(mdText, options) {
         continue;
       }
 
-      // 1. Fenced code block
+      // 1. Fenced code block (render ```mermaid as a live visual flow diagram!)
       const fenceMatch = trimmed.match(/^```(\S*)\s*$/);
       if (fenceMatch) {
         const lang = fenceMatch[1] || 'text';
@@ -401,12 +401,26 @@ function parseMarkdown(mdText, options) {
           i++;
         }
         i++; // skip closing fence
-        out.push(
-          `<div class="code-block-wrap">` +
-            `<div class="code-block-header"><span>${escapeHtml(lang)}</span><button type="button" class="copy-code-btn">Sao chép</button></div>` +
-            `<pre><code class="language-${escapeHtml(lang)}">${escapeHtml(codeLines.join('\n'))}</code></pre>` +
-            `</div>`
-        );
+        const codeStr = codeLines.join('\n');
+        if (lang.toLowerCase() === 'mermaid') {
+          imgCount++;
+          out.push(
+            `<figure class="diagram-figure mermaid-figure">` +
+              `<div class="diagram-toolbar">` +
+                `<span class="diagram-badge">✨ Sơ đồ Kiến trúc Động #${imgCount} (Mermaid Flow)</span>` +
+                `<span style="font-size:12px;color:#94a3b8;">Tự động dựng đồ họa vector</span>` +
+              `</div>` +
+              `<div class="mermaid-stage"><pre class="mermaid">${escapeHtml(codeStr)}</pre></div>` +
+            `</figure>`
+          );
+        } else {
+          out.push(
+            `<div class="code-block-wrap">` +
+              `<div class="code-block-header"><span>${escapeHtml(lang)}</span><button type="button" class="copy-code-btn">Sao chép</button></div>` +
+              `<pre><code class="language-${escapeHtml(lang)}">${escapeHtml(codeStr)}</code></pre>` +
+              `</div>`
+          );
+        }
         continue;
       }
 
@@ -534,13 +548,14 @@ function parseMarkdown(mdText, options) {
         imgCount++;
         const alt = imgMatch[1].trim() || 'Sơ đồ minh họa';
         const src = rewriteUrl(imgMatch[2].trim(), rootPrefix);
+        const staticSrc = src.replace(/assets\/([^/]+\.svg)$/i, 'assets-static/$1');
         out.push(
           `<figure class="diagram-figure">` +
             `<div class="diagram-toolbar">` +
-              `<span class="diagram-badge">📐 Sơ đồ Vector SVG #${imgCount}</span>` +
+              `<span class="diagram-badge">✨ Sơ đồ Flow SVG #${imgCount}</span>` +
               `<button type="button" class="diagram-zoom-btn">🔍 Phóng to toàn màn hình</button>` +
             `</div>` +
-            `<div class="diagram-stage"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" /></div>` +
+            `<div class="diagram-stage"><img src="${escapeHtml(src)}" data-anim-src="${escapeHtml(src)}" data-static-src="${escapeHtml(staticSrc)}" alt="${escapeHtml(alt)}" loading="lazy" /></div>` +
             `<figcaption class="diagram-caption">${escapeHtml(alt)}</figcaption>` +
           `</figure>`
         );
@@ -744,9 +759,10 @@ function buildSidebarHtml(rootPrefix, activeId) {
       <div class="sidebar-progress-box">
         <div class="sidebar-progress-row">
           <span>Tiến độ học tập</span>
-          <span data-progress-text>1/12 bài (8%)</span>
+          <span data-progress-text>0/12 bài (0%)</span>
         </div>
         <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+        <button type="button" class="reset-progress-btn" id="resetProgressBtn" title="Xóa dữ liệu đã tick để học lại từ đầu">↺ Đặt lại tiến độ (0%)</button>
       </div>
       <div class="sidebar-group">
         <a class="sidebar-link${activeId === 'home' ? ' active' : ''}" href="${rootPrefix}index.html">
@@ -810,6 +826,7 @@ function buildPageShell({
   <link rel="stylesheet" href="${rootPrefix}static/styles.css" />
 </head>
 <body data-root="${rootPrefix}" data-lesson-id="${lessonId}">
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
   <div class="read-progress" id="readProgress"></div>
 
   <header class="topbar">
@@ -834,15 +851,20 @@ function buildPageShell({
       <a class="download-topbar-btn" href="${rootPrefix}downloads/DB-Security-Academy-Offline.zip" download="DB-Security-Academy-Offline.zip" data-offline-download title="Tải trọn bộ web học tập về máy để mở nhanh không cần mạng">
         <span>⬇</span><span class="dl-text">Tải về máy</span>
       </a>
-      <span class="progress-pill" data-progress-pill>✓ 1/12 bài</span>
-      <button type="button" class="icon-btn" id="themeToggle" aria-label="Đổi giao diện Sáng/Tối">☀️</button>
+      <span class="progress-pill" data-progress-pill>✓ 0/12 bài</span>
+      <div class="reader-tools">
+        <button type="button" class="icon-btn" id="fontDecBtn" title="Thu nhỏ cỡ chữ" aria-label="Thu nhỏ cỡ chữ">A−</button>
+        <button type="button" class="icon-btn" id="fontIncBtn" title="Phóng to cỡ chữ" aria-label="Phóng to cỡ chữ">A+</button>
+        <button type="button" class="icon-btn" id="flowToggleBtn" title="Bật/Tắt hiệu ứng Flow SVG" aria-label="Bật hoặc tắt hiệu ứng Flow trên sơ đồ SVG" aria-pressed="true">✨</button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Đổi giao diện Sáng/Tối">☀️</button>
+      </div>
     </div>
   </header>
 
   <div class="app-shell">
     ${buildSidebarHtml(rootPrefix, activeId)}
 
-    <main class="main-wrap${hasToc ? '' : ' no-toc'}">
+    <main id="main-content" class="main-wrap${hasToc ? '' : ' no-toc'}">
       <div class="content-container${wide ? ' wide' : ''}">
         ${contentHtml}
       </div>
@@ -879,12 +901,37 @@ function buildPageShell({
     </div>
   </div>
 
+  <button type="button" class="back-to-top" id="backToTopBtn" title="Lên đầu trang" aria-label="Quay lên đầu trang">↑</button>
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
     onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false });"></script>
+  ${
+    contentHtml.includes('class="mermaid"')
+      ? `<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        darkMode: true,
+        background: '#0f172a',
+        primaryColor: '#172554',
+        primaryTextColor: '#f8fafc',
+        primaryBorderColor: '#38bdf8',
+        secondaryColor: '#064e3b',
+        tertiaryColor: '#2e1065',
+        lineColor: '#38bdf8',
+        fontFamily: 'Inter, Segoe UI, Arial, sans-serif',
+      },
+      flowchart: { curve: 'basis', htmlLabels: true },
+    });
+  </script>`
+      : ''
+  }
   <script src="${rootPrefix}static/search-index.js"></script>
+  ${lessonId ? `<script src="${rootPrefix}static/flow-labs.js"></script>` : ''}
   <script src="${rootPrefix}static/app.js"></script>
 </body>
 </html>`;
@@ -924,31 +971,109 @@ function extractSearchEntries(mdText, urlBase, category, pageTitle, toc) {
   return entries;
 }
 
+function enhanceSvgWithFlowAnimation(svgText) {
+  const pulses = [];
+  let idx = 0;
+
+  // 1. Detect every <line ... marker-end="url(#...)" /> flow arrow
+  for (const m of svgText.matchAll(/<line\b([^>]*marker-end="url\([^"]+\)"[^>]*)\/?>/gi)) {
+    const attrs = m[1];
+    const x1 = Number((attrs.match(/\bx1="([^"]+)"/i) || [])[1]);
+    const y1 = Number((attrs.match(/\by1="([^"]+)"/i) || [])[1]);
+    const x2 = Number((attrs.match(/\bx2="([^"]+)"/i) || [])[1]);
+    const y2 = Number((attrs.match(/\by2="([^"]+)"/i) || [])[1]);
+    if (![x1, y1, x2, y2].every(Number.isFinite)) continue;
+    const dist = Math.hypot(x2 - x1, y2 - y1);
+    if (dist < 18) continue;
+    const stroke = ((attrs.match(/\bstroke="([^"]+)"/i) || [])[1] || '#38bdf8').trim();
+    const dur = Math.min(3.0, Math.max(1.4, dist / 145)).toFixed(2);
+    const begin = ((idx * 0.22) % 1.8).toFixed(2);
+    const pathD = `M ${x1} ${y1} L ${x2} ${y2}`;
+    pulses.push(
+      `  <circle r="3.8" fill="${stroke}" opacity="0.92">` +
+        `<animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${pathD}"/>` +
+      `</circle>` +
+      `<circle r="2" fill="#ffffff" opacity="0.95">` +
+        `<animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${pathD}"/>` +
+      `</circle>`
+    );
+    idx++;
+  }
+
+  // 2. Detect every <path ... marker-end="url(#...)" /> flow arrow
+  for (const m of svgText.matchAll(/<path\b([^>]*marker-end="url\([^"]+\)"[^>]*)\/?>/gi)) {
+    const attrs = m[1];
+    const dMatch = attrs.match(/\bd="([^"]+)"/i);
+    if (!dMatch) continue;
+    const pathD = dMatch[1].trim();
+    const stroke = ((attrs.match(/\bstroke="([^"]+)"/i) || [])[1] || '#38bdf8').trim();
+    const dur = '2.20';
+    const begin = ((idx * 0.24) % 1.9).toFixed(2);
+    pulses.push(
+      `  <circle r="3.8" fill="${stroke}" opacity="0.92">` +
+        `<animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${pathD}"/>` +
+      `</circle>` +
+      `<circle r="2" fill="#ffffff" opacity="0.95">` +
+        `<animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${pathD}"/>` +
+      `</circle>`
+    );
+    idx++;
+  }
+
+  if (pulses.length === 0) return svgText;
+
+  const extraCss = `
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulses { display: none; }
+      }
+  `;
+
+  let enhanced = svgText;
+  if (enhanced.includes('</style>')) {
+    enhanced = enhanced.replace('</style>', `${extraCss}    </style>`);
+  }
+  const group = `\n  <g class="flow-pulses" pointer-events="none">\n${pulses.join('\n')}\n  </g>\n</svg>`;
+  enhanced = enhanced.replace(/<\/svg>\s*$/i, group);
+  return enhanced;
+}
+
 function cleanAndPrepareDist() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(path.join(DIST_DIR, 'lessons'), { recursive: true });
   fs.mkdirSync(path.join(DIST_DIR, 'docs'), { recursive: true });
   fs.mkdirSync(path.join(DIST_DIR, 'assets'), { recursive: true });
+  fs.mkdirSync(path.join(DIST_DIR, 'assets-static'), { recursive: true });
   fs.mkdirSync(path.join(DIST_DIR, 'static'), { recursive: true });
 
   // Copy static assets
   fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(DIST_DIR, 'static', 'styles.css'));
   fs.copyFileSync(path.join(__dirname, 'app.js'), path.join(DIST_DIR, 'static', 'app.js'));
+  fs.copyFileSync(path.join(__dirname, 'flow-labs.js'), path.join(DIST_DIR, 'static', 'flow-labs.js'));
 
-  // Copy all SVG diagrams
+  // Copy all SVG diagrams (animated flow version -> assets/, clean static copy -> assets-static/)
   const svgFiles = fs.readdirSync(ASSETS_SRC);
+  let animatedCount = 0;
   for (const f of svgFiles) {
-    fs.copyFileSync(path.join(ASSETS_SRC, f), path.join(DIST_DIR, 'assets', f));
+    const srcPath = path.join(ASSETS_SRC, f);
+    if (f.endsWith('.svg')) {
+      const rawSvg = fs.readFileSync(srcPath, 'utf8');
+      fs.writeFileSync(path.join(DIST_DIR, 'assets-static', f), rawSvg, 'utf8');
+      const animSvg = enhanceSvgWithFlowAnimation(rawSvg);
+      if (animSvg !== rawSvg) animatedCount++;
+      fs.writeFileSync(path.join(DIST_DIR, 'assets', f), animSvg, 'utf8');
+    } else {
+      fs.copyFileSync(srcPath, path.join(DIST_DIR, 'assets', f));
+    }
   }
 
   // .nojekyll for GitHub Pages
   fs.writeFileSync(path.join(DIST_DIR, '.nojekyll'), '', 'utf8');
-  return svgFiles.length;
+  return { copiedSvgs: svgFiles.length, animatedCount };
 }
 
 function build() {
   const startMs = Date.now();
-  const copiedSvgs = cleanAndPrepareDist();
+  const { copiedSvgs, animatedCount } = cleanAndPrepareDist();
   const searchIndex = [];
   const enrichedLessons = [];
 
@@ -989,6 +1114,8 @@ function build() {
           <span class="meta-chip">🎯 6 tình huống & đáp án tương tác</span>
         </div>
       </section>
+
+      <section id="interactiveFlowLab" class="flow-lab-host" aria-label="Mô phỏng luồng tương tác"></section>
 
       <article class="article-body">
         ${html}
