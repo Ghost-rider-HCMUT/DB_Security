@@ -1524,20 +1524,25 @@ a:hover {
 .lightbox-body {
   flex: 1;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
+}
+
+.lightbox-body.is-zoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
 .lightbox-body img {
-  max-width: none;
-  width: 92vw;
-  max-width: 1320px;
+  max-width: 100%;
+  width: min(94vw, 1320px);
+  height: auto;
   border-radius: 12px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
-  transition: transform 0.15s ease;
-  transform-origin: center center;
+  transition: width 0.16s ease;
 }
 
 /* Responsive Breakpoints */
@@ -1595,6 +1600,45 @@ a:hover {
 }
 
 @media (max-width: 560px) {
+  .topbar {
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .topbar-left {
+    gap: 7px;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 14px;
+    gap: 7px;
+    overflow: hidden;
+  }
+  .brand span:not(.brand-mark) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+  .back-subjects-pill {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .back-subjects-pill .back-label {
+    display: none;
+  }
+  .search-trigger {
+    padding: 0 10px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  .search-trigger .kbd {
+    display: none;
+  }
   .progress-pill,
   .download-topbar-btn .dl-text {
     display: none;
@@ -1602,17 +1646,39 @@ a:hover {
   .download-topbar-btn {
     padding: 0 10px;
   }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
   .hero-card {
-    padding: 20px 18px;
+    padding: 20px 16px;
   }
   .hero-card h1 {
-    font-size: 24px;
+    font-size: 23px;
   }
   .lesson-hero {
-    padding: 18px;
+    padding: 16px;
   }
   .lesson-hero h1 {
-    font-size: 21px;
+    font-size: 20px;
+  }
+  .book-card {
+    padding: 20px 18px;
+  }
+  .book-card h2 {
+    font-size: 19.5px;
+  }
+  .toast-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 76px;
+    max-width: none;
+  }
+  .back-to-top {
+    bottom: 76px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
   }
 }
 
@@ -2282,5 +2348,246 @@ a:hover {
   }
   .topbar-divider {
     display: none;
+  }
+}
+
+/* =========================================================
+   MOBILE EXCELLENCE: INLINE TOC, BOTTOM STUDY BAR, SWIPE FLOW
+   & PRINT STYLES (EXPERT POLISH)
+   ========================================================= */
+/* Mobile & Tablet Inline Collapsible TOC (<1280px) */
+.mobile-toc {
+  display: none;
+  margin: 0 0 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mobile-toc summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-strong);
+  background: var(--bg-hover);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.mobile-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px 12px;
+  border-top: 1px solid var(--border);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.mobile-toc-list li a {
+  display: block;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  color: var(--text);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.mobile-toc-list li.level-3 a {
+  padding-left: 22px;
+  font-size: 12.8px;
+  color: var(--text-muted);
+}
+
+.mobile-toc-list li a:hover {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+@media (max-width: 1280px) {
+  .mobile-toc {
+    display: block;
+  }
+}
+
+/* Flow Lab Mobile Horizontal Scroll so SVG nodes never become unreadable */
+.fl-stage {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fl-stage svg {
+  min-width: 680px;
+  display: block;
+}
+
+.fl-swipe-hint {
+  display: none;
+  font-size: 11.5px;
+  color: #94a3b8;
+  text-align: center;
+  padding: 5px 10px 0;
+}
+
+@media (max-width: 740px) {
+  .fl-swipe-hint {
+    display: block;
+  }
+  .fl-header {
+    padding: 14px 15px 12px;
+  }
+  .fl-title {
+    font-size: 15.5px !important;
+  }
+  .fl-ctrl-btn {
+    min-height: 38px;
+    padding: 7px 12px;
+  }
+  .fl-step-dot {
+    width: 32px;
+    height: 32px;
+  }
+  .fl-footer {
+    padding: 12px 15px 14px;
+  }
+}
+
+/* Table Scroll Affordance on Mobile */
+.table-wrap {
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+[data-theme="light"] .table-wrap tbody tr[style*="rgba(148,163,184"] {
+  background-color: #f8fafc !important;
+}
+
+/* Mobile Sticky Bottom Study Action Bar (Lessons only, <980px) */
+.mobile-study-bar {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .mobile-study-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 940;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-strong);
+  }
+  [data-theme="light"] .mobile-study-bar {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .msb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-strong) !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .msb-btn.msb-done {
+    background: var(--emerald-dim);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: var(--emerald) !important;
+    padding: 6px 14px;
+  }
+  .msb-btn.msb-done.is-done {
+    background: var(--emerald);
+    color: #052e16 !important;
+  }
+  body.has-study-bar .main-wrap {
+    padding-bottom: 96px;
+  }
+  /* Larger comfortable touch targets for lesson checklists & accordions */
+  .article-body summary,
+  .sidebar-link {
+    min-height: 44px;
+  }
+}
+
+/* Mobile PDF Fallback Notice */
+.pdf-mobile-notice {
+  display: none;
+  padding: 14px 16px;
+  background: var(--accent-dim);
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+@media (max-width: 820px) {
+  .pdf-mobile-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pdf-frame-wrap {
+    height: 62vh;
+    min-height: 420px;
+  }
+}
+
+/* Clean Print / Save-as-PDF Styles */
+@media print {
+  .topbar,
+  .sidebar,
+  .sidebar-backdrop,
+  .toc-aside,
+  .mobile-toc,
+  .mobile-study-bar,
+  .read-progress,
+  .back-to-top,
+  .toast-banner,
+  .modal-overlay,
+  .lightbox-overlay,
+  .answers-toolbar,
+  .copy-code-btn,
+  .diagram-zoom-btn,
+  .complete-banner,
+  .prev-next-grid {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11.5pt !important;
+  }
+  .main-wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .content-container {
+    max-width: 100% !important;
+  }
+  .article-body details {
+    break-inside: avoid;
   }
 }

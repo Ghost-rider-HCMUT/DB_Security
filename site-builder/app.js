@@ -184,7 +184,11 @@
       const labelUnit = currentLessonId.startsWith('ccna-') ? 'chương này' : 'bài này';
       document.querySelectorAll('[data-complete-toggle]').forEach((btn) => {
         btn.classList.toggle('is-done', isDone);
-        btn.textContent = isDone ? `✓ Đã hoàn thành ${labelUnit}` : `○ Đánh dấu hoàn thành ${labelUnit}`;
+        if (btn.classList.contains('msb-done')) {
+          btn.textContent = isDone ? '✓ Đã xong' : '○ Hoàn thành';
+        } else {
+          btn.textContent = isDone ? `✓ Đã hoàn thành ${labelUnit}` : `○ Đánh dấu hoàn thành ${labelUnit}`;
+        }
       });
     }
 
@@ -256,6 +260,7 @@
   const pdfFrame = document.getElementById('ccnaPdfFrame');
   const pdfDownloadLink = document.getElementById('ccnaPdfDownload');
   const pdfOpenTabLink = document.getElementById('ccnaPdfOpenTab');
+  const pdfMobileOpen = document.getElementById('ccnaPdfMobileOpen');
   const pdfVolBtns = document.querySelectorAll('[data-pdf-vol]');
   if (pdfFrame && pdfVolBtns.length > 0) {
     const VOL_FILES = {
@@ -270,6 +275,7 @@
         pdfDownloadLink.download = file.split('/').pop();
       }
       if (pdfOpenTabLink) pdfOpenTabLink.href = file;
+      if (pdfMobileOpen) pdfMobileOpen.href = file;
       pdfVolBtns.forEach((b) => b.classList.toggle('active', b.dataset.pdfVol === volKey));
     }
     const hashVol = location.hash.replace('#', '');
@@ -278,6 +284,14 @@
       btn.addEventListener('click', () => selectVol(btn.dataset.pdfVol));
     });
   }
+
+  // Auto-collapse Mobile Inline TOC after selecting a section
+  document.querySelectorAll('.mobile-toc a').forEach((a) => {
+    a.addEventListener('click', () => {
+      const det = a.closest('details.mobile-toc');
+      if (det) det.open = false;
+    });
+  });
 
   // 5. Interactive Checklists (Section 8)
   const checkState = readJson(STORAGE_CHECKS, {});
@@ -328,16 +342,25 @@
     });
   }
 
-  // 8. SVG Lightbox Modal
+  // 8. SVG Lightbox Modal (True width-based zoom so panning never clips top/left edges)
   const lightbox = document.getElementById('lightboxOverlay');
+  const lightboxBody = lightbox ? lightbox.querySelector('.lightbox-body') : null;
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxTitle = document.getElementById('lightboxTitle');
+  const lbZoomResetBtn = document.getElementById('lbZoomReset');
   let zoomScale = 1;
 
   function applyZoom() {
-    if (lightboxImg) {
-      lightboxImg.style.transform = `scale(${zoomScale})`;
+    if (!lightboxImg) return;
+    if (zoomScale <= 1) {
+      lightboxImg.style.width = '';
+      if (lightboxBody) lightboxBody.classList.remove('is-zoomed');
+    } else {
+      const baseW = Math.min(window.innerWidth * 0.94, 1320);
+      lightboxImg.style.width = Math.round(baseW * zoomScale) + 'px';
+      if (lightboxBody) lightboxBody.classList.add('is-zoomed');
     }
+    if (lbZoomResetBtn) lbZoomResetBtn.textContent = Math.round(zoomScale * 100) + '%';
   }
 
   function openLightbox(src, title) {

@@ -965,6 +965,7 @@ function buildPageShell({
   toc = [],
   contentHtml,
   wide = false,
+  studyBar = null,
 }) {
   const isLibrary = book === 'library';
   const hasToc = !isLibrary && toc.length > 0;
@@ -983,6 +984,30 @@ function buildPageShell({
       </aside>`
     : '';
 
+  const mobileTocHtml = hasToc
+    ? `
+      <details class="mobile-toc">
+        <summary><span>📑 Mục lục nhanh (${toc.length} phần)</span><span style="color:var(--accent);font-size:12px;">Bấm để mở ▾</span></summary>
+        <ul class="mobile-toc-list">
+          ${toc
+            .map(
+              (item) =>
+                `<li class="level-${item.level}"><a href="#${item.id}">${escapeHtml(item.text)}</a></li>`
+            )
+            .join('\n')}
+        </ul>
+      </details>`
+    : '';
+
+  const studyBarHtml = studyBar
+    ? `
+      <nav class="mobile-study-bar" aria-label="Điều hướng nhanh bài học">
+        <a class="msb-btn" href="${studyBar.prevHref}">← ${escapeHtml(studyBar.prevLabel)}</a>
+        <button type="button" class="msb-btn msb-done" data-complete-toggle>○ Hoàn thành</button>
+        <a class="msb-btn" href="${studyBar.nextHref}">${escapeHtml(studyBar.nextLabel)} →</a>
+      </nav>`
+    : '';
+
   // Clean, focused Topbar tailored to the current view
   let topbarLeftHtml = '';
   let topbarRightExtra = '';
@@ -999,7 +1024,7 @@ function buildPageShell({
   } else if (book === 'ccna') {
     topbarLeftHtml = `
       <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Mở menu môn học">☰</button>
-      <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về danh sách chọn môn">← Đổi môn</a>
+      <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về danh sách chọn môn">←<span class="back-label"> Đổi môn</span></a>
       <span class="topbar-divider"></span>
       <a class="brand" href="${rootPrefix}ccna/index.html">
         <span class="brand-mark" style="background:linear-gradient(135deg,#0284c7,#6366f1);">CC</span>
@@ -1015,7 +1040,7 @@ function buildPageShell({
   } else {
     topbarLeftHtml = `
       <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Mở menu môn học">☰</button>
-      <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về danh sách chọn môn">← Đổi môn</a>
+      <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về danh sách chọn môn">←<span class="back-label"> Đổi môn</span></a>
       <span class="topbar-divider"></span>
       <a class="brand" href="${rootPrefix}imperva.html">
         <span class="brand-mark" style="background:linear-gradient(135deg,#059669,#0284c7);">DB</span>
@@ -1057,7 +1082,7 @@ function buildPageShell({
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="${rootPrefix}static/styles.css" />
 </head>
-<body data-root="${rootPrefix}" data-lesson-id="${lessonId}" data-book="${book}">
+<body data-root="${rootPrefix}" data-lesson-id="${lessonId}" data-book="${book}" class="${studyBar ? 'has-study-bar' : ''}">
   <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
   <div class="read-progress" id="readProgress"></div>
 
@@ -1080,12 +1105,15 @@ function buildPageShell({
 
     <main id="main-content" class="${mainClass}">
       <div class="${containerClass}">
+        ${mobileTocHtml}
         ${contentHtml}
       </div>
     </main>
 
     ${tocHtml}
   </div>
+
+  ${studyBarHtml}
 
   <!-- Global Search Modal -->
   <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm">
@@ -1397,6 +1425,12 @@ function build() {
       lessonId: meta.id,
       toc,
       contentHtml: lessonHtml,
+      studyBar: {
+        prevHref: prev ? `./${prev.file.replace(/\.md$/, '.html')}` : '../imperva.html',
+        prevLabel: prev ? `Bài ${prev.num}` : 'Tổng quan',
+        nextHref: next ? `./${next.file.replace(/\.md$/, '.html')}` : '../docs/tu-dien.html',
+        nextLabel: next ? `Bài ${next.num}` : 'Từ điển',
+      },
     });
 
     fs.writeFileSync(path.join(DIST_DIR, 'lessons', outHtmlName), pageHtml, 'utf8');
@@ -1556,6 +1590,12 @@ function build() {
       lessonId: meta.id,
       toc,
       contentHtml: chapterHtml,
+      studyBar: {
+        prevHref: prev ? `./${prev.file.replace(/\.md$/, '.html')}` : './index.html',
+        prevLabel: prev ? `Ch. ${prev.num}` : 'Tổng quan',
+        nextHref: next ? `./${next.file.replace(/\.md$/, '.html')}` : './reader.html',
+        nextLabel: next ? `Ch. ${next.num}` : 'Đọc PDF',
+      },
     });
 
     fs.writeFileSync(path.join(DIST_DIR, 'ccna', outHtmlName), pageHtml, 'utf8');
@@ -1592,6 +1632,10 @@ function build() {
           <a id="ccnaPdfOpenTab" class="btn btn-secondary" href="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" target="_blank" rel="noopener noreferrer" style="padding:7px 12px;font-size:12.8px;">↗ Mở toàn màn hình</a>
           <a id="ccnaPdfDownload" class="btn btn-primary" href="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" download="CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" style="padding:7px 12px;font-size:12.8px;">⬇ Tải PDF này</a>
         </div>
+      </div>
+      <div class="pdf-mobile-notice">
+        <span>📱 <strong>Đang dùng điện thoại?</strong> Trình duyệt mobile mở PDF mượt nhất khi bật toàn màn hình:</span>
+        <a id="ccnaPdfMobileOpen" class="btn btn-primary" href="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" target="_blank" rel="noopener noreferrer" style="padding:7px 12px;font-size:12.5px;">↗ Mở PDF bằng app máy</a>
       </div>
       <div class="pdf-frame-wrap">
         <iframe id="ccnaPdfFrame" src="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" title="CCNA 200-301 Official Cert Guide PDF Reader"></iframe>

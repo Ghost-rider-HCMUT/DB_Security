@@ -1260,6 +1260,7 @@
               ${packetAnim}
             </svg>
           </div>
+          <div class="fl-swipe-hint">← Vuốt ngang sơ đồ để xem rõ toàn bộ luồng →</div>
 
           <div class="fl-footer">
             <div class="fl-step-info">
