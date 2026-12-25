@@ -317,6 +317,10 @@
 
   async function loadSearchIndex() {
     if (searchIndex) return searchIndex;
+    if (Array.isArray(window.DBSEC_SEARCH_INDEX) && window.DBSEC_SEARCH_INDEX.length > 0) {
+      searchIndex = window.DBSEC_SEARCH_INDEX;
+      return searchIndex;
+    }
     try {
       const res = await fetch(rootPath + 'search-index.json');
       searchIndex = await res.json();
@@ -413,4 +417,53 @@
       closeSidebar();
     }
   });
+
+  // 12. Toast helper & Download Offline feedback
+  const toastEl = document.getElementById('toastBanner');
+  let toastTimer = null;
+  function showToast(htmlMsg, duration = 6000) {
+    if (!toastEl) return;
+    toastEl.innerHTML = htmlMsg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
+  }
+
+  document.querySelectorAll('[data-offline-download]').forEach((el) => {
+    el.addEventListener('click', () => {
+      showToast(
+        '<strong>⬇ Đang tải DB-Security-Academy-Offline.zip</strong><br/>Giải nén xong bạn mở thẳng file <code>index.html</code> là học ngay không cần mạng (đủ 12 bài, 43 sơ đồ SVG &amp; Tìm kiếm <code>Ctrl+K</code>)!'
+      );
+    });
+  });
+
+  // 13. PWA Install App button & Service Worker (for instant desktop launch)
+  let deferredInstallPrompt = null;
+  const installBtns = document.querySelectorAll('[data-pwa-install]');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtns.forEach((btn) => {
+      btn.style.display = 'inline-flex';
+    });
+  });
+
+  installBtns.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('<strong>✅ Đã cài DB Security Academy ra Desktop!</strong><br/>Lần sau bạn mở thẳng từ biểu tượng ngoài màn hình.');
+      }
+      deferredInstallPrompt = null;
+      installBtns.forEach((b) => (b.style.display = 'none'));
+    });
+  });
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(rootPath + 'sw.js').catch(() => {});
+    });
+  }
 })();
