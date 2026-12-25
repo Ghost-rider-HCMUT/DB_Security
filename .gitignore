@@ -1,0 +1,7 @@
+# Generated static learning site (built automatically by GitHub Actions)
+dist/
+
+# Dependencies & OS files
+node_modules/
+.DS_Store
+Thumbs.db
