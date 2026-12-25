@@ -225,12 +225,22 @@
   const resetProgressBtn = document.getElementById('resetProgressBtn');
   if (resetProgressBtn) {
     resetProgressBtn.addEventListener('click', () => {
-      if (!confirm('Đặt lại toàn bộ tiến độ học tập (Imperva + CCNA) và checklist về 0%?')) return;
+      const isCcna = currentBook === 'ccna';
+      const subjectName = isCcna ? 'CCNA 200-301' : 'Imperva DB Security';
+      const prefix = isCcna ? 'ccna-' : 'bai-';
+      if (!confirm(`Đặt lại tiến độ và checklist của riêng môn "${subjectName}" về 0%? (Môn kia vẫn giữ nguyên)`)) return;
+      const doneSet = getCompletedSet();
+      Array.from(doneSet).forEach((id) => {
+        if (id.startsWith(prefix)) doneSet.delete(id);
+      });
+      saveCompletedSet(doneSet);
+      const checks = readJson(STORAGE_CHECKS, {});
+      Object.keys(checks).forEach((k) => {
+        if (k.startsWith(prefix)) delete checks[k];
+      });
+      writeJson(STORAGE_CHECKS, checks);
       try {
-        localStorage.removeItem(STORAGE_DONE);
-        localStorage.removeItem(STORAGE_CHECKS);
-        localStorage.removeItem(STORAGE_LAST_IMPERVA);
-        localStorage.removeItem(STORAGE_LAST_CCNA);
+        localStorage.removeItem(isCcna ? STORAGE_LAST_CCNA : STORAGE_LAST_IMPERVA);
       } catch {}
       document.querySelectorAll('.task-item input[type="checkbox"]').forEach((cb) => {
         cb.checked = false;
@@ -436,16 +446,36 @@
     return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  let searchScope = currentBook === 'library' ? 'all' : currentBook;
+  const scopeBtns = document.querySelectorAll('[data-search-scope]');
+  function syncScopeBtns() {
+    scopeBtns.forEach((b) => b.classList.toggle('active', b.dataset.searchScope === searchScope));
+  }
+  syncScopeBtns();
+  scopeBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      searchScope = b.dataset.searchScope;
+      syncScopeBtns();
+      if (searchInput) runSearch(searchInput.value);
+    });
+  });
+
   async function runSearch(query) {
     const data = await loadSearchIndex();
     const q = query.trim().toLowerCase();
     if (!q) {
-      searchResults.innerHTML = '<div class="search-empty">Gõ từ khóa bất kỳ (vd: <code>TLS 1.3</code>, <code>UUT</code>, <code>SPAN</code>, <code>X6530</code>, <code>CEF</code>, <code>pgaudit</code>, <code>Bypass NIC</code>)...</div>';
+      const hint = searchScope === 'ccna'
+        ? 'Gõ từ khóa CCNA (vd: <code>OSPF</code>, <code>VLAN</code>, <code>ACL</code>, <code>VLSM</code>, <code>DAI</code>, <code>HSRP</code>, <code>Ansible</code>)...'
+        : searchScope === 'imperva'
+        ? 'Gõ từ khóa Imperva (vd: <code>TLS 1.3</code>, <code>UUT</code>, <code>SPAN</code>, <code>X6530</code>, <code>CEF</code>, <code>pgaudit</code>)...'
+        : 'Gõ từ khóa bất kỳ trong cả 2 môn (vd: <code>OSPF</code>, <code>ACL</code>, <code>TLS 1.3</code>, <code>UUT</code>, <code>VLAN</code>)...';
+      searchResults.innerHTML = `<div class="search-empty">${hint}</div>`;
       return;
     }
     const tokens = q.split(/\s+/).filter(Boolean);
     const scored = [];
     for (const item of data) {
+      if (searchScope !== 'all' && item.book && item.book !== searchScope) continue;
       const titleLow = item.title.toLowerCase();
       const textLow = item.text.toLowerCase();
       let score = 0;
