@@ -1027,13 +1027,9 @@ function buildPageShell({
       <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về danh sách chọn môn">←<span class="back-label"> Đổi môn</span></a>
       <span class="topbar-divider"></span>
       <a class="brand" href="${rootPrefix}ccna/index.html">
-        <span class="brand-mark" style="background:linear-gradient(135deg,#0284c7,#6366f1);">CC</span>
+        <span class="brand-mark" style="background:#0284c7;">CC</span>
         <span>Cisco CCNA 200-301</span>
       </a>
-      <nav class="topbar-nav">
-        <a href="${rootPrefix}ccna/index.html" class="${activeId === 'ccna-home' || activeId.startsWith('ccna-0') || activeId === 'ccna-10' ? 'active' : ''}">10 Chương</a>
-        <a href="${rootPrefix}ccna/reader.html" class="${activeId === 'ccna-reader' ? 'active' : ''}">📕 Sách PDF gốc</a>
-      </nav>
     `;
     topbarRightExtra = `<span class="progress-pill" data-progress-pill>✓ 0/10 chương</span>`;
     searchPlaceholder = 'Tìm trong CCNA (OSPF, VLAN, VLSM, ACL...)';
@@ -1043,14 +1039,9 @@ function buildPageShell({
       <a class="back-subjects-pill" href="${rootPrefix}index.html" title="Quay về danh sách chọn môn">←<span class="back-label"> Đổi môn</span></a>
       <span class="topbar-divider"></span>
       <a class="brand" href="${rootPrefix}imperva.html">
-        <span class="brand-mark" style="background:linear-gradient(135deg,#059669,#0284c7);">DB</span>
+        <span class="brand-mark" style="background:#059669;">DB</span>
         <span>Imperva DB Security</span>
       </a>
-      <nav class="topbar-nav">
-        <a href="${rootPrefix}imperva.html" class="${activeNav === 'imperva' && !DOCS_META.some((d) => d.id === activeId) ? 'active' : ''}">12 Bài học</a>
-        <a href="${rootPrefix}docs/tu-dien.html" class="${activeNav === 'glossary' ? 'active' : ''}">Từ điển 123 từ</a>
-        <a href="${rootPrefix}docs/tong-hop-doc-nhanh.html" class="${DOCS_META.some((d) => d.id === activeId && !d.isGlossary) ? 'active' : ''}">Tài liệu hãng</a>
-      </nav>
     `;
     topbarRightExtra = `<span class="progress-pill" data-progress-pill>✓ 0/12 bài</span>`;
     searchPlaceholder = 'Tìm trong Imperva (TLS 1.3, UUT, X6530...)';
@@ -2005,7 +1996,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('.zip') || url.pathname.endsWith('.pdf')) return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
