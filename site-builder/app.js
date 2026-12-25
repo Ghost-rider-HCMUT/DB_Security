@@ -2,10 +2,11 @@
   const STORAGE_DONE = 'dbsec_completed_lessons_v2';
   const STORAGE_CHECKS = 'dbsec_checklist_v2';
   const STORAGE_THEME = 'dbsec_theme_v1';
-  const STORAGE_LAST = 'dbsec_last_lesson_v1';
+  const STORAGE_LAST_IMPERVA = 'dbsec_last_imperva_v1';
+  const STORAGE_LAST_CCNA = 'dbsec_last_ccna_v1';
   const STORAGE_FONT = 'dbsec_font_size_v1';
   const STORAGE_FLOW = 'dbsec_svg_flow_v1';
-  const TOTAL_LESSONS = 12;
+  const BOOK_TOTALS = { imperva: 12, ccna: 10 };
 
   // Clear legacy v1 pre-seeded completion key so Lesson 1 starts cleanly unchecked
   try {
@@ -15,6 +16,7 @@
 
   const rootPath = document.body.dataset.root || './';
   const currentLessonId = document.body.dataset.lessonId || '';
+  const currentBook = document.body.dataset.book || 'imperva';
 
   function readJson(key, fallback) {
     try {
@@ -79,9 +81,13 @@
     }, { passive: true });
   }
 
-  // 4. Completed lessons tracking
+  // 4. Completed lessons tracking (Dual-Book: Imperva 12 + CCNA 10)
   if (currentLessonId) {
-    localStorage.setItem(STORAGE_LAST, currentLessonId);
+    if (currentLessonId.startsWith('ccna-')) {
+      localStorage.setItem(STORAGE_LAST_CCNA, currentLessonId);
+    } else if (currentLessonId.startsWith('bai-')) {
+      localStorage.setItem(STORAGE_LAST_IMPERVA, currentLessonId);
+    }
   }
 
   function getCompletedSet() {
@@ -93,19 +99,60 @@
     writeJson(STORAGE_DONE, Array.from(set));
   }
 
+  function getBookStats(doneSet, book) {
+    const prefix = book === 'ccna' ? 'ccna-' : 'bai-';
+    const total = BOOK_TOTALS[book] || 12;
+    let count = 0;
+    doneSet.forEach((id) => {
+      if (id.startsWith(prefix)) count++;
+    });
+    const pct = Math.round((count / total) * 100);
+    const unit = book === 'ccna' ? 'chương' : 'bài';
+    return { count, total, pct, unit };
+  }
+
   function renderCompletionUI() {
     const doneSet = getCompletedSet();
-    const count = doneSet.size;
-    const pct = Math.round((count / TOTAL_LESSONS) * 100);
+    const imp = getBookStats(doneSet, 'imperva');
+    const ccna = getBookStats(doneSet, 'ccna');
+    const activeStats = currentBook === 'ccna' ? ccna : imp;
+    const totalAll = imp.total + ccna.total;
+    const doneAll = imp.count + ccna.count;
 
+    // Book-specific progress widgets (on Home Library cards & Sidebar)
+    document.querySelectorAll('[data-book-progress-text]').forEach((el) => {
+      const b = el.dataset.bookProgressText;
+      const st = b === 'ccna' ? ccna : imp;
+      el.textContent = `${st.count}/${st.total} ${st.unit} (${st.pct}%)`;
+    });
+    document.querySelectorAll('[data-book-progress-fill]').forEach((el) => {
+      const b = el.dataset.bookProgressFill;
+      const st = b === 'ccna' ? ccna : imp;
+      el.style.width = st.pct + '%';
+    });
+
+    // Current-book sidebar & topbar pills
     document.querySelectorAll('[data-progress-text]').forEach((el) => {
-      el.textContent = `${count}/${TOTAL_LESSONS} bài (${pct}%)`;
+      if (currentBook === 'library') {
+        const pctAll = Math.round((doneAll / totalAll) * 100);
+        el.textContent = `${doneAll}/${totalAll} bài (${pctAll}%)`;
+      } else {
+        el.textContent = `${activeStats.count}/${activeStats.total} ${activeStats.unit} (${activeStats.pct}%)`;
+      }
     });
     document.querySelectorAll('[data-progress-pill]').forEach((el) => {
-      el.textContent = `✓ ${count}/${TOTAL_LESSONS} bài`;
+      if (currentBook === 'library') {
+        el.textContent = `✓ ${doneAll}/${totalAll} tổng`;
+      } else {
+        el.textContent = `✓ ${activeStats.count}/${activeStats.total} ${activeStats.unit}`;
+      }
     });
     document.querySelectorAll('[data-progress-fill]').forEach((el) => {
-      el.style.width = pct + '%';
+      if (currentBook === 'library') {
+        el.style.width = Math.round((doneAll / totalAll) * 100) + '%';
+      } else {
+        el.style.width = activeStats.pct + '%';
+      }
     });
 
     document.querySelectorAll('.sidebar-link[data-lesson-id]').forEach((link) => {
@@ -134,27 +181,29 @@
 
     if (currentLessonId) {
       const isDone = doneSet.has(currentLessonId);
+      const labelUnit = currentLessonId.startsWith('ccna-') ? 'chương này' : 'bài này';
       document.querySelectorAll('[data-complete-toggle]').forEach((btn) => {
         btn.classList.toggle('is-done', isDone);
-        btn.textContent = isDone ? '✓ Đã hoàn thành bài này' : '○ Đánh dấu hoàn thành bài này';
+        btn.textContent = isDone ? `✓ Đã hoàn thành ${labelUnit}` : `○ Đánh dấu hoàn thành ${labelUnit}`;
       });
     }
 
-    // Smart "Continue learning" button on home page
+    // Smart "Continue learning" button on Imperva or CCNA Hub
     const continueBtn = document.getElementById('continueLearningBtn');
     if (continueBtn) {
-      const lastId = localStorage.getItem(STORAGE_LAST);
-      let targetCard = null;
-      if (lastId) {
-        targetCard = document.querySelector(`.lesson-card[data-lesson-id="${lastId}"]`);
-      }
+      const isCcna = currentBook === 'ccna';
+      const lastId = localStorage.getItem(isCcna ? STORAGE_LAST_CCNA : STORAGE_LAST_IMPERVA);
+      let targetCard = lastId ? document.querySelector(`.lesson-card[data-lesson-id="${lastId}"]`) : null;
       if (!targetCard) {
-        targetCard = document.querySelector('.lesson-card:not(.completed)') || document.querySelector('.lesson-card');
+        targetCard = document.querySelector('.lesson-card[data-lesson-id]:not(.completed)') || document.querySelector('.lesson-card[data-lesson-id]');
       }
       if (targetCard) {
         continueBtn.href = targetCard.getAttribute('href');
         const num = targetCard.dataset.lessonNum || '1';
-        continueBtn.textContent = `▶ Tiếp tục học Bài ${num}`;
+        const hasHistory = !!lastId || (isCcna ? ccna.count > 0 : imp.count > 0);
+        const verb = hasHistory ? 'Tiếp tục học' : 'Bắt đầu học';
+        const unitLabel = isCcna ? 'Chương' : 'Bài';
+        continueBtn.textContent = `▶ ${verb} ${unitLabel} ${num}`;
       }
     }
   }
@@ -176,11 +225,12 @@
   const resetProgressBtn = document.getElementById('resetProgressBtn');
   if (resetProgressBtn) {
     resetProgressBtn.addEventListener('click', () => {
-      if (!confirm('Đặt lại toàn bộ tiến độ 12 bài học và checklist về 0%?')) return;
+      if (!confirm('Đặt lại toàn bộ tiến độ học tập (Imperva + CCNA) và checklist về 0%?')) return;
       try {
         localStorage.removeItem(STORAGE_DONE);
         localStorage.removeItem(STORAGE_CHECKS);
-        localStorage.removeItem(STORAGE_LAST);
+        localStorage.removeItem(STORAGE_LAST_IMPERVA);
+        localStorage.removeItem(STORAGE_LAST_CCNA);
       } catch {}
       document.querySelectorAll('.task-item input[type="checkbox"]').forEach((cb) => {
         cb.checked = false;
@@ -191,6 +241,33 @@
   }
 
   renderCompletionUI();
+
+  // 4b. Dual-Volume CCNA PDF Reader Switcher (on ccna/reader.html)
+  const pdfFrame = document.getElementById('ccnaPdfFrame');
+  const pdfDownloadLink = document.getElementById('ccnaPdfDownload');
+  const pdfOpenTabLink = document.getElementById('ccnaPdfOpenTab');
+  const pdfVolBtns = document.querySelectorAll('[data-pdf-vol]');
+  if (pdfFrame && pdfVolBtns.length > 0) {
+    const VOL_FILES = {
+      vol1: './pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf',
+      vol2: './pdf/CCNA-200-301-Official-Cert-Guide-Volume-2.pdf',
+    };
+    function selectVol(volKey) {
+      const file = VOL_FILES[volKey] || VOL_FILES.vol1;
+      pdfFrame.src = file;
+      if (pdfDownloadLink) {
+        pdfDownloadLink.href = file;
+        pdfDownloadLink.download = file.split('/').pop();
+      }
+      if (pdfOpenTabLink) pdfOpenTabLink.href = file;
+      pdfVolBtns.forEach((b) => b.classList.toggle('active', b.dataset.pdfVol === volKey));
+    }
+    const hashVol = location.hash.replace('#', '');
+    if (hashVol === 'vol2') selectVol('vol2');
+    pdfVolBtns.forEach((btn) => {
+      btn.addEventListener('click', () => selectVol(btn.dataset.pdfVol));
+    });
+  }
 
   // 5. Interactive Checklists (Section 8)
   const checkState = readJson(STORAGE_CHECKS, {});

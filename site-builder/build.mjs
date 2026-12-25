@@ -7,10 +7,114 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const LESSONS_DIR = path.join(ROOT_DIR, 'lessons');
+const CCNA_LESSONS_DIR = path.join(ROOT_DIR, 'ccna-lessons');
+const CCNA_PDF_SRC = path.join(ROOT_DIR, 'CCNA');
 const ASSETS_SRC = path.join(LESSONS_DIR, 'assets');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 const GITHUB_REPO_BLOB = 'https://github.com/Ghost-rider-HCMUT/DB_Security/blob/master/';
+
+const CCNA_VOLUMES = [
+  {
+    id: 'ccna-vol-1',
+    tag: 'VOLUME 1 · TẬP 1',
+    title: 'Nền tảng Mạng, Switching, VLAN/STP, IPv4/IPv6 & OSPF',
+    desc: 'Toàn bộ cốt lõi CCNA 200-301 Official Cert Guide Volume 1 (Wendell Odom): TCP/IP, Ethernet, Cisco IOS CLI, VLAN 802.1Q, RSTP, EtherChannel, Subnetting/VLSM, OSPF, IPv6 và Wireless LAN.',
+    pdfFile: 'CCNA-200-301-Official-Cert-Guide-Volume-1.pdf',
+    chapters: [1, 2, 3, 4, 5],
+  },
+  {
+    id: 'ccna-vol-2',
+    tag: 'VOLUME 2 · TẬP 2',
+    title: 'ACL, Bảo mật Layer 2, IP Services, Kiến trúc & Automation',
+    desc: 'Toàn bộ cốt lõi CCNA 200-301 Official Cert Guide Volume 2: Standard/Extended ACLs, SSH/AAA, Port Security, DHCP Snooping, DAI, NAT/PAT, HSRP, NTP/Syslog/SNMP/QoS, Spine–Leaf & SDN/Ansible.',
+    pdfFile: 'CCNA-200-301-Official-Cert-Guide-Volume-2.pdf',
+    chapters: [6, 7, 8, 9, 10],
+  },
+];
+
+const CCNA_META = [
+  {
+    num: 1,
+    id: 'ccna-01',
+    vol: 1,
+    file: 'ccna-01-nen-tang-mang-ethernet-cli.md',
+    shortTitle: 'TCP/IP, Ethernet LAN & Cisco IOS CLI',
+    summary: 'Encapsulation 5/7 tầng, cáp đồng/quang SR–LR, Switch Learning/Flooding/Forwarding và bộ lệnh cấu hình Cisco IOS cơ bản.',
+  },
+  {
+    num: 2,
+    id: 'ccna-02',
+    vol: 1,
+    file: 'ccna-02-vlan-trunk-stp-etherchannel.md',
+    shortTitle: 'VLAN 802.1Q, Trunk, STP/RSTP & LACP',
+    summary: 'Phân tách Broadcast Domain, Native VLAN, 3 bước bầu chọn Root Bridge STP/RSTP, PortFast/BPDU Guard và EtherChannel LACP.',
+  },
+  {
+    num: 3,
+    id: 'ccna-03',
+    vol: 1,
+    file: 'ccna-03-ipv4-subnetting-vlsm.md',
+    shortTitle: 'IPv4 Subnetting (Magic Number) & VLSM',
+    summary: 'Dải Private RFC 1918, chia subnet nhẩm trong 15 giây từ /24 đến /30 và thiết kế VLSM tối ưu không trùng lặp IP.',
+  },
+  {
+    num: 4,
+    id: 'ccna-04',
+    vol: 1,
+    file: 'ccna-04-ipv4-routing-intervlan-ospf.md',
+    shortTitle: 'IPv4 Routing, Inter-VLAN SVI & OSPF',
+    summary: 'Longest Prefix Match vs Administrative Distance, Core Switch L3 SVI, Floating Static Route và OSPFv2 Single-Area (DR/BDR, Cost).',
+  },
+  {
+    num: 5,
+    id: 'ccna-05',
+    vol: 1,
+    file: 'ccna-05-ipv6-va-wireless-lan.md',
+    shortTitle: 'IPv6 Addressing/NDP & Wireless (WLC)',
+    summary: 'Rút gọn IPv6 128-bit, GUA/ULA/Link-Local, SLAAC/EUI-64, kiến trúc Wi-Fi Split-MAC CAPWAP (5246/5247) & WPA3-Enterprise.',
+  },
+  {
+    num: 6,
+    id: 'ccna-06',
+    vol: 2,
+    file: 'ccna-06-ipv4-access-control-lists.md',
+    shortTitle: 'IPv4 Access Control Lists (ACLs)',
+    summary: 'Wildcard Mask, cơ chế duyệt Top-Down & Implicit Deny Any, vị trí đặt Standard vs Extended ACL và lọc truy cập DB Zone.',
+  },
+  {
+    num: 7,
+    id: 'ccna-07',
+    vol: 2,
+    file: 'ccna-07-device-hardening-va-l2-security.md',
+    shortTitle: 'SSHv2/AAA & L2 Security (Snooping/DAI)',
+    summary: 'Gia cố thiết bị SSHv2, TACACS+ vs RADIUS, Switch Port Security (Shutdown/Restrict/Protect), DHCP Snooping & DAI chống MITM.',
+  },
+  {
+    num: 8,
+    id: 'ccna-08',
+    vol: 2,
+    file: 'ccna-08-ip-services-nat-ntp-syslog-snmp-qos.md',
+    shortTitle: 'NAT/PAT, HSRP, NTP, Syslog, SNMP & QoS',
+    summary: '4 địa chỉ NAT, PAT Overload, HSRP Active–Standby VIP, NTP Stratum, 8 mức Syslog Severity, SNMPv3 AuthPriv & QoS DSCP/EF.',
+  },
+  {
+    num: 9,
+    id: 'ccna-09',
+    vol: 2,
+    file: 'ccna-09-kien-truc-mang-wan-cloud.md',
+    shortTitle: 'Kiến trúc 3-Tier, Spine–Leaf, WAN & Cloud',
+    summary: 'Campus 3-Tier vs Collapsed Core, Data Center Spine–Leaf 2-Hop ECMP, MPLS/IPsec VPN và mô hình Cloud IaaS/PaaS/SaaS.',
+  },
+  {
+    num: 10,
+    id: 'ccna-10',
+    vol: 2,
+    file: 'ccna-10-network-automation-sdn-api-ansible.md',
+    shortTitle: 'SDN, REST API, JSON & Ansible',
+    summary: 'Data/Control/Management Plane, Cisco DNA Center (NBI/SBI), đọc JSON & REST CRUD, so sánh Ansible vs Puppet vs Chef.',
+  },
+];
 
 const PARTS = [
   {
@@ -184,7 +288,7 @@ const DOCS_META = [
 
 // Map any original file name or relative path to target site path (relative to site root)
 const FILE_ROUTE_MAP = new Map([
-  ['01-LO-TRINH-HOC-FULL.md', 'index.html'],
+  ['01-LO-TRINH-HOC-FULL.md', 'imperva.html'],
   ['02-TU-DIEN-KHAI-NIEM-THUONG-GAP.md', 'docs/tu-dien.html'],
   ['00-TONG-HOP-DOC-NHANH-IMPERVA.md', 'docs/tong-hop-doc-nhanh.html'],
   ['DBF-Overview-MTVNHCM-Aug2023-VI.md', 'docs/dbf-overview-2023.html'],
@@ -722,52 +826,141 @@ function parseList(lines, startIdx, rootPrefix, pageSlug, nextTaskId) {
   return { html: `<${tag}${cls}>\n${itemsHtml}\n</${tag}>`, nextIndex: i };
 }
 
-function buildSidebarHtml(rootPrefix, activeId) {
-  const partsHtml = PARTS.map((part) => {
-    const items = part.lessons
-      .map((num) => {
-        const l = LESSON_META.find((x) => x.num === num);
-        const href = `${rootPrefix}lessons/${l.file.replace(/\.md$/, '.html')}`;
-        const activeCls = activeId === l.id ? ' active' : '';
-        return `
-          <a class="sidebar-link${activeCls}" href="${href}" data-lesson-id="${l.id}" data-lesson-num="${l.num}">
-            <span class="lesson-dot">${l.num}</span>
-            <span>Bài ${l.num}: ${escapeHtml(l.shortTitle)}</span>
-          </a>`;
-      })
-      .join('');
-    return `
+function buildSidebarHtml(rootPrefix, activeId, book = 'imperva') {
+  const switcherHtml = `
+    <div class="book-switcher" role="navigation" aria-label="Chuyển đổi cuốn sách">
+      <a class="book-switch-tab${book === 'imperva' ? ' active' : ''}" href="${rootPrefix}imperva.html">🛡️ Imperva</a>
+      <a class="book-switch-tab${book === 'ccna' ? ' active' : ''}" href="${rootPrefix}ccna/index.html">🌐 CCNA</a>
+    </div>
+  `;
+
+  let navBodyHtml = '';
+  let progressLabel = 'Tiến độ học tập';
+  let progressInit = '0/12 bài (0%)';
+
+  if (book === 'ccna') {
+    progressLabel = 'Tiến độ CCNA 200-301';
+    progressInit = '0/10 chương (0%)';
+    const volHtml = CCNA_VOLUMES.map((vol) => {
+      const items = vol.chapters
+        .map((num) => {
+          const c = CCNA_META.find((x) => x.num === num);
+          const href = `${rootPrefix}ccna/${c.file.replace(/\.md$/, '.html')}`;
+          const activeCls = activeId === c.id ? ' active' : '';
+          return `
+            <a class="sidebar-link${activeCls}" href="${href}" data-lesson-id="${c.id}" data-lesson-num="${c.num}">
+              <span class="lesson-dot">${c.num}</span>
+              <span>Chương ${c.num}: ${escapeHtml(c.shortTitle)}</span>
+            </a>`;
+        })
+        .join('');
+      return `
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">${vol.tag}</div>
+          ${items}
+        </div>`;
+    }).join('');
+
+    navBodyHtml = `
       <div class="sidebar-group">
-        <div class="sidebar-group-title">${part.tag} · ${escapeHtml(part.title)}</div>
-        ${items}
-      </div>`;
-  }).join('');
-
-  const docsHtml = DOCS_META.map((d) => {
-    const href = `${rootPrefix}docs/${d.outSlug}`;
-    const activeCls = activeId === d.id ? ' active' : '';
-    const icon = d.isGlossary ? '📖' : '📄';
-    return `
-      <a class="sidebar-link${activeCls}" href="${href}">
-        <span class="lesson-dot">${icon}</span>
-        <span>${escapeHtml(d.shortTitle)}</span>
-      </a>`;
-  }).join('');
-
-  return `
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-progress-box">
-        <div class="sidebar-progress-row">
-          <span>Tiến độ học tập</span>
-          <span data-progress-text>0/12 bài (0%)</span>
-        </div>
-        <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
-        <button type="button" class="reset-progress-btn" id="resetProgressBtn" title="Xóa dữ liệu đã tick để học lại từ đầu">↺ Đặt lại tiến độ (0%)</button>
+        <a class="sidebar-link${activeId === 'ccna-home' ? ' active' : ''}" href="${rootPrefix}ccna/index.html">
+          <span class="lesson-dot">🌐</span>
+          <span>Tổng quan CCNA (10 Chương)</span>
+        </a>
+        <a class="sidebar-link${activeId === 'ccna-reader' ? ' active' : ''}" href="${rootPrefix}ccna/reader.html">
+          <span class="lesson-dot">📕</span>
+          <span>Đọc sách PDF gốc (Vol 1 &amp; 2)</span>
+        </a>
+      </div>
+      ${volHtml}
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">TẢI SÁCH GỐC PDF</div>
+        <a class="sidebar-link" href="${rootPrefix}ccna/pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" download>
+          <span class="lesson-dot">⬇</span>
+          <span>CCNA Vol 1 PDF (19.2 MB)</span>
+        </a>
+        <a class="sidebar-link" href="${rootPrefix}ccna/pdf/CCNA-200-301-Official-Cert-Guide-Volume-2.pdf" download>
+          <span class="lesson-dot">⬇</span>
+          <span>CCNA Vol 2 PDF (22.5 MB)</span>
+        </a>
+      </div>
+    `;
+  } else if (book === 'library') {
+    progressLabel = 'Tiến độ toàn Thư viện';
+    progressInit = '0/22 bài (0%)';
+    navBodyHtml = `
+      <div class="sidebar-group">
+        <a class="sidebar-link active" href="${rootPrefix}index.html">
+          <span class="lesson-dot">🏠</span>
+          <span>Thư viện 2 Cuốn sách</span>
+        </a>
       </div>
       <div class="sidebar-group">
-        <a class="sidebar-link${activeId === 'home' ? ' active' : ''}" href="${rootPrefix}index.html">
-          <span class="lesson-dot">🏠</span>
-          <span>Lộ trình tổng quan (12 Bài)</span>
+        <div class="sidebar-group-title">CUỐN 1 · IMPERVA DB SECURITY</div>
+        <a class="sidebar-link" href="${rootPrefix}imperva.html">
+          <span class="lesson-dot">🛡️</span>
+          <span>Lộ trình Imperva (12 Bài A–Z)</span>
+        </a>
+        <a class="sidebar-link" href="${rootPrefix}docs/tu-dien.html">
+          <span class="lesson-dot">📖</span>
+          <span>Từ điển 123 Khái niệm</span>
+        </a>
+        <a class="sidebar-link" href="${rootPrefix}docs/tong-hop-doc-nhanh.html">
+          <span class="lesson-dot">📚</span>
+          <span>Tài liệu gốc Hãng Imperva</span>
+        </a>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">CUỐN 2 · CCNA 200-301</div>
+        <a class="sidebar-link" href="${rootPrefix}ccna/index.html">
+          <span class="lesson-dot">🌐</span>
+          <span>Lộ trình CCNA (10 Chương Vol 1–2)</span>
+        </a>
+        <a class="sidebar-link" href="${rootPrefix}ccna/reader.html">
+          <span class="lesson-dot">📕</span>
+          <span>Đọc sách PDF Vol 1 &amp; Vol 2</span>
+        </a>
+      </div>
+    `;
+  } else {
+    progressLabel = 'Tiến độ Imperva DAM';
+    progressInit = '0/12 bài (0%)';
+    const partsHtml = PARTS.map((part) => {
+      const items = part.lessons
+        .map((num) => {
+          const l = LESSON_META.find((x) => x.num === num);
+          const href = `${rootPrefix}lessons/${l.file.replace(/\.md$/, '.html')}`;
+          const activeCls = activeId === l.id ? ' active' : '';
+          return `
+            <a class="sidebar-link${activeCls}" href="${href}" data-lesson-id="${l.id}" data-lesson-num="${l.num}">
+              <span class="lesson-dot">${l.num}</span>
+              <span>Bài ${l.num}: ${escapeHtml(l.shortTitle)}</span>
+            </a>`;
+        })
+        .join('');
+      return `
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">${part.tag} · ${escapeHtml(part.title)}</div>
+          ${items}
+        </div>`;
+    }).join('');
+
+    const docsHtml = DOCS_META.map((d) => {
+      const href = `${rootPrefix}docs/${d.outSlug}`;
+      const activeCls = activeId === d.id ? ' active' : '';
+      const icon = d.isGlossary ? '📖' : '📄';
+      return `
+        <a class="sidebar-link${activeCls}" href="${href}">
+          <span class="lesson-dot">${icon}</span>
+          <span>${escapeHtml(d.shortTitle)}</span>
+        </a>`;
+    }).join('');
+
+    navBodyHtml = `
+      <div class="sidebar-group">
+        <a class="sidebar-link${activeId === 'imperva-home' ? ' active' : ''}" href="${rootPrefix}imperva.html">
+          <span class="lesson-dot">🛡️</span>
+          <span>Tổng quan Imperva (12 Bài)</span>
         </a>
       </div>
       ${partsHtml}
@@ -775,8 +968,23 @@ function buildSidebarHtml(rootPrefix, activeId) {
         <div class="sidebar-group-title">TỪ ĐIỂN & TÀI LIỆU HÃNG</div>
         ${docsHtml}
       </div>
+    `;
+  }
+
+  return `
+    <aside class="sidebar" id="sidebar">
+      ${switcherHtml}
+      <div class="sidebar-progress-box">
+        <div class="sidebar-progress-row">
+          <span>${progressLabel}</span>
+          <span data-progress-text>${progressInit}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+        <button type="button" class="reset-progress-btn" id="resetProgressBtn" title="Xóa dữ liệu đã tick để học lại từ đầu">↺ Đặt lại tiến độ (0%)</button>
+      </div>
+      ${navBodyHtml}
       <div class="sidebar-download-box">
-        <p><strong style="color:var(--text-strong);">💾 Học Offline siêu nhanh</strong><br/>Tải trọn bộ 12 bài + 43 SVG về máy, mở <code>index.html</code> học không cần mạng.</p>
+        <p><strong style="color:var(--text-strong);">💾 Học Offline siêu nhanh</strong><br/>Tải trọn bộ Web học tập (Imperva + CCNA) về máy mở <code>index.html</code> không cần mạng.</p>
         <a class="btn btn-primary" href="${rootPrefix}downloads/DB-Security-Academy-Offline.zip" download="DB-Security-Academy-Offline.zip" data-offline-download>⬇ Tải bản Offline (.zip)</a>
       </div>
     </aside>
@@ -789,6 +997,7 @@ function buildPageShell({
   rootPrefix,
   activeId,
   activeNav,
+  book = 'imperva',
   lessonId = '',
   toc = [],
   contentHtml,
@@ -815,7 +1024,7 @@ function buildPageShell({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(title)} — DB Security Academy</title>
+  <title>${escapeHtml(title)} — Security &amp; Net Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -825,7 +1034,7 @@ function buildPageShell({
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="${rootPrefix}static/styles.css" />
 </head>
-<body data-root="${rootPrefix}" data-lesson-id="${lessonId}">
+<body data-root="${rootPrefix}" data-lesson-id="${lessonId}" data-book="${book}">
   <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
   <div class="read-progress" id="readProgress"></div>
 
@@ -833,25 +1042,26 @@ function buildPageShell({
     <div class="topbar-left">
       <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Mở menu bài học">☰</button>
       <a class="brand" href="${rootPrefix}index.html">
-        <span class="brand-mark">DB</span>
-        <span>DB Security Academy</span>
-        <span class="brand-sub">Imperva DAM/DSF</span>
+        <span class="brand-mark">SN</span>
+        <span>Security &amp; Net Academy</span>
+        <span class="brand-sub">Imperva + CCNA</span>
       </a>
       <nav class="topbar-nav">
-        <a href="${rootPrefix}index.html" class="${activeNav === 'home' ? 'active' : ''}">Lộ trình 12 Bài</a>
-        <a href="${rootPrefix}docs/tu-dien.html" class="${activeNav === 'glossary' ? 'active' : ''}">Từ điển 123 Thuật ngữ</a>
-        <a href="${rootPrefix}docs/tong-hop-doc-nhanh.html" class="${activeNav === 'docs' ? 'active' : ''}">Tài liệu Hãng</a>
+        <a href="${rootPrefix}index.html" class="${activeNav === 'library' ? 'active' : ''}">🏠 Thư viện</a>
+        <a href="${rootPrefix}imperva.html" class="${activeNav === 'imperva' ? 'active' : ''}">🛡️ Imperva DB</a>
+        <a href="${rootPrefix}ccna/index.html" class="${activeNav === 'ccna' ? 'active' : ''}">🌐 CCNA 200-301</a>
+        <a href="${rootPrefix}docs/tu-dien.html" class="${activeNav === 'glossary' ? 'active' : ''}">📖 Từ điển</a>
       </nav>
     </div>
     <div class="topbar-right">
-      <button type="button" class="search-trigger" id="searchTrigger" aria-label="Tìm kiếm toàn bộ khóa học">
-        <span>🔍 <span class="search-label">Tìm bài học, thuật ngữ...</span></span>
+      <button type="button" class="search-trigger" id="searchTrigger" aria-label="Tìm kiếm toàn bộ 2 cuốn sách">
+        <span>🔍 <span class="search-label">Tìm Imperva, CCNA...</span></span>
         <span class="kbd">Ctrl K</span>
       </button>
       <a class="download-topbar-btn" href="${rootPrefix}downloads/DB-Security-Academy-Offline.zip" download="DB-Security-Academy-Offline.zip" data-offline-download title="Tải trọn bộ web học tập về máy để mở nhanh không cần mạng">
         <span>⬇</span><span class="dl-text">Tải về máy</span>
       </a>
-      <span class="progress-pill" data-progress-pill>✓ 0/12 bài</span>
+      <span class="progress-pill" data-progress-pill>✓ 0/22 tổng</span>
       <div class="reader-tools">
         <button type="button" class="icon-btn" id="fontDecBtn" title="Thu nhỏ cỡ chữ" aria-label="Thu nhỏ cỡ chữ">A−</button>
         <button type="button" class="icon-btn" id="fontIncBtn" title="Phóng to cỡ chữ" aria-label="Phóng to cỡ chữ">A+</button>
@@ -862,7 +1072,7 @@ function buildPageShell({
   </header>
 
   <div class="app-shell">
-    ${buildSidebarHtml(rootPrefix, activeId)}
+    ${buildSidebarHtml(rootPrefix, activeId, book)}
 
     <main id="main-content" class="main-wrap${hasToc ? '' : ' no-toc'}">
       <div class="content-container${wide ? ' wide' : ''}">
@@ -1044,11 +1254,23 @@ function cleanAndPrepareDist() {
   fs.mkdirSync(path.join(DIST_DIR, 'assets'), { recursive: true });
   fs.mkdirSync(path.join(DIST_DIR, 'assets-static'), { recursive: true });
   fs.mkdirSync(path.join(DIST_DIR, 'static'), { recursive: true });
+  fs.mkdirSync(path.join(DIST_DIR, 'ccna', 'pdf'), { recursive: true });
 
   // Copy static assets
   fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(DIST_DIR, 'static', 'styles.css'));
   fs.copyFileSync(path.join(__dirname, 'app.js'), path.join(DIST_DIR, 'static', 'app.js'));
   fs.copyFileSync(path.join(__dirname, 'flow-labs.js'), path.join(DIST_DIR, 'static', 'flow-labs.js'));
+
+  // Copy CCNA PDF Books (Vol 1 & Vol 2) for built-in PDF Reader & 1-click download
+  let copiedPdfs = 0;
+  if (fs.existsSync(CCNA_PDF_SRC)) {
+    for (const f of fs.readdirSync(CCNA_PDF_SRC)) {
+      if (f.toLowerCase().endsWith('.pdf')) {
+        fs.copyFileSync(path.join(CCNA_PDF_SRC, f), path.join(DIST_DIR, 'ccna', 'pdf', f));
+        copiedPdfs++;
+      }
+    }
+  }
 
   // Copy all SVG diagrams (animated flow version -> assets/, clean static copy -> assets-static/)
   const svgFiles = fs.readdirSync(ASSETS_SRC);
@@ -1068,12 +1290,12 @@ function cleanAndPrepareDist() {
 
   // .nojekyll for GitHub Pages
   fs.writeFileSync(path.join(DIST_DIR, '.nojekyll'), '', 'utf8');
-  return { copiedSvgs: svgFiles.length, animatedCount };
+  return { copiedSvgs: svgFiles.length, animatedCount, copiedPdfs };
 }
 
 function build() {
   const startMs = Date.now();
-  const { copiedSvgs, animatedCount } = cleanAndPrepareDist();
+  const { copiedSvgs, animatedCount, copiedPdfs } = cleanAndPrepareDist();
   const searchIndex = [];
   const enrichedLessons = [];
 
@@ -1100,9 +1322,11 @@ function build() {
       <section class="lesson-hero">
         <div class="lesson-hero-top">
           <div class="breadcrumb">
-            <a href="../index.html">Lộ trình</a>
+            <a href="../index.html">Thư viện</a>
             <span>›</span>
-            <span>${part.tag}: ${escapeHtml(part.title)}</span>
+            <a href="../imperva.html">Imperva DB Security</a>
+            <span>›</span>
+            <span>${part.tag}</span>
           </div>
           <button type="button" class="btn btn-success" data-complete-toggle>○ Đánh dấu hoàn thành bài này</button>
         </div>
@@ -1161,7 +1385,8 @@ function build() {
       title: `Bài ${meta.num}: ${meta.shortTitle}`,
       rootPrefix: '../',
       activeId: meta.id,
-      activeNav: 'home',
+      activeNav: 'imperva',
+      book: 'imperva',
       lessonId: meta.id,
       toc,
       contentHtml: lessonHtml,
@@ -1219,7 +1444,8 @@ function build() {
       title: doc.shortTitle,
       rootPrefix: '../',
       activeId: doc.id,
-      activeNav: doc.isGlossary ? 'glossary' : 'docs',
+      activeNav: doc.isGlossary ? 'glossary' : 'imperva',
+      book: 'imperva',
       toc,
       contentHtml: docHtml,
     });
@@ -1230,7 +1456,248 @@ function build() {
     );
   }
 
-  // 3. Build Home Dashboard (index.html)
+  // 2b. Build 10 CCNA 200-301 Chapters (Volume 1 & Volume 2)
+  const enrichedCcna = [];
+  for (let idx = 0; idx < CCNA_META.length; idx++) {
+    const meta = CCNA_META[idx];
+    const mdPath = path.join(CCNA_LESSONS_DIR, meta.file);
+    const mdText = fs.readFileSync(mdPath, 'utf8');
+    const h1Match = mdText.match(/^#\s+(.+)$/m);
+    const fullTitle = h1Match ? h1Match[1].replace(/`/g, '').trim() : meta.shortTitle;
+    const readMin = estimateReadMinutes(mdText);
+    const volObj = CCNA_VOLUMES.find((v) => v.chapters.includes(meta.num));
+
+    const { html, toc } = parseMarkdown(mdText, {
+      rootPrefix: '../',
+      pageSlug: meta.id,
+      collectToc: true,
+    });
+
+    const prev = idx > 0 ? CCNA_META[idx - 1] : null;
+    const next = idx < CCNA_META.length - 1 ? CCNA_META[idx + 1] : null;
+    const volHash = meta.vol === 2 ? '#vol2' : '#vol1';
+
+    const chapterHtml = `
+      <section class="lesson-hero">
+        <div class="lesson-hero-top">
+          <div class="breadcrumb">
+            <a href="../index.html">Thư viện</a>
+            <span>›</span>
+            <a href="./index.html">CCNA 200-301</a>
+            <span>›</span>
+            <span>${volObj.tag}</span>
+          </div>
+          <button type="button" class="btn btn-success" data-complete-toggle>○ Đánh dấu hoàn thành chương này</button>
+        </div>
+        <h1>${escapeHtml(fullTitle)}</h1>
+        <div class="lesson-meta-row">
+          <span class="meta-chip">🌐 Chương ${meta.num} / 10</span>
+          <span class="meta-chip">⏱ ~${readMin} phút đọc</span>
+          <span class="meta-chip">🎬 Có Mô phỏng Flow tương tác</span>
+          <a class="meta-chip" href="./reader.html${volHash}" style="border-color:var(--accent);color:var(--accent);">📕 Mở sách gốc PDF Vol ${meta.vol}</a>
+        </div>
+      </section>
+
+      <section id="interactiveFlowLab" class="flow-lab-host" aria-label="Mô phỏng luồng mạng CCNA"></section>
+
+      <article class="article-body">
+        ${html}
+      </article>
+
+      <footer class="lesson-footer-nav">
+        <div class="complete-banner">
+          <div>
+            <strong style="display:block;color:var(--text-strong);font-size:15.5px;">Bạn đã nắm chắc Chương ${meta.num} CCNA 200-301?</strong>
+            <span style="font-size:13.5px;color:var(--text-muted);">Đánh dấu hoàn thành để lưu tiến độ riêng của cuốn CCNA 200-301.</span>
+          </div>
+          <button type="button" class="btn btn-success" data-complete-toggle>○ Đánh dấu hoàn thành chương này</button>
+        </div>
+        <div class="prev-next-grid">
+          ${
+            prev
+              ? `<a class="nav-card prev" href="./${prev.file.replace(/\.md$/, '.html')}">
+                  <span class="nav-card-dir">← Chương trước</span>
+                  <span class="nav-card-title">Chương ${prev.num}: ${escapeHtml(prev.shortTitle)}</span>
+                </a>`
+              : `<a class="nav-card prev" href="./index.html">
+                  <span class="nav-card-dir">← Tổng quan</span>
+                  <span class="nav-card-title">Quay lại Lộ trình CCNA 200-301</span>
+                </a>`
+          }
+          ${
+            next
+              ? `<a class="nav-card next" href="./${next.file.replace(/\.md$/, '.html')}">
+                  <span class="nav-card-dir">Chương tiếp theo →</span>
+                  <span class="nav-card-title">Chương ${next.num}: ${escapeHtml(next.shortTitle)}</span>
+                </a>`
+              : `<a class="nav-card next" href="./reader.html">
+                  <span class="nav-card-dir">Sách gốc →</span>
+                  <span class="nav-card-title">Mở Trình đọc PDF Vol 1 &amp; Vol 2</span>
+                </a>`
+          }
+        </div>
+      </footer>
+    `;
+
+    const outHtmlName = meta.file.replace(/\.md$/, '.html');
+    const pageHtml = buildPageShell({
+      title: `CCNA Chương ${meta.num}: ${meta.shortTitle}`,
+      rootPrefix: '../',
+      activeId: meta.id,
+      activeNav: 'ccna',
+      book: 'ccna',
+      lessonId: meta.id,
+      toc,
+      contentHtml: chapterHtml,
+    });
+
+    fs.writeFileSync(path.join(DIST_DIR, 'ccna', outHtmlName), pageHtml, 'utf8');
+    enrichedCcna.push({ ...meta, outHtmlName, readMin, fullTitle });
+    searchIndex.push(
+      ...extractSearchEntries(mdText, `ccna/${outHtmlName}`, `CCNA 200-301 · Vol ${meta.vol}`, `CCNA Chương ${meta.num}: ${meta.shortTitle}`, toc)
+    );
+  }
+
+  // 2c. Build CCNA Built-in Dual-Volume PDF Reader (ccna/reader.html)
+  const ccnaReaderHtml = `
+    <section class="lesson-hero">
+      <div class="lesson-hero-top">
+        <div class="breadcrumb">
+          <a href="../index.html">Thư viện</a>
+          <span>›</span>
+          <a href="./index.html">CCNA 200-301</a>
+          <span>›</span>
+          <span>Trình đọc Sách gốc PDF</span>
+        </div>
+        <a class="btn btn-secondary" href="./index.html">← Quay lại 10 Chương tóm tắt</a>
+      </div>
+      <h1>📕 Sách gốc CCNA 200-301 Official Cert Guide (Volume 1 &amp; Volume 2)</h1>
+      <p style="margin:0;color:var(--text-muted);font-size:14.5px;">Đọc trực tiếp bản PDF chính thức của Wendell Odom (Cisco Press) ngay trên web, hoặc tải thẳng file PDF về máy để đọc offline song song với 10 chương tiếng Việt.</p>
+    </section>
+
+    <div class="pdf-reader-shell">
+      <div class="pdf-reader-toolbar">
+        <div class="pdf-vol-tabs">
+          <button type="button" class="pdf-vol-btn active" data-pdf-vol="vol1">📘 Volume 1 (19.2 MB — Switching, VLAN, Subnet, OSPF, IPv6, Wi-Fi)</button>
+          <button type="button" class="pdf-vol-btn" data-pdf-vol="vol2">📙 Volume 2 (22.5 MB — ACL, L2 Security, NAT/HSRP, Architecture, SDN)</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="ccnaPdfOpenTab" class="btn btn-secondary" href="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" target="_blank" rel="noopener noreferrer" style="padding:7px 12px;font-size:12.8px;">↗ Mở toàn màn hình</a>
+          <a id="ccnaPdfDownload" class="btn btn-primary" href="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" download="CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" style="padding:7px 12px;font-size:12.8px;">⬇ Tải PDF này</a>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="ccnaPdfFrame" src="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" title="CCNA 200-301 Official Cert Guide PDF Reader"></iframe>
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync(
+    path.join(DIST_DIR, 'ccna', 'reader.html'),
+    buildPageShell({
+      title: 'Đọc Sách PDF CCNA 200-301 (Vol 1 & Vol 2)',
+      rootPrefix: '../',
+      activeId: 'ccna-reader',
+      activeNav: 'ccna',
+      book: 'ccna',
+      toc: [],
+      contentHtml: ccnaReaderHtml,
+      wide: true,
+    }),
+    'utf8'
+  );
+
+  // 2d. Build CCNA Hub Dashboard (ccna/index.html)
+  const ccnaVolumesGridHtml = CCNA_VOLUMES.map((vol) => {
+    const cards = vol.chapters
+      .map((num) => {
+        const c = enrichedCcna.find((x) => x.num === num);
+        return `
+          <a class="lesson-card" href="./${c.outHtmlName}" data-lesson-id="${c.id}" data-lesson-num="${c.num}">
+            <div>
+              <div class="lesson-card-top">
+                <span class="lesson-num-pill">CHƯƠNG ${String(c.num).padStart(2, '0')} · VOL ${c.vol}</span>
+                <span class="lesson-status-pill">Chưa học</span>
+              </div>
+              <h3>${escapeHtml(c.shortTitle)}</h3>
+              <p>${escapeHtml(c.summary)}</p>
+            </div>
+            <div class="lesson-card-meta">
+              <span>⏱ ~${c.readMin} phút</span>
+              <span>🎬 Live Flow Lab</span>
+              <span>💻 Cisco IOS CLI + Quiz</span>
+            </div>
+          </a>`;
+      })
+      .join('');
+
+    const volNum = vol.id.endsWith('1') ? '1' : '2';
+    return `
+      <section class="part-section" id="${vol.id}">
+        <div class="part-header">
+          <div>
+            <span class="part-tag">${vol.tag}</span>
+            <h2>${escapeHtml(vol.title)}</h2>
+            <p class="part-desc">${escapeHtml(vol.desc)}</p>
+          </div>
+          <a class="btn btn-secondary" href="./reader.html#vol${volNum}" style="padding:7px 13px;font-size:12.8px;">📕 Đọc PDF Tập ${volNum}</a>
+        </div>
+        <div class="cards-grid">${cards}</div>
+      </section>`;
+  }).join('');
+
+  const ccnaHubHtml = `
+    <section class="hero-card">
+      <div class="hero-badge">🌐 CUỐN 2 · CISCO CCNA 200-301 OFFICIAL CERT GUIDE (VOLUME 1 + VOLUME 2)</div>
+      <h1>Lộ trình Làm chủ Mạng Cisco CCNA 200-301</h1>
+      <p class="hero-lead">
+        Trọn bộ <strong>10 chương học tiếng Việt cô đọng, thực chiến A–Z</strong> bao phủ 100% nội dung <strong>Volume 1 &amp; Volume 2 (Wendell Odom)</strong>, đi kèm <strong>10 bộ mô phỏng luồng mạng động (Live Flow Labs)</strong>, lệnh Cisco IOS CLI copy-paste và <strong>Trình đọc trực tiếp 2 cuốn PDF gốc</strong>.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">10 Chương</div>
+          <div class="stat-label">Phủ trọn Volume 1 &amp; Volume 2</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">10 Flow Labs</div>
+          <div class="stat-label">Mô phỏng Switching, OSPF, ACL, DAI, SDN</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2 Sách PDF</div>
+          <div class="stat-label">Đọc trực tiếp &amp; tải về máy (41.8 MB)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">CLI + Quiz</div>
+          <div class="stat-label">Lệnh Cisco IOS &amp; câu hỏi chuẩn đề thi</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="continueLearningBtn" href="./${enrichedCcna[0].outHtmlName}">▶ Bắt đầu học Chương 1</a>
+        <a class="btn btn-secondary" href="./reader.html">📕 Mở Trình đọc PDF (Vol 1 &amp; 2)</a>
+        <a class="btn btn-secondary" href="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-1.pdf" download>⬇ Tải PDF Vol 1</a>
+        <a class="btn btn-secondary" href="./pdf/CCNA-200-301-Official-Cert-Guide-Volume-2.pdf" download>⬇ Tải PDF Vol 2</a>
+      </div>
+    </section>
+
+    ${ccnaVolumesGridHtml}
+  `;
+
+  fs.writeFileSync(
+    path.join(DIST_DIR, 'ccna', 'index.html'),
+    buildPageShell({
+      title: 'CCNA 200-301 (Volume 1 & Volume 2)',
+      rootPrefix: '../',
+      activeId: 'ccna-home',
+      activeNav: 'ccna',
+      book: 'ccna',
+      toc: [],
+      contentHtml: ccnaHubHtml,
+      wide: true,
+    }),
+    'utf8'
+  );
+
+  // 3. Build Imperva Book Dashboard (imperva.html) & Unified 2-Book Library Home (index.html)
   const totalSvgsInLessons = enrichedLessons.reduce((acc, l) => acc + l.imgCount, 0);
   const partsGridHtml = PARTS.map((part) => {
     const cards = part.lessons
@@ -1329,13 +1796,114 @@ function build() {
     </section>
   `;
 
-  const indexPage = buildPageShell({
-    title: 'Lộ trình Học DB Security A–Z (Imperva DAM/DSF)',
+  const impervaPage = buildPageShell({
+    title: 'Imperva DB Security A–Z (DAM v14.19 & DSF Hub)',
     rootPrefix: './',
-    activeId: 'home',
-    activeNav: 'home',
+    activeId: 'imperva-home',
+    activeNav: 'imperva',
+    book: 'imperva',
     toc: [],
     contentHtml: homeHtml,
+    wide: true,
+  });
+  fs.writeFileSync(path.join(DIST_DIR, 'imperva.html'), impervaPage, 'utf8');
+
+  // 3b. Unified 2-Book Library Portal Home (index.html)
+  const libraryHtml = `
+    <section class="hero-card" style="padding:28px 30px 24px;">
+      <div class="hero-badge">🎓 THƯ VIỆN HỌC TẬP HỢP NHẤT · 2 GIÁO TRÌNH CHUYÊN SÂU TRONG 1 WEB</div>
+      <h1>Chọn Cuốn sách / Lộ trình bạn muốn học</h1>
+      <p class="hero-lead" style="margin-bottom:16px;">
+        Chuyển đổi tự do giữa <strong>Cuốn 1: Imperva DB Security (DAM/DSF)</strong> và <strong>Cuốn 2: Cisco CCNA 200-301 (Volume 1 &amp; Volume 2)</strong> — đầy đủ mô phỏng luồng động tương tác (22 Live Flow Labs), 43 sơ đồ SVG, sách gốc PDF, tìm kiếm chung <code>Ctrl + K</code> và lưu tiến độ độc lập cho từng cuốn.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-secondary" href="./downloads/DB-Security-Academy-Offline.zip" download="DB-Security-Academy-Offline.zip" data-offline-download>⬇ Tải trọn bộ Web Offline (.zip)</a>
+        <button type="button" class="btn btn-secondary" data-pwa-install style="display:none;">📌 Cài App ra Desktop</button>
+        <a class="btn btn-secondary" href="./docs/tu-dien.html">📖 Mở Từ điển 123 Khái niệm</a>
+      </div>
+    </section>
+
+    <section class="books-showcase-grid" aria-label="Danh sách 2 cuốn sách học tập">
+      <article class="book-card imperva-theme">
+        <div>
+          <div class="book-card-header">
+            <span class="book-icon-badge">🛡️</span>
+            <span class="lesson-num-pill" style="background:var(--emerald-dim);color:var(--emerald);">CUỐN 1 · DB SECURITY SI</span>
+          </div>
+          <h2>Imperva DB Security (DAM v14.19 &amp; DSF Hub)</h2>
+          <p class="book-card-desc">
+            Giáo trình A–Z từ số 0 → Kỹ sư Triển khai &amp; Tích hợp Bảo mật CSDL Ngân hàng: Hạ tầng Bank, Linux RHEL, SQLi, Kiến trúc MX/Gateway/Agent/DSF, Sizing phần cứng X-Series, Tích hợp SIEM/AD/NAS, Mini-Lab 3 VM &amp; Dự án Ngân hàng ABC.
+          </p>
+          <div class="book-highlights">
+            <span class="meta-chip">📘 12 Bài A–Z</span>
+            <span class="meta-chip">✨ 43 SVG Flow</span>
+            <span class="meta-chip">🎬 12 Flow Labs</span>
+            <span class="meta-chip">📖 Từ điển 123 từ</span>
+          </div>
+          <div class="book-progress-wrap">
+            <div class="sidebar-progress-row" style="margin-bottom:6px;">
+              <span>Tiến độ Cuốn 1</span>
+              <span data-book-progress-text="imperva">0/12 bài (0%)</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" data-book-progress-fill="imperva"></div></div>
+          </div>
+        </div>
+        <div class="book-card-actions">
+          <a class="btn btn-primary" href="./imperva.html">▶ Vào học Imperva (12 Bài)</a>
+          <a class="btn btn-secondary" href="./docs/tong-hop-doc-nhanh.html">📚 Tài liệu Hãng</a>
+        </div>
+      </article>
+
+      <article class="book-card ccna-theme">
+        <div>
+          <div class="book-card-header">
+            <span class="book-icon-badge">🌐</span>
+            <span class="lesson-num-pill">CUỐN 2 · CISCO NETWORKING</span>
+          </div>
+          <h2>Cisco CCNA 200-301 (Volume 1 &amp; Volume 2)</h2>
+          <p class="book-card-desc">
+            Trọn bộ 10 chương tiếng Việt bám sát 2 cuốn <em>Official Cert Guide Vol 1 &amp; Vol 2</em> của Wendell Odom: Ethernet/CLI, VLAN 802.1Q, STP/RSTP, EtherChannel, IPv4 Subnetting/VLSM, OSPF, IPv6, Wi-Fi WLC, ACL, DHCP Snooping/DAI, NAT/HSRP, Spine–Leaf &amp; SDN/Ansible.
+          </p>
+          <div class="book-highlights">
+            <span class="meta-chip">🌐 10 Chương Vol 1–2</span>
+            <span class="meta-chip">🎬 10 Flow Labs</span>
+            <span class="meta-chip">📕 2 Sách PDF Gốc</span>
+            <span class="meta-chip">💻 Cisco IOS CLI</span>
+          </div>
+          <div class="book-progress-wrap">
+            <div class="sidebar-progress-row" style="margin-bottom:6px;">
+              <span>Tiến độ Cuốn 2</span>
+              <span data-book-progress-text="ccna">0/10 chương (0%)</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" data-book-progress-fill="ccna"></div></div>
+          </div>
+        </div>
+        <div class="book-card-actions">
+          <a class="btn btn-primary" href="./ccna/index.html">▶ Vào học CCNA (10 Chương)</a>
+          <a class="btn btn-secondary" href="./ccna/reader.html">📕 Đọc PDF Vol 1 &amp; 2</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="part-section">
+      <div class="part-header">
+        <div>
+          <span class="part-tag">GỢI Ý LỘ TRÌNH KẾT HỢP</span>
+          <h2>Nên học cuốn nào trước để tối ưu cho nghề Kỹ sư Triển khai Bảo mật?</h2>
+          <p class="part-desc">Nếu bạn mới tinh về mạng: học nhanh <strong>CCNA Chương 1–4 &amp; Chương 6</strong> (Ethernet, VLAN, Subnetting, Routing, ACL) rồi sang <strong>Imperva Bài 1–12</strong> — mọi sơ đồ Port Matrix, SPAN/Inline và Firewall Zone sẽ sáng rõ 100%!</p>
+        </div>
+      </div>
+    </section>
+  `;
+
+  const indexPage = buildPageShell({
+    title: 'Thư viện Học tập — Imperva DB Security & CCNA 200-301',
+    rootPrefix: './',
+    activeId: 'home',
+    activeNav: 'library',
+    book: 'library',
+    toc: [],
+    contentHtml: libraryHtml,
     wide: true,
   });
   fs.writeFileSync(path.join(DIST_DIR, 'index.html'), indexPage, 'utf8');
@@ -1395,7 +1963,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('.zip')) return;
+  if (url.pathname.endsWith('.zip') || url.pathname.endsWith('.pdf')) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
@@ -1411,9 +1979,9 @@ self.addEventListener('fetch', (event) => {
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'sw.js'), swJs, 'utf8');
 
-  // 4c. Build Self-Contained Offline ZIP Bundle (dist/downloads/DB-Security-Academy-Offline.zip)
+  // 4c. Build Self-Contained Offline ZIP Bundle (excludes 42MB CCNA PDFs so HTML bundle stays ~1.1MB; PDFs download individually!)
   const zipFiles = collectFilesRecursive(DIST_DIR, DIST_DIR).filter(
-    (rel) => !rel.startsWith('downloads/') && rel !== '.nojekyll' && rel !== 'sw.js'
+    (rel) => !rel.startsWith('downloads/') && !rel.startsWith('ccna/pdf/') && rel !== '.nojekyll' && rel !== 'sw.js'
   );
   const zipEntries = zipFiles.map((rel) => ({
     name: `DB-Security-Academy/${rel}`,
@@ -1447,8 +2015,10 @@ self.addEventListener('fetch', (event) => {
   // 5. Post-build integrity verification
   const htmlFiles = [
     path.join(DIST_DIR, 'index.html'),
+    path.join(DIST_DIR, 'imperva.html'),
     ...fs.readdirSync(path.join(DIST_DIR, 'lessons')).map((f) => path.join(DIST_DIR, 'lessons', f)),
     ...fs.readdirSync(path.join(DIST_DIR, 'docs')).map((f) => path.join(DIST_DIR, 'docs', f)),
+    ...fs.readdirSync(path.join(DIST_DIR, 'ccna')).filter((f) => f.endsWith('.html')).map((f) => path.join(DIST_DIR, 'ccna', f)),
   ];
 
   let brokenImgs = [];
@@ -1471,10 +2041,10 @@ self.addEventListener('fetch', (event) => {
 
   const elapsed = Date.now() - startMs;
   const zipSizeKb = (zipBuf.length / 1024).toFixed(1);
-  console.log(`✅ Built DB Security Academy into dist/ in ${elapsed}ms`);
-  console.log(`   Pages: ${htmlFiles.length} HTML files (1 Home + ${enrichedLessons.length} Lessons + ${DOCS_META.length} Docs)`);
-  console.log(`   Assets: ${copiedSvgs} SVG files copied (${totalSvgsInLessons} diagram figures rendered)`);
-  console.log(`   Search Index: ${searchIndex.length} searchable sections (JSON + offline JS)`);
+  console.log(`✅ Built 2-Book Academy (Imperva + CCNA 200-301) into dist/ in ${elapsed}ms`);
+  console.log(`   Pages: ${htmlFiles.length} HTML files (Library + Imperva Hub/12 Lessons/6 Docs + CCNA Hub/10 Chapters/PDF Reader)`);
+  console.log(`   Assets: ${copiedSvgs} SVG files (${animatedCount} animated flow) + ${copiedPdfs} CCNA PDFs copied`);
+  console.log(`   Search Index: ${searchIndex.length} searchable sections across both books`);
   console.log(`   Offline ZIP: dist/downloads/DB-Security-Academy-Offline.zip (${zipSizeKb} KB, ${zipEntries.length} files)`);
 
   if (remainingFileLinks.length > 0) {
